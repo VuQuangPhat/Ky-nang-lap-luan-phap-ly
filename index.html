@@ -36,6 +36,10 @@ li{margin:3px 0}
 .big{font-size:1.05rem}
 small,.mute{color:var(--mute)}
 a{color:var(--acc)}
+section{scroll-margin-top:64px}
+section.lead{border:2px solid var(--acc)}
+.ex{border-left:4px solid var(--acc);background:var(--soft);padding:10px 16px;border-radius:6px;font-family:Georgia,"Times New Roman",serif}
+ol.check li{margin:5px 0}
 </style>
 </head>
 <body>
@@ -46,8 +50,189 @@ a{color:var(--acc)}
 </header>
 
 <nav>
-<a href="#ban-do">Bản đồ</a><a href="#c1">Ch.1 Lập luận cơ bản</a><a href="#c2">Ch.2 Lập luận pháp lý</a><a href="#c3">Ch.3 Tranh luận</a><a href="#on-thi">Ôn thi</a><a href="#nghe">Áp dụng nghề</a><a href="#nguon">Nguồn</a>
+<a href="#nghe">Áp dụng nghề</a><a href="#tths">Áp dụng TTHS</a><a href="#ban-do">Bản đồ</a><a href="#c1">Ch.1 Lập luận cơ bản</a><a href="#c2">Ch.2 Lập luận pháp lý</a><a href="#c3">Ch.3 Tranh luận</a><a href="#on-thi">Ôn thi</a><a href="#nguon">Nguồn</a>
 </nav>
+<section id="nghe" class="lead">
+<h2>Áp dụng vào công việc pháp chế</h2>
+<p class="big">Kết luận: <b>có, dùng được ngay.</b> Học phần dạy lập luận cho tố tụng hình sự, nhưng khung của nó (luận cứ → kết luận, IRAC, chứng cứ 3 thuộc tính, chứng minh và bác bỏ) áp dụng được cho mọi văn bản pháp chế: công văn, ý kiến review hợp đồng, memo gửi TGĐ, thư phản hồi đối tác, bản tự bảo vệ trong tranh chấp. Phần này chỉ ra cách dùng cho từng loại việc.</p>
+
+<h3>A. Chuyển 4 văn bản tố tụng sang văn bản pháp chế doanh nghiệp</h3>
+<p>Mỗi văn bản tố tụng ứng với một tư thế lập luận. Chọn đúng tư thế trước khi viết thì giọng văn, cách chọn luận cứ và kết luận sẽ đúng ngay từ đầu.</p>
+<div class="tbl"><table>
+<tr><th>Văn bản tố tụng</th><th>Tư thế lập luận</th><th>Văn bản pháp chế tương ứng</th><th>Cách viết rút ra</th></tr>
+<tr><td>Cáo trạng</td><td>Buộc: chứng minh bên kia vi phạm</td><td>Công văn nhắc nhở vi phạm, đòi nợ, thông báo vi phạm HĐ</td><td>Sự kiện theo trục thời gian; mỗi sự kiện kèm chứng cứ (HĐ, biên bản, hóa đơn, email); kết luận chỉ ra điều khoản bị vi phạm</td></tr>
+<tr><td>Luận tội</td><td>Đề nghị chế tài cụ thể</td><td>Thông báo chấm dứt HĐ, yêu cầu phạt và bồi thường</td><td>Chốt mức chế tài, căn cứ, thời hạn; giữ hoặc bổ sung yêu cầu so với công văn trước</td></tr>
+<tr><td>Bào chữa / bảo vệ</td><td>Đỡ: bác lập luận đối phương, giảm trách nhiệm</td><td>Thư phản hồi khiếu nại, ý kiến khi công ty bị đòi phạt, bản tự bảo vệ</td><td>Chọn tầng bác bỏ (luận cứ, luận chứng hay luận đề); sau đó mới dùng lí lẽ giảm nhẹ</td></tr>
+<tr><td>Bản án</td><td>Cân: đánh giá hai phía, kết luận khách quan</td><td>Memo tư vấn TGĐ, ý kiến pháp lý nội bộ, đánh giá khả năng thắng/thua</td><td>Nêu cả điểm mạnh và yếu của công ty; ghi mức chắc chắn; không viết như thư gửi đối tác</td></tr>
+</table></div>
+<div class="note"><b>Lỗi hay gặp:</b> viết memo cho TGĐ bằng giọng “cáo trạng”, tức chỉ nêu lý lẽ có lợi. Lãnh đạo sẽ quyết định dựa trên bức tranh lệch. Memo nội bộ là “bản án”, thư gửi đối tác mới là “cáo trạng” hoặc “bào chữa”.</div>
+
+<h3>B. IRAC ghép với quy trình TDPL</h3>
+<p>TDPL là cách <i>tìm ra</i> đáp án (đi từ sự kiện). IRAC/CRAC là cách <i>trình bày</i> đáp án (đi từ vấn đề). Phân tích theo TDPL xong thì viết theo IRAC/CRAC.</p>
+<div class="flow">
+<div class="step"><b>Tư duy · TDPL</b>Sự kiện → CHKL → bảng sự kiện → SKMC → CHMC → CHPT → tra luật (giai đoạn 2)</div><div class="arr">⇒</div>
+<div class="step"><b>Trình bày · CRAC</b>Kết luận (có/không, mức chắc chắn) → luật → áp dụng vào sự kiện → kết luận và đề xuất</div>
+</div>
+<div class="tbl"><table>
+<tr><th>Phần IRAC</th><th>Lấy từ bước TDPL</th><th>Kiểm tra trước khi viết</th></tr>
+<tr><td>I – Vấn đề</td><td>CHKL (bước 2), CHMC (bước 6)</td><td>Nêu được thành một câu hỏi có/không? Đã kiểm tra thời hiệu và thẩm quyền chưa?</td></tr>
+<tr><td>R – Luật</td><td>Phần “quy định”, giai đoạn 2</td><td>Văn bản còn hiệu lực tại thời điểm xảy ra sự kiện? Có quy định chuyển tiếp không? Điều khoản HĐ có ưu tiên hơn luật tùy nghi không?</td></tr>
+<tr><td>A – Áp dụng</td><td>SKMC (bước 5), CHPT (bước 7)</td><td>Mỗi điều kiện của quy phạm đã có sự kiện và chứng cứ tương ứng chưa? CHPT nào của đối phương phá được?</td></tr>
+<tr><td>C – Kết luận</td><td>Phần “chế tài”, giai đoạn 3</td><td>Có khớp với điều công ty muốn (CHKL)? Đã ghi mức chắc chắn (chắc / khá chắc / còn tranh cãi)?</td></tr>
+</table></div>
+<p class="mute">Khi nào dùng CRAC, khi nào dùng IRAC: báo cáo lãnh đạo, memo, trả lời nhanh thì dùng CRAC (kết luận trước, đúng quy tắc trả lời Có/Không trước). Công văn gửi đối tác, bản tự bảo vệ thì dùng IRAC (dẫn từ vấn đề tới kết luận, người đọc khó bác hơn vì đã đồng ý từng bước).</p>
+
+<h3>C. Áp dụng theo từng loại việc</h3>
+<div class="grid">
+<div class="box"><b class="t">1. Review hợp đồng</b>Mỗi điểm trong khuôn review là một lập luận nhỏ:
+<ul>
+<li><b>Vấn đề</b> = I; <b>CSPL</b> = R; <b>rủi ro và kịch bản</b> = A; <b>câu chữ đề xuất</b> = C.</li>
+<li><b>Phản bác dự kiến</b> của đối tác: nhận diện họ sẽ bác ở tầng nào (luận cứ hay luận đề) để chuẩn bị luận cứ dự phòng.</li>
+<li><b>Fallback</b> dùng lí lẽ thang độ: nhượng ở điểm nhẹ để giữ điểm nặng.</li>
+<li>Lý giải yêu cầu sửa bằng chứng cứ và luật, không dùng “bên tôi quen làm vậy” (lí lẽ số đông).</li>
+</ul></div>
+<div class="box"><b class="t">2. Công văn gửi đối tác</b>
+<ul>
+<li>Cấu trúc diễn dịch: câu luận đề ở đoạn đầu (vấn đề + quan điểm công ty).</li>
+<li>Luận cứ xếp chứng cứ trước, lí lẽ sau; <b>luận cứ mạnh nhất đặt sát kết luận</b>.</li>
+<li>Kết luận viết thành đề nghị cụ thể: hành động, số tiền, <b>thời hạn</b>, hậu quả nếu không thực hiện.</li>
+<li>Mở bằng ghi nhận hợp tác (đắc nhân tâm) khi còn muốn giữ quan hệ; bỏ phần này khi đã đi tới chấm dứt.</li>
+</ul></div>
+<div class="box"><b class="t">3. Memo / báo cáo TGĐ</b>
+<ul>
+<li>CRAC: dòng đầu là kết luận và mức chắc chắn.</li>
+<li>Tư thế “bản án”: nêu luôn điểm yếu của công ty và lập luận mạnh nhất của đối phương.</li>
+<li>Tách ý kiến pháp lý khỏi quyết định thương mại; đưa phương án kèm rủi ro.</li>
+<li>Có yếu tố thời gian thì kèm trục sự kiện và trục văn bản pháp luật theo thời điểm.</li>
+</ul></div>
+<div class="box"><b class="t">4. Họp, đàm phán</b>
+<ul>
+<li><b>Nghe và ghi</b>: ghi nguyên văn điểm đối tác thừa nhận; đó là chứng cứ hậu lập, phải đưa vào biên bản họp.</li>
+<li><b>Cài bẫy hợp pháp</b>: hỏi xác nhận từng sự kiện nhỏ (“bên anh đã nhận bàn giao ngày… đúng không?”) trước khi nêu kết luận.</li>
+<li><b>Kiểm soát cảm xúc</b>: đối tác gay gắt thì quay lại câu hỏi sự kiện, không tranh cãi lí lẽ đạo đức.</li>
+</ul></div>
+<div class="box"><b class="t">5. Tranh chấp, chuẩn bị tố tụng</b>
+<ul>
+<li>Lọc từng tài liệu qua 3 thuộc tính: khách quan, liên quan, hợp pháp. Tài liệu thiếu thuộc tính nào là điểm đối phương sẽ bác.</li>
+<li>Tố tụng dân sự cũng xét chứng cứ theo nguồn và thuộc tính tương tự <span class="tag">chưa xác minh</span> cần tra BLTTDS 2015 (phần chứng cứ, chứng minh) và văn bản sửa đổi hiện hành.</li>
+<li>Ưu tiên tấn công <b>luận cứ</b> của đối phương: chứng minh chứng cứ sai hoặc thu thập sai trình tự đủ để làm đổ kết luận của họ.</li>
+</ul></div>
+<div class="box"><b class="t">6. Văn bản nội bộ (nghị quyết, quyết định)</b>
+<ul>
+<li>Phần “Căn cứ” là R, phần “Xét” là A, phần “Quyết định” là C.</li>
+<li>Căn cứ phải đủ thẩm quyền (Điều lệ, LDN) và đúng thời điểm; thiếu căn cứ thẩm quyền là lỗi thường bị bắt khi thanh tra hoặc tranh chấp.</li>
+</ul></div>
+</div>
+
+<h3>D. Ví dụ mẫu: một đoạn công văn nhắc thanh toán tiền thuê xưởng</h3>
+<p class="mute">Tình huống minh họa (không phải vụ việc thật): bên thuê nhà xưởng chậm trả tiền thuê hai kỳ.</p>
+<div class="ex">
+<p>(1) Theo Điều [x] Hợp đồng thuê nhà xưởng số [..] ký ngày [..], Quý Công ty có nghĩa vụ thanh toán tiền thuê chậm nhất ngày [..] hằng tháng. (2) Đến nay, Quý Công ty chưa thanh toán tiền thuê kỳ tháng [..] và tháng [..], tổng số tiền [..] đồng, theo Hóa đơn số [..] và Biên bản đối chiếu công nợ ngày [..] đã được đại diện hai bên ký xác nhận. (3) Công ty chúng tôi đã gửi email nhắc thanh toán ngày [..] nhưng chưa nhận được phản hồi. (4) Việc chậm thanh toán nêu trên vi phạm nghĩa vụ tại Điều [x] Hợp đồng; theo Điều [y] Hợp đồng, Quý Công ty phải trả thêm lãi chậm trả trên số tiền chậm trả. (5) Do đó, đề nghị Quý Công ty thanh toán toàn bộ [..] đồng và tiền lãi chậm trả trước ngày [..]. (6) Quá thời hạn trên, Công ty chúng tôi sẽ thực hiện quyền theo Điều [z] Hợp đồng, bao gồm tạm ngừng cung cấp dịch vụ và đơn phương chấm dứt Hợp đồng.</p>
+</div>
+<div class="tbl"><table>
+<tr><th>Thành phần</th><th>Phân tích theo học phần</th></tr>
+<tr><td>Cấu trúc</td><td>IRAC: (1) R – điều khoản; (2)(3) A – sự kiện và chứng cứ; (4) áp R vào A; (5)(6) C – kết luận dạng đề nghị và hậu quả</td></tr>
+<tr><td>Loại luận cứ</td><td>(2) chứng cứ trực tiếp, có biên bản đối chiếu do chính đối tác ký nên rất khó bác; (3) chứng cứ chứng minh đã nhắc, chặn lập luận “chưa được thông báo”; (1)(4) lí lẽ khoa học (điều khoản HĐ, luật)</td></tr>
+<tr><td>Quan hệ luận cứ</td><td>(1) và (2) phụ thuộc bắc cầu (có nghĩa vụ → không làm → vi phạm); (2) và (3) đẳng lập, đồng hướng</td></tr>
+<tr><td>Quan hệ với kết luận</td><td>(1)–(4) → (5): nguyên nhân – kết quả; (5) → (6): điều kiện – kết quả (“quá thời hạn… sẽ…”)</td></tr>
+<tr><td>Liên kết</td><td>Nối: “Do đó”, “Quá thời hạn trên”; thế: “việc chậm thanh toán nêu trên”; lặp: “Hợp đồng”, “thanh toán”</td></tr>
+<tr><td>Điểm đối tác có thể bác</td><td>Số liệu công nợ (đã chặn bằng biên bản đối chiếu); mức lãi (cần HĐ ghi rõ mức); quyền chấm dứt (cần HĐ có điều khoản, nếu không thì phải dựa vào luật – xem dưới)</td></tr>
+</table></div>
+<div class="note"><b>Khi HĐ không ghi lãi chậm trả, có hai cách hiểu về căn cứ</b> <span class="tag">chưa xác minh</span>
+<ul>
+<li>Áp dụng BLDS 2015 (Điều 357 về lãi do chậm thực hiện nghĩa vụ trả tiền, dẫn tới mức lãi suất tại Điều 468).</li>
+<li>Nếu xác định là hoạt động thương mại giữa hai doanh nghiệp: Luật Thương mại 2005 (Điều 306, lãi theo lãi suất nợ quá hạn trung bình trên thị trường).</li>
+<li>Cách có lợi cho công ty cho thuê thường là cách cho mức lãi cao hơn ở thời điểm tính. Cần tra hiệu lực hiện hành và đối chiếu lãi suất thực tế trước khi trích vào công văn.</li>
+</ul></div>
+
+<h3>E. Các lập luận đối tác hay dùng và cách bác</h3>
+<div class="tbl"><table>
+<tr><th>Đối tác nói</th><th>Loại lí lẽ / lỗi</th><th>Cách bác</th></tr>
+<tr><td>“Thị trường ai cũng làm vậy”, “các bên thuê khác cũng chậm”</td><td>Số đông</td><td>Bác luận chứng: việc người khác vi phạm không làm thay đổi nghĩa vụ theo HĐ đã ký</td></tr>
+<tr><td>“Lãnh đạo bên anh đã đồng ý miệng”</td><td>Quyền uy, thiếu chứng cứ</td><td>Bác luận cứ: yêu cầu văn bản; đối chiếu điều khoản sửa đổi HĐ phải lập thành văn bản (nếu có)</td></tr>
+<tr><td>“Bên anh không phản đối nên coi như đã chấp nhận”</td><td>Suy diễn từ im lặng</td><td>BLDS 2015 Điều 393 khoản 2: im lặng không được coi là chấp nhận, trừ khi có thỏa thuận hoặc thói quen giữa các bên <span class="tag">quy định rõ</span> <small>(chưa tra hiện hành)</small></td></tr>
+<tr><td>“Công ty đang khó khăn, mong thông cảm”</td><td>Đạo đức, hoàn cảnh</td><td>Khó khăn tài chính không phải sự kiện bất khả kháng (BLDS 2015 Điều 156 khoản 1) <span class="tag">quan điểm / thực tiễn</span>. Có thể cho giãn nợ kèm cam kết bằng văn bản thay vì miễn</td></tr>
+<tr><td>“Theo cách hiểu của bên tôi, điều khoản này nghĩa là…”</td><td>Tranh chấp giải thích</td><td>Dùng quy tắc giải thích HĐ (BLDS 2015 Điều 404) và chứng cứ về ý chí chung của các bên khi giao kết (email, biên bản đàm phán) <span class="tag">chưa xác minh</span></td></tr>
+</table></div>
+
+<h3 id="tths" style="scroll-margin-top:64px">F. Áp dụng trong tố tụng hình sự</h3>
+<p>Học phần lấy toàn bộ ví dụ từ TTHS, nên đây là chỗ áp dụng thẳng nhất. Với pháp chế doanh nghiệp, công ty có thể bước vào vụ án hình sự với 4 tư cách. Mỗi tư cách cần một kiểu lập luận khác nhau.</p>
+<div class="note"><b>Căn cứ đối chiếu:</b> BLTTHS 101/2015/QH13, bản hợp nhất mới nhất 172/VBHN-VPQH (2026). Bản này đã gộp Luật 02/2021/QH15, Luật 99/2025/QH15 (hiệu lực 01/7/2025) và Luật 103/2025/QH15 (hiệu lực 01/7/2026). BLHS 2015 được sửa đổi 2017 và 2025 (Luật 86/2025/QH15, hiệu lực 01/7/2025). Tôi đã đối chiếu nguồn cho Điều 73 và Điều 322 BLTTHS. Các số điều khác trong mục này ghi theo bản gốc 2015, cần soát lại trên bản hợp nhất trước khi trích vào văn bản gửi đi. <span class="tag">chưa xác minh</span></div>
+
+<div class="tbl"><table>
+<tr><th>Tư cách của công ty</th><th>Tình huống điển hình</th><th>Tư thế lập luận</th><th>Vấn đề pháp lý (I) cốt lõi</th></tr>
+<tr><td><b>Bị hại</b> (bị hại có thể là cơ quan, tổ chức)</td><td>Nhân viên chiếm đoạt tiền, tài sản; đối tác dùng thủ đoạn gian dối để nhận hàng, nhận tiền</td><td>Cáo trạng: viết đơn tố giác, tham gia với người bảo vệ quyền lợi bị hại</td><td>Đây là <b>tội phạm hay tranh chấp dân sự</b>? (giống bài tập ẩu đả rồi lấy xe trong slide)</td></tr>
+<tr><td><b>Pháp nhân thương mại bị buộc tội</b> hoặc lãnh đạo bị điều tra</td><td>Các tội pháp nhân thương mại có thể phạm: trốn thuế, trốn đóng BHXH, vi phạm môi trường…</td><td>Bào chữa</td><td>Hành vi có đủ <b>cấu thành</b> không? Có đủ điều kiện để pháp nhân chịu trách nhiệm hình sự không (BLHS Điều 75)?</td></tr>
+<tr><td><b>Người có quyền lợi, nghĩa vụ liên quan</b></td><td>Tài sản công ty bị kê biên, tạm giữ làm vật chứng; công ty bị yêu cầu bồi thường thay</td><td>Bảo vệ</td><td>Tài sản có thuộc sở hữu hợp pháp của công ty và có liên quan đến tội phạm không?</td></tr>
+<tr><td><b>Người làm chứng</b> (nhân viên được triệu tập)</td><td>Cung cấp lời khai, tài liệu</td><td>Khách quan, “bản án”</td><td>Khai đúng sự kiện, không suy diễn; tài liệu giao nộp phải có biên bản</td></tr>
+</table></div>
+
+<h3>F1. Công ty là bị hại: viết đơn tố giác</h3>
+<div class="grid">
+<div class="box"><b class="t">Luận đề phải chứng minh</b>Hành vi có dấu hiệu tội phạm, tức có <b>thủ đoạn gian dối</b> hoặc ý thức chiếm đoạt <b>có từ trước</b>, chứ không chỉ là chậm trả nợ. Thiếu điểm này, cơ quan điều tra sẽ trả lời “quan hệ dân sự, đề nghị khởi kiện ra Tòa”.</div>
+<div class="box"><b class="t">Luận cứ cần có</b>
+<ul>
+<li>Chứng cứ trực tiếp: HĐ, chứng từ, sao kê, email thể hiện thông tin gian dối (giấy tờ giả, cam kết sai sự thật).</li>
+<li>Chứng cứ gián tiếp: bỏ trốn, cắt liên lạc, tẩu tán tài sản, dùng tiền sai mục đích.</li>
+<li>Trục thời gian: gian dối xảy ra <b>trước</b> khi nhận tài sản.</li>
+</ul></div>
+<div class="box"><b class="t">Rủi ro và lời khuyên</b>
+<ul>
+<li>Tố giác khi chỉ có tranh chấp dân sự có thể làm hỏng đàm phán, kéo dài vụ việc, và có thể bị phản tố về tội vu khống (BLHS Điều 156) nếu cố ý đưa thông tin sai.</li>
+<li>Song song giữ đường dân sự: gửi công văn đòi nợ trước (xem mục D) để có chứng cứ “đã yêu cầu nhưng bỏ trốn hoặc không trả”.</li>
+<li>Thời hạn giải quyết tố giác: theo BLTTHS Điều 147 (bản 2015: 20 ngày, có thể kéo dài) <span class="tag">chưa xác minh</span></li>
+</ul></div>
+</div>
+
+<h3>F2. Công ty hoặc lãnh đạo bị buộc tội: lập luận bào chữa</h3>
+<p>Bào chữa theo thứ tự <b>tố tụng → tội danh → hình phạt</b>, đúng như cấu trúc các bản bào chữa trong thư mục tài liệu của học phần:</p>
+<div class="flow">
+<div class="step"><b>1. Tố tụng</b>Tìm vi phạm thủ tục để bác <b>luận cứ</b> của bên buộc tội: chứng cứ thu thập sai trình tự thì mất tính hợp pháp. Ví dụ trong slide: không thông báo kết luận giám định trong 07 ngày (Điều 214); không giải thích trách nhiệm cho người làm chứng trước đối chất (Điều 189).</div><div class="arr">→</div>
+<div class="step"><b>2. Tội danh</b>Bác <b>luận đề</b> bằng cách kiểm từng yếu tố cấu thành: khách thể, mặt khách quan, chủ thể, mặt chủ quan. Chỉ cần phá được một yếu tố là đủ. Với pháp nhân, kiểm thêm các điều kiện ở BLHS Điều 75.</div><div class="arr">→</div>
+<div class="step"><b>3. Hình phạt</b>Đến bước này mới dùng 6 loại lí lẽ đời thường (nhân thân, đạo đức, quyền uy, thang độ…), gắn với tình tiết giảm nhẹ ở BLHS Điều 51 và bác tình tiết tăng nặng ở Điều 52.</div>
+</div>
+<div class="tbl"><table>
+<tr><th>Nguyên tắc TTHS</th><th>Dùng làm luận cứ thế nào</th></tr>
+<tr><td>Suy đoán vô tội (BLTTHS Điều 13)</td><td>Nghi ngờ không loại trừ được thì phải kết luận có lợi cho người bị buộc tội; dùng để chặn lập luận “loại trừ” của bên buộc tội (chứng minh gián tiếp có sức thuyết phục thấp)</td></tr>
+<tr><td>Xác định sự thật vụ án (Điều 15)</td><td>Trách nhiệm chứng minh thuộc cơ quan tiến hành tố tụng; người bị buộc tội có quyền nhưng không buộc phải chứng minh mình vô tội</td></tr>
+<tr><td>Tranh tụng bảo đảm (Điều 26)</td><td>Yêu cầu HĐXX xem xét đầy đủ chứng cứ gỡ tội, không chỉ chứng cứ buộc tội</td></tr>
+<tr><td>Tranh luận tại phiên tòa (Điều 322) <span class="tag">đã đối chiếu</span></td><td>KSV phải đưa chứng cứ, tài liệu và lập luận để đối đáp đến cùng từng ý kiến của bị cáo và người bào chữa; người tham gia tranh luận có quyền đáp lại. HĐXX không chấp nhận ý kiến nào thì phải nêu rõ lý do trong bản án. Vì vậy cần nêu từng luận điểm tách bạch, đánh số, để buộc KSV đáp từng điểm và để có căn cứ kháng cáo nếu bản án bỏ qua.</td></tr>
+<tr><td>Quyền của người bào chữa (Điều 73) <span class="tag">đã đối chiếu</span></td><td>Có mặt khi lấy lời khai, hỏi cung, đối chất, nhận dạng; được báo trước thời gian, địa điểm; kiểm tra, đánh giá và trình bày ý kiến về chứng cứ. Nếu bị hạn chế các quyền này thì ghi nhận lại để làm luận cứ vi phạm tố tụng.</td></tr>
+</table></div>
+
+<h3>F3. Khung bản bào chữa hoặc bản bảo vệ (theo học phần, áp vào vụ của công ty)</h3>
+<ol>
+<li><b>Mở đầu</b>: tư cách tham gia tố tụng; ghi nhận công sức của cơ quan tố tụng (thuật đắc nhân tâm, như mẫu luật sư trong vụ Phạm Công Danh); câu luận đề nêu rõ đồng ý phần nào, không đồng ý phần nào (mẫu Ví dụ 7 của Chương 2).</li>
+<li><b>Quan điểm về tố tụng</b>: mỗi vi phạm một luận điểm, theo IRAC (điều luật → sự kiện trong hồ sơ, ghi số bút lục → hệ quả: chứng cứ không hợp pháp).</li>
+<li><b>Quan điểm về tội danh</b>: lần lượt từng yếu tố cấu thành; chứng minh trực tiếp hoặc phản chứng.</li>
+<li><b>Tình tiết và hình phạt</b>: liệt kê tình tiết giảm nhẹ kèm điểm, khoản Điều 51 và chứng cứ (giấy khen, xác nhận khắc phục hậu quả…).</li>
+<li><b>Đề nghị</b>: cụ thể (trả hồ sơ điều tra bổ sung / tuyên không phạm tội / áp dụng khung nhẹ hơn / trả lại tài sản), mỗi đề nghị kèm căn cứ.</li>
+</ol>
+
+<h3>F4. Mốc thời hạn cần theo dõi</h3>
+<div class="tbl"><table>
+<tr><th>Mốc</th><th>Thời hạn</th><th>Căn cứ</th></tr>
+<tr><td>Thông báo kết luận giám định cho người tham gia tố tụng</td><td>07 ngày kể từ ngày nhận kết luận</td><td>BLTTHS Điều 214 khoản 2 (theo slide) <span class="tag">chưa xác minh</span></td></tr>
+<tr><td>Giải quyết tố giác, tin báo về tội phạm</td><td>20 ngày, có thể kéo dài</td><td>BLTTHS Điều 147 <span class="tag">chưa xác minh</span></td></tr>
+<tr><td>Kháng cáo bản án sơ thẩm</td><td>15 ngày kể từ ngày tuyên án</td><td>BLTTHS Điều 333 <span class="tag">chưa xác minh</span></td></tr>
+</table></div>
+<p class="mute">Khi có vụ việc thật, nên dựng trục thời gian sự kiện và trục văn bản pháp luật theo từng thời điểm: hành vi xảy ra trước 01/7/2025 có thể phải xét quy định chuyển tiếp của Luật 86/2025 (BLHS) và Luật 99/2025 (BLTTHS). Nguyên tắc chung là áp dụng luật có lợi cho người bị buộc tội (BLHS Điều 7).</p>
+
+<h3>G. Kiểm tra một văn bản lập luận trước khi gửi</h3>
+<ol class="check">
+<li>Đoạn đầu đã có câu luận đề (vấn đề + quan điểm công ty) chưa?</li>
+<li>Chọn đúng tư thế (buộc / đề nghị chế tài / đỡ / cân) cho người nhận chưa?</li>
+<li>Mỗi luận cứ có chứng cứ kèm theo (số văn bản, ngày, người ký) chưa?</li>
+<li>Có luận cứ nào chỉ dựa vào số đông, quyền uy hoặc đạo đức không? Có thì thay hoặc hạ xuống vai trò phụ.</li>
+<li>Luận cứ mạnh nhất đã đặt sát kết luận chưa?</li>
+<li>Các luận cứ có cùng hướng không, có câu nào tự mâu thuẫn không?</li>
+<li>Từ chỉ dẫn (vì, do đó, tuy… nhưng, nếu… thì) có dùng đúng quan hệ logic không?</li>
+<li>CSPL còn hiệu lực tại thời điểm sự kiện? Đã ghi đủ số hiệu, Điều, Khoản chưa?</li>
+<li>Kết luận có hành động, con số, thời hạn, hậu quả cụ thể chưa?</li>
+<li>Đã tự đóng vai đối tác bác lại văn bản này chưa? Họ sẽ bác ở tầng nào?</li>
+</ol>
+</section>
+
 
 <section id="ban-do">
 <h2>Bản đồ học phần</h2>
@@ -236,22 +421,7 @@ a{color:var(--acc)}
 </ul></div>
 </section>
 
-<section id="nghe">
-<h2>Áp dụng vào công việc pháp chế</h2>
-<p>IRAC của học phần khớp với quy trình tư duy pháp lý (TDPL) anh đang dùng, chỉ khác thứ tự nhấn mạnh:</p>
-<div class="tbl"><table>
-<tr><th>Học phần</th><th>Quy trình TDPL</th><th>Ghi chú khi dùng</th></tr>
-<tr><td>I – Issue, luận đề</td><td>Bước 2 CHKL, bước 6 CHMC</td><td>TDPL đi từ sự kiện trước; IRAC đi từ vấn đề. Viết văn bản thì dùng thứ tự IRAC/CRAC</td></tr>
-<tr><td>A – chứng cứ, luận cứ</td><td>Bước 3–5 (sự kiện, SKMC), bước 7 CHPT</td><td>“Bác bỏ luận cứ” = đối phương bắt bẻ ở sự kiện; 3 thuộc tính chứng cứ là bộ lọc cho bảng sự kiện</td></tr>
-<tr><td>R – điều luật</td><td>Giai đoạn 2, phần “quy định”</td><td>Luật đúng thời điểm (vd BLDS 2005 cho di chúc 2011) = quy tắc trục thời gian</td></tr>
-<tr><td>C – kết luận</td><td>Phần “chế tài”, giai đoạn 3</td><td>Thêm mức chắc chắn (chắc / khá chắc / còn tranh cãi)</td></tr>
-</table></div>
-<ul>
-<li>Trong công văn, thư phản hồi đối tác: tránh lí lẽ số đông (“thị trường đều làm vậy”) và quyền uy – đây là hai loại dễ bị bác nhất; dùng chứng cứ văn bản + điều khoản HĐ + CSPL.</li>
-<li>Khi phản bác đối tác, chọn đúng tầng: bác luận cứ (chứng cứ sai, thiếu) thường rẻ và mạnh hơn bác luận đề.</li>
-<li>Sắp luận cứ: mạnh nhất đặt sát kết luận; mở đầu bằng ghi nhận thiện chí của bên kia (thuật đắc nhân tâm) giúp giữ quan hệ trong tranh chấp thương mại.</li>
-</ul>
-</section>
+
 
 <section id="nguon">
 <h2>Nguồn đã đọc / chưa đọc</h2>
