@@ -3,594 +3,225 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kỹ năng lập luận pháp lý – Tổng hợp</title>
+<title>Kỹ năng lập luận pháp lý và Logic học</title>
 <style>
-:root{--bg:#f7f6f2;--card:#fff;--ink:#1f2328;--mute:#5b6470;--line:#e3e0d8;--acc:#1d4e89;--acc2:#b0472c;--soft:#eef3f9;--warn:#fff6e5}
-@media (prefers-color-scheme:dark){:root{--bg:#16181c;--card:#1f2228;--ink:#e8e6e1;--mute:#a3a9b3;--line:#333842;--acc:#7fb0ea;--acc2:#e88d6f;--soft:#232b36;--warn:#33291a}}
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1f2328;--mute:#5b6470;--line:#e3e0d8;--acc:#1d4e89;--acc2:#b0472c;--soft:#eef3f9;--warn:#fff6e5;--ok:#2f7a4b;--hl:#ffe58a}
+@media (prefers-color-scheme:dark){:root{--bg:#16181c;--card:#1f2228;--ink:#e8e6e1;--mute:#a3a9b3;--line:#333842;--acc:#7fb0ea;--acc2:#e88d6f;--soft:#232b36;--warn:#33291a;--ok:#6cc08f;--hl:#6b5a14}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-wrap:anywhere}
-.wrap{max-width:1080px;margin:0 auto;padding:24px clamp(12px,3vw,32px) 64px}
-header h1{font-size:clamp(1.5rem,3.4vw,2.2rem);margin:0 0 4px;line-height:1.25}
-header p{margin:0;color:var(--mute)}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:16px 0 8px;padding:8px 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
-nav a{flex:0 0 auto;text-decoration:none;color:var(--acc);border:1px solid var(--line);background:var(--card);padding:4px 12px;border-radius:999px;font-size:.9rem;white-space:nowrap}
-section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(14px,2.5vw,26px);margin:18px 0}
-h2{font-size:clamp(1.2rem,2.6vw,1.5rem);margin:0 0 12px;color:var(--acc)}
-h3{font-size:1.05rem;margin:18px 0 8px}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.wrap{max-width:1080px;margin:0 auto;padding:24px clamp(12px,3vw,32px) 80px}
+header h1{font-size:clamp(1.45rem,3.4vw,2.1rem);margin:0 0 4px;line-height:1.25}
+header p{margin:0;color:var(--mute);font-size:.95rem}
+#status{font-size:.85rem;color:var(--mute);margin-top:6px}
+#status b{color:var(--ok)}
+#status.old b{color:var(--acc2)}
+.bar{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line);margin:14px 0 6px;padding:8px 0 6px}
+.srow{display:flex;gap:8px;align-items:center}
+#q{flex:1 1 auto;min-width:0;font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.btn{flex:0 0 auto;font:inherit;font-size:.85rem;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--acc);cursor:pointer;white-space:nowrap}
+nav{display:flex;flex-wrap:wrap;gap:6px;overflow-x:auto;scrollbar-width:thin;margin-top:8px;padding-bottom:2px}
+nav .lb{flex:0 0 auto;font-size:.75rem;color:var(--mute);align-self:center;margin-left:4px;text-transform:uppercase;letter-spacing:.03em}
+nav a{flex:0 0 auto;text-decoration:none;color:var(--acc);border:1px solid var(--line);background:var(--card);padding:3px 11px;border-radius:999px;font-size:.88rem;white-space:nowrap}
+#res{font-size:.88rem;color:var(--mute);margin-top:6px;display:none}
+.layer{margin:26px 0 6px;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:4px}
+details.sec{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:12px 0;scroll-margin-top:120px}
+details.sec>summary{list-style:none;cursor:pointer;padding:14px clamp(14px,2.5vw,24px);display:flex;gap:10px;align-items:baseline}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::before{content:"▸";color:var(--acc);transition:transform .15s;flex:0 0 auto}
+details.sec[open]>summary::before{transform:rotate(90deg)}
+summary h2{font-size:clamp(1.1rem,2.5vw,1.4rem);margin:0;color:var(--acc);line-height:1.3}
+summary .md{display:block;font-size:.88rem;color:var(--mute);font-weight:400;margin-top:2px}
+.body{padding:0 clamp(14px,2.5vw,24px) clamp(14px,2.5vw,24px)}
+.grp{scroll-margin-top:120px;border-radius:8px}
+.grp.flash{animation:fl 1.6s}
+@keyframes fl{0%{background:var(--hl)}100%{background:transparent}}
+h3{font-size:1.05rem;margin:20px 0 8px}
+.rel,.cs{font-size:.85rem;color:var(--mute);margin:6px 0 2px}
+.rel a{margin-right:8px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin:8px 0}
 .box{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--soft);min-width:0}
 .box b.t{display:block;color:var(--acc);margin-bottom:4px}
-.tag{display:inline-block;font-size:.78rem;padding:1px 8px;border-radius:6px;background:var(--acc);color:#fff;margin-right:4px;vertical-align:1px}
-.tbl{width:100%;overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:560px;font-size:.94rem}
+.box p{margin:4px 0}
+.tag{display:inline-block;font-size:.76rem;padding:1px 8px;border-radius:6px;background:var(--acc);color:#fff;margin-right:4px;vertical-align:1px;white-space:nowrap}
+.tag.w{background:var(--acc2)}.tag.g{background:var(--ok)}
+.tbl{width:100%;overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
 th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
 th{background:var(--soft)}
-ul{padding-left:1.2em;margin:6px 0}
+ul,ol{padding-left:1.3em;margin:6px 0}
 li{margin:3px 0}
+p{margin:8px 0}
 .note{background:var(--warn);border-left:4px solid var(--acc2);padding:10px 14px;border-radius:6px;margin:12px 0}
-.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.note p,.ex p{margin:4px 0}
+.ex{border-left:4px solid var(--acc);background:var(--soft);padding:10px 16px;border-radius:6px;font-family:Georgia,"Times New Roman",serif;margin:10px 0}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:10px 0}
 .flow .step{flex:1 1 150px;min-width:0;border:2px solid var(--acc);border-radius:10px;padding:10px;background:var(--card)}
 .flow .step b{display:block;color:var(--acc)}
 .flow .arr{align-self:center;color:var(--mute);font-weight:700}
-@media (max-width:640px){.flow .arr{display:none}.flow .step{flex-basis:100%}}
 .big{font-size:1.05rem}
-small,.mute{color:var(--mute)}
+.phu,small{color:var(--mute)}
+.phu{font-size:.93rem}
 a{color:var(--acc)}
-section{scroll-margin-top:64px}
-section.lead{border:2px solid var(--acc)}
-.ex{border-left:4px solid var(--acc);background:var(--soft);padding:10px 16px;border-radius:6px;font-family:Georgia,"Times New Roman",serif}
-ol.check li{margin:5px 0}
+mark{background:var(--hl);color:inherit;padding:0 1px;border-radius:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:2px 10px;cursor:pointer}
+.chips button:hover{border-color:var(--acc)}
+.hide{display:none!important}
+#main.srch .layer{display:none}
+#top{position:fixed;right:16px;bottom:16px;z-index:7;border-radius:999px;padding:8px 13px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.cstbl td:nth-child(1){white-space:nowrap}
+footer{margin-top:28px;font-size:.85rem;color:var(--mute)}
+@media (max-width:640px){
+ nav{flex-wrap:nowrap}
+ .flow .arr{display:none}.flow .step{flex-basis:100%}
+ .tbl table,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+ .tbl tr:first-child{display:none}
+ .tbl tr{border:1px solid var(--line);border-radius:10px;margin:0 0 10px;background:var(--card);overflow:hidden}
+ .tbl td{border:0;border-top:1px solid var(--line);padding:6px 10px}
+ .tbl td:first-child{border-top:0;background:var(--soft);font-weight:600}
+ .tbl td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:.75rem;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}
+ .cstbl td:nth-child(1){white-space:normal}
+ .btn.x{display:none}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-<h1>Kỹ năng lập luận pháp lý</h1>
-<p>Tổng hợp từ thư mục Drive “Kỹ Năng lập luận Pháp lý” · Học phần của Khoa Khoa học cơ bản, ĐH Luật TP.HCM (GV: TS. Trần Thị Mỹ Hạnh) · kèm nền tảng môn Logic học · Bối cảnh: Nghiên cứu học thuật Luật</p>
+<h1>Kỹ năng lập luận pháp lý và Logic học</h1>
+<p>Tổng hợp học phần Kỹ năng lập luận pháp lý (ĐH Luật TP.HCM, GV TS. Trần Thị Mỹ Hạnh) và môn Logic học, kèm cách áp dụng vào pháp chế và tố tụng hình sự</p>
+<div id="status">Đang tải dữ liệu…</div>
 </header>
-
-<nav>
-<a href="#nghe">Áp dụng nghề</a><a href="#tths">Áp dụng TTHS</a><a href="#ban-do">Bản đồ</a><a href="#c1">Ch.1 Lập luận cơ bản</a><a href="#c2">Ch.2 Lập luận pháp lý</a><a href="#c3">Ch.3 Tranh luận</a><a href="#logic">Logic học</a><a href="#on-thi">Ôn thi</a><a href="#nguon">Nguồn</a>
-</nav>
-<section id="nghe" class="lead">
-<h2>Áp dụng vào công việc pháp chế</h2>
-<p class="big">Kết luận: <b>có, dùng được ngay.</b> Học phần dạy lập luận cho tố tụng hình sự, nhưng khung của nó (luận cứ → kết luận, IRAC, chứng cứ 3 thuộc tính, chứng minh và bác bỏ) áp dụng được cho mọi văn bản pháp chế: công văn, ý kiến review hợp đồng, memo gửi TGĐ, thư phản hồi đối tác, bản tự bảo vệ trong tranh chấp. Phần này chỉ ra cách dùng cho từng loại việc.</p>
-
-<h3>A. Chuyển 4 văn bản tố tụng sang văn bản pháp chế doanh nghiệp</h3>
-<p>Mỗi văn bản tố tụng ứng với một tư thế lập luận. Chọn đúng tư thế trước khi viết thì giọng văn, cách chọn luận cứ và kết luận sẽ đúng ngay từ đầu.</p>
-<div class="tbl"><table>
-<tr><th>Văn bản tố tụng</th><th>Tư thế lập luận</th><th>Văn bản pháp chế tương ứng</th><th>Cách viết rút ra</th></tr>
-<tr><td>Cáo trạng</td><td>Buộc: chứng minh bên kia vi phạm</td><td>Công văn nhắc nhở vi phạm, đòi nợ, thông báo vi phạm HĐ</td><td>Sự kiện theo trục thời gian; mỗi sự kiện kèm chứng cứ (HĐ, biên bản, hóa đơn, email); kết luận chỉ ra điều khoản bị vi phạm</td></tr>
-<tr><td>Luận tội</td><td>Đề nghị chế tài cụ thể</td><td>Thông báo chấm dứt HĐ, yêu cầu phạt và bồi thường</td><td>Chốt mức chế tài, căn cứ, thời hạn; giữ hoặc bổ sung yêu cầu so với công văn trước</td></tr>
-<tr><td>Bào chữa / bảo vệ</td><td>Đỡ: bác lập luận đối phương, giảm trách nhiệm</td><td>Thư phản hồi khiếu nại, ý kiến khi công ty bị đòi phạt, bản tự bảo vệ</td><td>Chọn tầng bác bỏ (luận cứ, luận chứng hay luận đề); sau đó mới dùng lí lẽ giảm nhẹ</td></tr>
-<tr><td>Bản án</td><td>Cân: đánh giá hai phía, kết luận khách quan</td><td>Memo tư vấn TGĐ, ý kiến pháp lý nội bộ, đánh giá khả năng thắng/thua</td><td>Nêu cả điểm mạnh và yếu của công ty; ghi mức chắc chắn; không viết như thư gửi đối tác</td></tr>
-</table></div>
-<div class="note"><b>Lỗi hay gặp:</b> viết memo cho TGĐ bằng giọng “cáo trạng”, tức chỉ nêu lý lẽ có lợi. Lãnh đạo sẽ quyết định dựa trên bức tranh lệch. Memo nội bộ là “bản án”, thư gửi đối tác mới là “cáo trạng” hoặc “bào chữa”.</div>
-
-<h3>B. IRAC ghép với quy trình TDPL</h3>
-<p>TDPL là cách <i>tìm ra</i> đáp án (đi từ sự kiện). IRAC/CRAC là cách <i>trình bày</i> đáp án (đi từ vấn đề). Phân tích theo TDPL xong thì viết theo IRAC/CRAC.</p>
-<div class="flow">
-<div class="step"><b>Tư duy · TDPL</b>Sự kiện → CHKL → bảng sự kiện → SKMC → CHMC → CHPT → tra luật (giai đoạn 2)</div><div class="arr">⇒</div>
-<div class="step"><b>Trình bày · CRAC</b>Kết luận (có/không, mức chắc chắn) → luật → áp dụng vào sự kiện → kết luận và đề xuất</div>
+<div class="bar">
+ <div class="srow">
+  <input id="q" type="search" placeholder="Tìm: chối hậu, IRAC, chứng cứ, bác bỏ…" autocomplete="off">
+  <button class="btn x" id="openAll">Mở hết</button><button class="btn x" id="closeAll">Thu gọn</button>
+ </div>
+ <nav id="nav"></nav>
+ <div id="res"></div>
 </div>
-<div class="tbl"><table>
-<tr><th>Phần IRAC</th><th>Lấy từ bước TDPL</th><th>Kiểm tra trước khi viết</th></tr>
-<tr><td>I – Vấn đề</td><td>CHKL (bước 2), CHMC (bước 6)</td><td>Nêu được thành một câu hỏi có/không? Đã kiểm tra thời hiệu và thẩm quyền chưa?</td></tr>
-<tr><td>R – Luật</td><td>Phần “quy định”, giai đoạn 2</td><td>Văn bản còn hiệu lực tại thời điểm xảy ra sự kiện? Có quy định chuyển tiếp không? Điều khoản HĐ có ưu tiên hơn luật tùy nghi không?</td></tr>
-<tr><td>A – Áp dụng</td><td>SKMC (bước 5), CHPT (bước 7)</td><td>Mỗi điều kiện của quy phạm đã có sự kiện và chứng cứ tương ứng chưa? CHPT nào của đối phương phá được?</td></tr>
-<tr><td>C – Kết luận</td><td>Phần “chế tài”, giai đoạn 3</td><td>Có khớp với điều công ty muốn (CHKL)? Đã ghi mức chắc chắn (chắc / khá chắc / còn tranh cãi)?</td></tr>
-</table></div>
-<p class="mute">Khi nào dùng CRAC, khi nào dùng IRAC: báo cáo lãnh đạo, memo, trả lời nhanh thì dùng CRAC (kết luận trước, đúng quy tắc trả lời Có/Không trước). Công văn gửi đối tác, bản tự bảo vệ thì dùng IRAC (dẫn từ vấn đề tới kết luận, người đọc khó bác hơn vì đã đồng ý từng bước).</p>
-
-<h3>C. Áp dụng theo từng loại việc</h3>
-<div class="grid">
-<div class="box"><b class="t">1. Review hợp đồng</b>Mỗi điểm trong khuôn review là một lập luận nhỏ:
-<ul>
-<li><b>Vấn đề</b> = I; <b>CSPL</b> = R; <b>rủi ro và kịch bản</b> = A; <b>câu chữ đề xuất</b> = C.</li>
-<li><b>Phản bác dự kiến</b> của đối tác: nhận diện họ sẽ bác ở tầng nào (luận cứ hay luận đề) để chuẩn bị luận cứ dự phòng.</li>
-<li><b>Fallback</b> dùng lí lẽ thang độ: nhượng ở điểm nhẹ để giữ điểm nặng.</li>
-<li>Lý giải yêu cầu sửa bằng chứng cứ và luật, không dùng “bên tôi quen làm vậy” (lí lẽ số đông).</li>
-</ul></div>
-<div class="box"><b class="t">2. Công văn gửi đối tác</b>
-<ul>
-<li>Cấu trúc diễn dịch: câu luận đề ở đoạn đầu (vấn đề + quan điểm công ty).</li>
-<li>Luận cứ xếp chứng cứ trước, lí lẽ sau; <b>luận cứ mạnh nhất đặt sát kết luận</b>.</li>
-<li>Kết luận viết thành đề nghị cụ thể: hành động, số tiền, <b>thời hạn</b>, hậu quả nếu không thực hiện.</li>
-<li>Mở bằng ghi nhận hợp tác (đắc nhân tâm) khi còn muốn giữ quan hệ; bỏ phần này khi đã đi tới chấm dứt.</li>
-</ul></div>
-<div class="box"><b class="t">3. Memo / báo cáo TGĐ</b>
-<ul>
-<li>CRAC: dòng đầu là kết luận và mức chắc chắn.</li>
-<li>Tư thế “bản án”: nêu luôn điểm yếu của công ty và lập luận mạnh nhất của đối phương.</li>
-<li>Tách ý kiến pháp lý khỏi quyết định thương mại; đưa phương án kèm rủi ro.</li>
-<li>Có yếu tố thời gian thì kèm trục sự kiện và trục văn bản pháp luật theo thời điểm.</li>
-</ul></div>
-<div class="box"><b class="t">4. Họp, đàm phán</b>
-<ul>
-<li><b>Nghe và ghi</b>: ghi nguyên văn điểm đối tác thừa nhận; đó là chứng cứ hậu lập, phải đưa vào biên bản họp.</li>
-<li><b>Cài bẫy hợp pháp</b>: hỏi xác nhận từng sự kiện nhỏ (“bên anh đã nhận bàn giao ngày… đúng không?”) trước khi nêu kết luận.</li>
-<li><b>Kiểm soát cảm xúc</b>: đối tác gay gắt thì quay lại câu hỏi sự kiện, không tranh cãi lí lẽ đạo đức.</li>
-</ul></div>
-<div class="box"><b class="t">5. Tranh chấp, chuẩn bị tố tụng</b>
-<ul>
-<li>Lọc từng tài liệu qua 3 thuộc tính: khách quan, liên quan, hợp pháp. Tài liệu thiếu thuộc tính nào là điểm đối phương sẽ bác.</li>
-<li>Tố tụng dân sự cũng xét chứng cứ theo nguồn và thuộc tính tương tự <span class="tag">chưa xác minh</span> cần tra BLTTDS 2015 (phần chứng cứ, chứng minh) và văn bản sửa đổi hiện hành.</li>
-<li>Ưu tiên tấn công <b>luận cứ</b> của đối phương: chứng minh chứng cứ sai hoặc thu thập sai trình tự đủ để làm đổ kết luận của họ.</li>
-</ul></div>
-<div class="box"><b class="t">6. Văn bản nội bộ (nghị quyết, quyết định)</b>
-<ul>
-<li>Phần “Căn cứ” là R, phần “Xét” là A, phần “Quyết định” là C.</li>
-<li>Căn cứ phải đủ thẩm quyền (Điều lệ, LDN) và đúng thời điểm; thiếu căn cứ thẩm quyền là lỗi thường bị bắt khi thanh tra hoặc tranh chấp.</li>
-</ul></div>
+<main id="main"></main>
+<footer id="foot"></footer>
 </div>
-
-<h3>D. Ví dụ mẫu: một đoạn công văn nhắc thanh toán tiền thuê xưởng</h3>
-<p class="mute">Tình huống minh họa (không phải vụ việc thật): bên thuê nhà xưởng chậm trả tiền thuê hai kỳ.</p>
-<div class="ex">
-<p>(1) Theo Điều [x] Hợp đồng thuê nhà xưởng số [..] ký ngày [..], Quý Công ty có nghĩa vụ thanh toán tiền thuê chậm nhất ngày [..] hằng tháng. (2) Đến nay, Quý Công ty chưa thanh toán tiền thuê kỳ tháng [..] và tháng [..], tổng số tiền [..] đồng, theo Hóa đơn số [..] và Biên bản đối chiếu công nợ ngày [..] đã được đại diện hai bên ký xác nhận. (3) Công ty chúng tôi đã gửi email nhắc thanh toán ngày [..] nhưng chưa nhận được phản hồi. (4) Việc chậm thanh toán nêu trên vi phạm nghĩa vụ tại Điều [x] Hợp đồng; theo Điều [y] Hợp đồng, Quý Công ty phải trả thêm lãi chậm trả trên số tiền chậm trả. (5) Do đó, đề nghị Quý Công ty thanh toán toàn bộ [..] đồng và tiền lãi chậm trả trước ngày [..]. (6) Quá thời hạn trên, Công ty chúng tôi sẽ thực hiện quyền theo Điều [z] Hợp đồng, bao gồm tạm ngừng cung cấp dịch vụ và đơn phương chấm dứt Hợp đồng.</p>
-</div>
-<div class="tbl"><table>
-<tr><th>Thành phần</th><th>Phân tích theo học phần</th></tr>
-<tr><td>Cấu trúc</td><td>IRAC: (1) R – điều khoản; (2)(3) A – sự kiện và chứng cứ; (4) áp R vào A; (5)(6) C – kết luận dạng đề nghị và hậu quả</td></tr>
-<tr><td>Loại luận cứ</td><td>(2) chứng cứ trực tiếp, có biên bản đối chiếu do chính đối tác ký nên rất khó bác; (3) chứng cứ chứng minh đã nhắc, chặn lập luận “chưa được thông báo”; (1)(4) lí lẽ khoa học (điều khoản HĐ, luật)</td></tr>
-<tr><td>Quan hệ luận cứ</td><td>(1) và (2) phụ thuộc bắc cầu (có nghĩa vụ → không làm → vi phạm); (2) và (3) đẳng lập, đồng hướng</td></tr>
-<tr><td>Quan hệ với kết luận</td><td>(1)–(4) → (5): nguyên nhân – kết quả; (5) → (6): điều kiện – kết quả (“quá thời hạn… sẽ…”)</td></tr>
-<tr><td>Liên kết</td><td>Nối: “Do đó”, “Quá thời hạn trên”; thế: “việc chậm thanh toán nêu trên”; lặp: “Hợp đồng”, “thanh toán”</td></tr>
-<tr><td>Điểm đối tác có thể bác</td><td>Số liệu công nợ (đã chặn bằng biên bản đối chiếu); mức lãi (cần HĐ ghi rõ mức); quyền chấm dứt (cần HĐ có điều khoản, nếu không thì phải dựa vào luật – xem dưới)</td></tr>
-</table></div>
-<div class="note"><b>Khi HĐ không ghi lãi chậm trả, có hai cách hiểu về căn cứ</b> <span class="tag">chưa xác minh</span>
-<ul>
-<li>Áp dụng BLDS 2015 (Điều 357 về lãi do chậm thực hiện nghĩa vụ trả tiền, dẫn tới mức lãi suất tại Điều 468).</li>
-<li>Nếu xác định là hoạt động thương mại giữa hai doanh nghiệp: Luật Thương mại 2005 (Điều 306, lãi theo lãi suất nợ quá hạn trung bình trên thị trường).</li>
-<li>Cách có lợi cho công ty cho thuê thường là cách cho mức lãi cao hơn ở thời điểm tính. Cần tra hiệu lực hiện hành và đối chiếu lãi suất thực tế trước khi trích vào công văn.</li>
-</ul></div>
-
-<h3>E. Các lập luận đối tác hay dùng và cách bác</h3>
-<div class="tbl"><table>
-<tr><th>Đối tác nói</th><th>Loại lí lẽ / lỗi</th><th>Cách bác</th></tr>
-<tr><td>“Thị trường ai cũng làm vậy”, “các bên thuê khác cũng chậm”</td><td>Số đông</td><td>Bác luận chứng: việc người khác vi phạm không làm thay đổi nghĩa vụ theo HĐ đã ký</td></tr>
-<tr><td>“Lãnh đạo bên anh đã đồng ý miệng”</td><td>Quyền uy, thiếu chứng cứ</td><td>Bác luận cứ: yêu cầu văn bản; đối chiếu điều khoản sửa đổi HĐ phải lập thành văn bản (nếu có)</td></tr>
-<tr><td>“Bên anh không phản đối nên coi như đã chấp nhận”</td><td>Suy diễn từ im lặng</td><td>BLDS 2015 Điều 393 khoản 2: im lặng không được coi là chấp nhận, trừ khi có thỏa thuận hoặc thói quen giữa các bên <span class="tag">quy định rõ</span> <small>(Luật số 52/2014/QH13; chưa thấy sửa đổi khoản này tính đến 11/2026; hướng dẫn tại Điều 2 Nghị quyết 01/2024/NQ-HĐTP, hiệu lực 01/7/2024)</small></td></tr>
-<tr><td>“Công ty đang khó khăn, mong thông cảm”</td><td>Đạo đức, hoàn cảnh</td><td>Khó khăn tài chính không phải sự kiện bất khả kháng (BLDS 2015 Điều 156 khoản 1) <span class="tag">quan điểm / thực tiễn</span>. Có thể cho giãn nợ kèm cam kết bằng văn bản thay vì miễn</td></tr>
-<tr><td>“Theo cách hiểu của bên tôi, điều khoản này nghĩa là…”</td><td>Tranh chấp giải thích</td><td>Dùng quy tắc giải thích HĐ (BLDS 2015 Điều 404) và chứng cứ về ý chí chung của các bên khi giao kết (email, biên bản đàm phán) <span class="tag">chưa xác minh</span></td></tr>
-</table></div>
-
-<h3 id="tths" style="scroll-margin-top:64px">F. Áp dụng trong tố tụng hình sự</h3>
-<p>Học phần lấy toàn bộ ví dụ từ TTHS, nên đây là chỗ áp dụng thẳng nhất. Với pháp chế doanh nghiệp, công ty có thể bước vào vụ án hình sự với 4 tư cách. Mỗi tư cách cần một kiểu lập luận khác nhau.</p>
-<div class="note"><b>Căn cứ đối chiếu:</b> BLTTHS 101/2015/QH13, bản hợp nhất mới nhất 172/VBHN-VPQH (2026). Bản này đã gộp Luật 02/2021/QH15, Luật 99/2025/QH15 (hiệu lực 01/7/2025) và Luật 103/2025/QH15 (hiệu lực 01/7/2026). BLHS 2015 được sửa đổi 2017 và 2025 (Luật 86/2025/QH15, hiệu lực 01/7/2025). Tôi đã đối chiếu nguồn cho Điều 73 và Điều 322 BLTTHS. Các số điều khác trong mục này ghi theo bản gốc 2015, cần soát lại trên bản hợp nhất trước khi trích vào văn bản gửi đi. <span class="tag">chưa xác minh</span></div>
-
-<div class="tbl"><table>
-<tr><th>Tư cách của công ty</th><th>Tình huống điển hình</th><th>Tư thế lập luận</th><th>Vấn đề pháp lý (I) cốt lõi</th></tr>
-<tr><td><b>Bị hại</b> (bị hại có thể là cơ quan, tổ chức)</td><td>Nhân viên chiếm đoạt tiền, tài sản; đối tác dùng thủ đoạn gian dối để nhận hàng, nhận tiền</td><td>Cáo trạng: viết đơn tố giác, tham gia với người bảo vệ quyền lợi bị hại</td><td>Đây là <b>tội phạm hay tranh chấp dân sự</b>? (giống bài tập ẩu đả rồi lấy xe trong slide)</td></tr>
-<tr><td><b>Pháp nhân thương mại bị buộc tội</b> hoặc lãnh đạo bị điều tra</td><td>Các tội pháp nhân thương mại có thể phạm: trốn thuế, trốn đóng BHXH, vi phạm môi trường…</td><td>Bào chữa</td><td>Hành vi có đủ <b>cấu thành</b> không? Có đủ điều kiện để pháp nhân chịu trách nhiệm hình sự không (BLHS Điều 75)?</td></tr>
-<tr><td><b>Người có quyền lợi, nghĩa vụ liên quan</b></td><td>Tài sản công ty bị kê biên, tạm giữ làm vật chứng; công ty bị yêu cầu bồi thường thay</td><td>Bảo vệ</td><td>Tài sản có thuộc sở hữu hợp pháp của công ty và có liên quan đến tội phạm không?</td></tr>
-<tr><td><b>Người làm chứng</b> (nhân viên được triệu tập)</td><td>Cung cấp lời khai, tài liệu</td><td>Khách quan, “bản án”</td><td>Khai đúng sự kiện, không suy diễn; tài liệu giao nộp phải có biên bản</td></tr>
-</table></div>
-
-<h3>F1. Công ty là bị hại: viết đơn tố giác</h3>
-<div class="grid">
-<div class="box"><b class="t">Luận đề phải chứng minh</b>Hành vi có dấu hiệu tội phạm, tức có <b>thủ đoạn gian dối</b> hoặc ý thức chiếm đoạt <b>có từ trước</b>, chứ không chỉ là chậm trả nợ. Thiếu điểm này, cơ quan điều tra sẽ trả lời “quan hệ dân sự, đề nghị khởi kiện ra Tòa”.</div>
-<div class="box"><b class="t">Luận cứ cần có</b>
-<ul>
-<li>Chứng cứ trực tiếp: HĐ, chứng từ, sao kê, email thể hiện thông tin gian dối (giấy tờ giả, cam kết sai sự thật).</li>
-<li>Chứng cứ gián tiếp: bỏ trốn, cắt liên lạc, tẩu tán tài sản, dùng tiền sai mục đích.</li>
-<li>Trục thời gian: gian dối xảy ra <b>trước</b> khi nhận tài sản.</li>
-</ul></div>
-<div class="box"><b class="t">Rủi ro và lời khuyên</b>
-<ul>
-<li>Tố giác khi chỉ có tranh chấp dân sự có thể làm hỏng đàm phán, kéo dài vụ việc, và có thể bị phản tố về tội vu khống (BLHS Điều 156) nếu cố ý đưa thông tin sai.</li>
-<li>Song song giữ đường dân sự: gửi công văn đòi nợ trước (xem mục D) để có chứng cứ “đã yêu cầu nhưng bỏ trốn hoặc không trả”.</li>
-<li>Thời hạn giải quyết tố giác: theo BLTTHS Điều 147 (bản 2015: 20 ngày, có thể kéo dài) <span class="tag">chưa xác minh</span></li>
-</ul></div>
-</div>
-
-<h3>F2. Công ty hoặc lãnh đạo bị buộc tội: lập luận bào chữa</h3>
-<p>Bào chữa theo thứ tự <b>tố tụng → tội danh → hình phạt</b>, đúng như cấu trúc các bản bào chữa trong thư mục tài liệu của học phần:</p>
-<div class="flow">
-<div class="step"><b>1. Tố tụng</b>Tìm vi phạm thủ tục để bác <b>luận cứ</b> của bên buộc tội: chứng cứ thu thập sai trình tự thì mất tính hợp pháp. Ví dụ trong slide: không thông báo kết luận giám định trong 07 ngày (Điều 214); không giải thích trách nhiệm cho người làm chứng trước đối chất (Điều 189).</div><div class="arr">→</div>
-<div class="step"><b>2. Tội danh</b>Bác <b>luận đề</b> bằng cách kiểm từng yếu tố cấu thành: khách thể, mặt khách quan, chủ thể, mặt chủ quan. Chỉ cần phá được một yếu tố là đủ. Với pháp nhân, kiểm thêm các điều kiện ở BLHS Điều 75.</div><div class="arr">→</div>
-<div class="step"><b>3. Hình phạt</b>Đến bước này mới dùng 6 loại lí lẽ đời thường (nhân thân, đạo đức, quyền uy, thang độ…), gắn với tình tiết giảm nhẹ ở BLHS Điều 51 và bác tình tiết tăng nặng ở Điều 52.</div>
-</div>
-<div class="tbl"><table>
-<tr><th>Nguyên tắc TTHS</th><th>Dùng làm luận cứ thế nào</th></tr>
-<tr><td>Suy đoán vô tội (BLTTHS Điều 13)</td><td>Nghi ngờ không loại trừ được thì phải kết luận có lợi cho người bị buộc tội; dùng để chặn lập luận “loại trừ” của bên buộc tội (chứng minh gián tiếp có sức thuyết phục thấp)</td></tr>
-<tr><td>Xác định sự thật vụ án (Điều 15)</td><td>Trách nhiệm chứng minh thuộc cơ quan tiến hành tố tụng; người bị buộc tội có quyền nhưng không buộc phải chứng minh mình vô tội</td></tr>
-<tr><td>Tranh tụng bảo đảm (Điều 26)</td><td>Yêu cầu HĐXX xem xét đầy đủ chứng cứ gỡ tội, không chỉ chứng cứ buộc tội</td></tr>
-<tr><td>Tranh luận tại phiên tòa (Điều 322) <span class="tag">đã đối chiếu</span></td><td>KSV phải đưa chứng cứ, tài liệu và lập luận để đối đáp đến cùng từng ý kiến của bị cáo và người bào chữa; người tham gia tranh luận có quyền đáp lại. HĐXX không chấp nhận ý kiến nào thì phải nêu rõ lý do trong bản án. Vì vậy cần nêu từng luận điểm tách bạch, đánh số, để buộc KSV đáp từng điểm và để có căn cứ kháng cáo nếu bản án bỏ qua.</td></tr>
-<tr><td>Quyền của người bào chữa (Điều 73) <span class="tag">đã đối chiếu</span></td><td>Có mặt khi lấy lời khai, hỏi cung, đối chất, nhận dạng; được báo trước thời gian, địa điểm; kiểm tra, đánh giá và trình bày ý kiến về chứng cứ. Nếu bị hạn chế các quyền này thì ghi nhận lại để làm luận cứ vi phạm tố tụng.</td></tr>
-</table></div>
-
-<h3>F3. Khung bản bào chữa hoặc bản bảo vệ (theo học phần, áp vào vụ của công ty)</h3>
-<ol>
-<li><b>Mở đầu</b>: tư cách tham gia tố tụng; ghi nhận công sức của cơ quan tố tụng (thuật đắc nhân tâm, như mẫu luật sư trong vụ Phạm Công Danh); câu luận đề nêu rõ đồng ý phần nào, không đồng ý phần nào (mẫu Ví dụ 7 của Chương 2).</li>
-<li><b>Quan điểm về tố tụng</b>: mỗi vi phạm một luận điểm, theo IRAC (điều luật → sự kiện trong hồ sơ, ghi số bút lục → hệ quả: chứng cứ không hợp pháp).</li>
-<li><b>Quan điểm về tội danh</b>: lần lượt từng yếu tố cấu thành; chứng minh trực tiếp hoặc phản chứng.</li>
-<li><b>Tình tiết và hình phạt</b>: liệt kê tình tiết giảm nhẹ kèm điểm, khoản Điều 51 và chứng cứ (giấy khen, xác nhận khắc phục hậu quả…).</li>
-<li><b>Đề nghị</b>: cụ thể (trả hồ sơ điều tra bổ sung / tuyên không phạm tội / áp dụng khung nhẹ hơn / trả lại tài sản), mỗi đề nghị kèm căn cứ.</li>
-</ol>
-
-<h3>F4. Mốc thời hạn cần theo dõi</h3>
-<div class="tbl"><table>
-<tr><th>Mốc</th><th>Thời hạn</th><th>Căn cứ</th></tr>
-<tr><td>Thông báo kết luận giám định cho người tham gia tố tụng</td><td>07 ngày kể từ ngày nhận kết luận</td><td>BLTTHS Điều 214 khoản 2 (theo slide) <span class="tag">chưa xác minh</span></td></tr>
-<tr><td>Giải quyết tố giác, tin báo về tội phạm</td><td>20 ngày, có thể kéo dài</td><td>BLTTHS Điều 147 <span class="tag">chưa xác minh</span></td></tr>
-<tr><td>Kháng cáo bản án sơ thẩm</td><td>15 ngày kể từ ngày tuyên án</td><td>BLTTHS Điều 333 <span class="tag">chưa xác minh</span></td></tr>
-</table></div>
-<p class="mute">Khi có vụ việc thật, nên dựng trục thời gian sự kiện và trục văn bản pháp luật theo từng thời điểm: hành vi xảy ra trước 01/7/2025 có thể phải xét quy định chuyển tiếp của Luật 86/2025 (BLHS) và Luật 99/2025 (BLTTHS). Nguyên tắc chung là áp dụng luật có lợi cho người bị buộc tội (BLHS Điều 7).</p>
-
-<h3>G. Kiểm tra một văn bản lập luận trước khi gửi</h3>
-<ol class="check">
-<li>Đoạn đầu đã có câu luận đề (vấn đề + quan điểm công ty) chưa?</li>
-<li>Chọn đúng tư thế (buộc / đề nghị chế tài / đỡ / cân) cho người nhận chưa?</li>
-<li>Mỗi luận cứ có chứng cứ kèm theo (số văn bản, ngày, người ký) chưa?</li>
-<li>Có luận cứ nào chỉ dựa vào số đông, quyền uy hoặc đạo đức không? Có thì thay hoặc hạ xuống vai trò phụ.</li>
-<li>Luận cứ mạnh nhất đã đặt sát kết luận chưa?</li>
-<li>Các luận cứ có cùng hướng không, có câu nào tự mâu thuẫn không?</li>
-<li>Từ chỉ dẫn (vì, do đó, tuy… nhưng, nếu… thì) có dùng đúng quan hệ logic không?</li>
-<li>CSPL còn hiệu lực tại thời điểm sự kiện? Đã ghi đủ số hiệu, Điều, Khoản chưa?</li>
-<li>Kết luận có hành động, con số, thời hạn, hậu quả cụ thể chưa?</li>
-<li>Đã tự đóng vai đối tác bác lại văn bản này chưa? Họ sẽ bác ở tầng nào?</li>
-</ol>
-</section>
-
-
-<section id="ban-do">
-<h2>Bản đồ học phần</h2>
-<p class="big">Một câu: <b>lập luận = dùng luận cứ (chứng cứ + lí lẽ) dẫn người nghe tới kết luận</b>; lập luận pháp lý là lập luận đó khi luận cứ phải gắn với cơ sở pháp lý và chứng cứ hợp lệ; tranh luận là lập luận khi có đối phương phản bác.</p>
-<div class="flow">
-<div class="step"><b>Chương 1 · Nền</b>Khái niệm, thành tố (luận cứ – kết luận – từ chỉ dẫn), 3 cấp độ (phát ngôn, đoạn, văn bản), luận đề → luận điểm → luận cứ → luận chứng, lỗi thường gặp</div>
-<div class="arr">→</div>
-<div class="step"><b>Chương 2 · Pháp lý</b>4 loại văn bản tố tụng, 5 yêu cầu, mô hình IRAC/CRAC, chứng cứ 3 thuộc tính, 6 loại lí lẽ, phương pháp chứng minh và bác bỏ</div>
-<div class="arr">→</div>
-<div class="step"><b>Chương 3 · Tranh luận</b>Tranh luận khác tranh cãi, 3 đặc điểm, 3 yêu cầu, 5 kỹ năng (trình bày, nghe-ghi, phản biện, ngôn ngữ, tâm lý), rèn luyện</div>
-<div class="arr">+</div>
-<div class="step"><b>Nền · Logic học</b>Đây là phần kiểm tra lập luận có “đúng hình thức” không: 4 quy luật tư duy, khái niệm và định nghĩa, phán đoán, tam đoạn luận, bảng chân trị</div>
-</div>
-</section>
-
-<section id="c1">
-<h2>Chương 1 – Kỹ năng lập luận cơ bản</h2>
-
-<h3>1. Khái niệm và phân loại</h3>
-<ul>
-<li>Logic học gọi là suy luận: <i>tiền đề → kết luận</i>. Ngôn ngữ học (Nguyễn Đức Dân): lập luận là hoạt động ngôn từ, đưa lí lẽ để dẫn người nghe tới việc chấp nhận một kết luận: <i>lí lẽ → kết luận</i>.</li>
-<li>Miêu tả, trần thuật, thuyết minh, tự sự có thể làm tiền đề cho lập luận. Lập luận là 1 trong 4 nhân tố thuyết phục (cơ hội, lí lẽ, biểu cảm ở lời, thái độ người nghe).</li>
-</ul>
-<div class="grid">
-<div class="box"><b class="t">Theo mục đích</b><b>Chứng minh</b>: sự việc có/không, đúng/sai (dùng chứng cứ).<br><b>Giải thích</b>: lý do dẫn tới một kết quả (dùng lí lẽ).</div>
-<div class="box"><b class="t">Theo cấu tạo</b><b>Diễn dịch</b>: kết luận trước, luận cứ sau.<br><b>Quy nạp</b>: luận cứ trước, kết luận sau.<br><b>Tổng hợp</b> (tổng – phân – hợp).</div>
-</div>
-
-<h3>2. Ba thành tố của lập luận</h3>
-<div class="grid">
-<div class="box"><b class="t">Luận cứ (lí lẽ)</b>
-<ul>
-<li><b>Chứng cứ</b> (luận cứ thực tiễn): sự kiện, số liệu, văn bản, bút tích, lời khai… kiểm chứng được → giá trị lập luận cao, khó phản bác nếu xác thực.</li>
-<li><b>Lí lẽ khoa học</b>: chân lí đã kiểm chứng, định luật, quan điểm được thừa nhận rộng rãi.</li>
-<li><b>Lí lẽ đời thường</b> (lẽ thường): kinh nghiệm cộng đồng chấp nhận; đổi theo thời gian, nơi chốn; thường là đại tiền đề ẩn; <u>chỉ có giá trị thuyết phục, không có giá trị chân lí</u>.</li>
-</ul></div>
-<div class="box"><b class="t">Kết luận</b>Thông tin mới rút ra từ luận cứ; là phần quan trọng nhất và là dấu hiệu nhận diện lập luận. Vị trí linh hoạt (đầu, giữa, cuối); hình thức: khẳng định, phủ định, câu hỏi, đề nghị, lời khuyên. Kết luận có thể ẩn (vd lời khai “tôi vốn hay quên” → ngầm: không nhớ là bình thường).</div>
-<div class="box"><b class="t">Từ chỉ dẫn lập luận</b><b>Tác tử</b>: làm đổi hướng lập luận của một phát ngôn (“có <i>những</i> 100 ngàn” ≠ “<i>chỉ</i> có 100 ngàn”; “<i>đã</i>”, “<i>mới</i>”).<br><b>Kết tử</b>: nối luận cứ với kết luận. Dẫn nhập luận cứ (vì, do, bởi, nếu, nhưng) và dẫn nhập kết luận (nên, vậy, do đó); chia đồng hướng và nghịch hướng.</div>
-</div>
-
-<h3>3. Yêu cầu của luận cứ</h3>
-<div class="tbl"><table>
-<tr><th>Yêu cầu</th><th>Nội dung</th></tr>
-<tr><td><b>Hợp logic với kết luận</b></td><td>3 quan hệ: <b>nguyên nhân – kết quả</b> (vì… nên), <b>điều kiện – kết quả</b> (nếu… thì; giá như…), <b>nghịch nhân quả</b> (tuy/dù… nhưng)</td></tr>
-<tr><td><b>Hợp logic với nhau</b></td><td><b>Đẳng lập</b>: ngang hàng, bổ sung, phải <i>đồng hướng</i>. <b>Phụ thuộc</b>: bắc cầu (tam đoạn luận: mọi bác sĩ tốt nghiệp ĐH Y – Nam là bác sĩ – vậy…) hoặc móc xích (muốn A thì phải B, muốn B thì phải C…)</td></tr>
-<tr><td><b>Xác thực / thuyết phục</b></td><td>Chứng cứ có thật, kiểm chứng được; lí lẽ khoa học được thừa nhận rộng rãi; lí lẽ đời thường được cộng đồng đúc kết</td></tr>
-</table></div>
-
-<h3>4. Ba cấp độ lập luận</h3>
-<div class="grid">
-<div class="box"><b class="t">Phát ngôn (câu)</b>Câu kể hoặc câu hỏi có chức năng lập luận. Nội dung là 1 trong 3 quan hệ: nhân quả / điều kiện – kết quả / nghịch nhân quả.</div>
-<div class="box"><b class="t">Đoạn văn</b><b>6 thao tác</b>: diễn dịch, quy nạp, tổng hợp, nhân quả, so sánh, bác bỏ.<br><b>6 phép liên kết</b>: lặp (từ, cú pháp), thế (đại từ, đồng nghĩa), nối (quan hệ từ), liên tưởng (bao hàm, đồng loại, định vị, nhân quả), tỉnh lược, đối.</div>
-<div class="box"><b class="t">Văn bản</b><b>Liên kết chủ đề</b>: mọi luận điểm phục vụ luận đề.<br><b>Liên kết logic</b>: luận điểm sắp xếp theo trình tự hợp lý.</div>
-</div>
-<p class="mute">Cấu trúc tầng bậc: kết luận của bậc 1 trở thành luận cứ của bậc 2 (vd: con hiếu thảo → xã hội tốt đẹp → đạo làm con là vấn đề xã hội).</p>
-
-<h3>5. Xây dựng văn bản lập luận</h3>
-<div class="flow">
-<div class="step"><b>Luận đề</b>Vấn đề văn bản phải chứng minh; câu luận đề ở cuối đoạn mở đầu, nêu vấn đề + quan điểm; làm rõ khái niệm then chốt trước</div><div class="arr">→</div>
-<div class="step"><b>Luận điểm</b>Các ý chính; tập trung, đầy đủ, hệ thống</div><div class="arr">→</div>
-<div class="step"><b>Luận cứ</b>Chọn (cần thiết, xác thực, logic, đủ) → xếp → liên kết</div><div class="arr">→</div>
-<div class="step"><b>Luận chứng</b>Cách phối hợp các phép suy luận để nối luận cứ tới luận điểm</div>
-</div>
-<ul>
-<li><b>Sắp xếp luận cứ</b>: luận cứ hiệu lực mạnh nhất đặt sát kết luận; chiến thuật sức mạnh tăng dần, giảm dần, hoặc “xuống dốc – lên dốc”.</li>
-<li><b>Ngôn ngữ</b>: thuật ngữ thống nhất nghĩa; câu đa dạng; dùng linh hoạt từ chỉ dẫn và phép liên kết.</li>
-</ul>
-<h3>6. Lỗi thường gặp</h3>
-<ul>
-<li>Luận cứ không liên hệ logic với nhau hoặc sắp sai trật tự (vd liệt kê chiến công lẫn lộn niên đại, nhân vật).</li>
-<li>Luận cứ không liên hệ logic với kết luận (nói cò mà kết luận về trâu).</li>
-<li>Không tách bạch luận cứ (câu dài liền mạch, không chấm phẩy).</li>
-<li>Thiếu phương tiện liên kết, hoặc dùng sai kết tử (“không chăm chỉ <i>và</i> rất thông minh <i>nên</i> đậu” → phải là “tuy… nhưng”).</li>
-<li>Lí lẽ đời thường lạc đề hoặc suy diễn ngụy biện (vd “nước có IQ cao thì có đường sắt cao tốc”).</li>
-</ul>
-</section>
-
-<section id="c2">
-<h2>Chương 2 – Kỹ năng lập luận pháp lý</h2>
-<p><b>Khái niệm</b> (Lê Thị Hồng Vân): phương pháp lập luận để giải quyết vụ việc pháp lý, dựa trên cơ sở pháp lý để đưa chứng cứ, lí lẽ nhằm chứng minh, giải thích, khẳng định đúng/sai, làm cơ sở cho xét xử khách quan, đúng người, đúng tội. Dùng để chứng minh luận điểm của mình và phản bác quan điểm đối phương.</p>
-
-<h3>1. Bốn loại văn bản lập luận pháp lý</h3>
-<div class="tbl"><table>
-<tr><th>Văn bản</th><th>Chủ thể</th><th>Mục đích</th><th>Kết luận</th></tr>
-<tr><td>Cáo trạng</td><td>VKS (thay cơ quan điều tra)</td><td>Chứng minh hành vi phạm tội: nguyên nhân, diễn biến, chứng cứ, thiệt hại, biện pháp ngăn chặn, tình tiết tăng nặng/giảm nhẹ</td><td>Tội danh, điều, khoản, điểm BLHS áp dụng</td></tr>
-<tr><td>Luận tội</td><td>VKS tại phiên tòa</td><td>Quan điểm giải quyết vụ án, đề nghị tội danh, mức hình phạt</td><td>Giữ, thay đổi, bổ sung hoặc rút truy tố, kèm CSPL</td></tr>
-<tr><td>Bào chữa / bảo vệ</td><td>Luật sư</td><td>Bảo vệ bị cáo/bị hại/đương sự: quan điểm về tố tụng, tội danh, khung hình phạt, chứng cứ, tình tiết</td><td>Đề xuất hướng xét xử có lợi cho thân chủ</td></tr>
-<tr><td>Bản án</td><td>HĐXX</td><td>Phân tích, đánh giá toàn diện tình tiết theo điều luật</td><td>Khẳng định đúng/sai và mức án</td></tr>
-</table></div>
-
-<h3>2. Đặc điểm và 5 yêu cầu</h3>
-<div class="grid">
-<div class="box"><b class="t">Đặc điểm</b>
-<ul>
-<li>Mục đích kép: khẳng định chân lý <i>và</i> thuyết phục.</li>
-<li>Cả nói và viết; luôn chặt, logic, nhất quán.</li>
-<li>Kết hợp lí lẽ khoa học (luật) với lí lẽ đời thường.</li>
-<li>Chứng cứ xác thực, thu thập khách quan, nguồn gốc tin cậy.</li>
-</ul></div>
-<div class="box"><b class="t">Yêu cầu</b>
-<ul>
-<li><b>Khách quan</b>: không thêm bớt, nhiều nguồn, nhiều góc nhìn.</li>
-<li><b>Logic</b>: luận cứ gắn chặt kết luận và gắn chặt nhau.</li>
-<li><b>Chặt chẽ, toàn diện</b>: đặt vấn đề trong nhiều mối quan hệ.</li>
-<li><b>Rõ ràng, mạch lạc</b>: nói rõ đúng/sai, có/không; từ đơn nghĩa.</li>
-<li><b>Thuyết phục</b>: phối hợp chứng cứ với nhiều loại lí lẽ.</li>
-</ul></div>
-</div>
-
-<h3>3. Mô hình IRAC (biến thể CRAC: nêu kết luận trước)</h3>
-<div class="flow">
-<div class="step"><b>I · Issue</b>Vấn đề pháp lý cần giải quyết là gì?</div><div class="arr">→</div>
-<div class="step"><b>R · Rule</b>Luật, điều khoản, án lệ nào áp dụng?</div><div class="arr">→</div>
-<div class="step"><b>A · Application</b>Chứng cứ, lí lẽ nào cho thấy điều kiện được/không được thỏa mãn?</div><div class="arr">→</div>
-<div class="step"><b>C · Conclusion</b>Kết luận cuối, khẳng định lại tuyên bố ban đầu</div>
-</div>
-<p class="mute">Bài tập mẫu trong slide: khoản 2 Điều 214 BLTTHS 2015 (thông báo kết luận giám định trong 07 ngày) [R] → bị cáo không nhận được thông báo [A] → vi phạm nghiêm trọng thủ tục tố tụng, tước quyền đề nghị giám định lại [C].</p>
-
-<h3>4. Sáu bước xây dựng lập luận pháp lý</h3>
-<ol>
-<li><b>Xác định vấn đề pháp lý</b>: từ dữ kiện, xác định ngành luật, chế định; nêu ngắn, đúng trọng tâm, có quan điểm (vd: nợ tiền → ẩu đả → B lấy xe A về: “cướp tài sản” hay quan hệ dân sự?).</li>
-<li><b>Xác định điều luật áp dụng</b>: luật, văn bản, án lệ; phải gắn chặt với tình tiết; chú ý luật đúng thời điểm (vd di chúc lập 2011 áp dụng BLDS 2005; BLHS 2015 thay tội “cố ý làm trái” bằng tội danh cụ thể).</li>
-<li><b>Xây hệ thống luận điểm</b>: chính xác, nhất quán, sắp xếp có hệ thống.</li>
-<li><b>Xây hệ thống luận cứ</b>: chứng cứ + lí lẽ (xem dưới).</li>
-<li><b>Chứng minh và bác bỏ</b>.</li>
-<li><b>Sử dụng ngôn ngữ</b> pháp lý chuẩn xác.</li>
-</ol>
-
-<h3>5. Chứng cứ trong lập luận pháp lý</h3>
-<div class="grid">
-<div class="box"><b class="t">3 thuộc tính (TTHS)</b><b>Khách quan</b>: có thật, không bị bóp méo.<br><b>Liên quan</b>: gắn với sự kiện cần chứng minh.<br><b>Hợp pháp</b>: thu thập, kiểm tra đúng trình tự luật định.<br><small>Tín lực = hiệu lực chứng minh của chứng cứ.</small></div>
-<div class="box"><b class="t">Phân loại</b><b>Tiên lập</b> (có trước phiên tòa): tang vật, bút tích, tài liệu, lời khai.<br><b>Hậu lập</b> (tại phiên tòa): nhân chứng, sự thừa nhận của bị cáo, sự suy đoán.</div>
-</div>
-
-<h3>6. Sáu loại lí lẽ đời thường hay dùng trong tố tụng</h3>
-<div class="tbl"><table>
-<tr><th>Lí lẽ</th><th>Bản chất</th><th>Điểm yếu / lưu ý</th></tr>
-<tr><td>Hành vi cá nhân</td><td>“Nhìn người đoán việc, nhìn việc đoán người”: phẩm chất, lối sống, lời nói</td><td>Có thể thành tình tiết tăng nặng hoặc giảm nhẹ</td></tr>
-<tr><td>Nhân thân</td><td>Nhân thân tốt, gia đình có công</td><td>Dùng mạnh ở phần hình phạt, yếu ở phần định tội</td></tr>
-<tr><td>Đạo đức</td><td>Ơn nghĩa, truyền thống, “không thể làm khác”</td><td>Dễ bị phản bác là cảm tính</td></tr>
-<tr><td>Số đông</td><td>“Ai cũng làm vậy”</td><td><b>Dễ bị bác</b>: trái nguyên tắc thượng tôn pháp luật, dễ thành ngụy biện</td></tr>
-<tr><td>Quyền uy</td><td>Làm theo áp lực cấp trên, người có quyền</td><td>Dễ được cảm thông nhưng không loại trừ trách nhiệm</td></tr>
-<tr><td>Thang độ so sánh</td><td>Đổi thang đánh giá (hơn–kém, thân–sơ) để đổi cách nhìn</td><td>Thuyết phục cao; không tuyệt đối hóa thang độ</td></tr>
-</table></div>
-<p class="mute">File giải đề còn dùng thêm: lí lẽ tuổi tác, lí lẽ “chẻ đôi” (đặt hai lựa chọn đối lập).</p>
-
-<h3>7. Chứng minh và bác bỏ</h3>
-<div class="grid">
-<div class="box"><b class="t">Chứng minh trực tiếp</b>Luận cứ đúng → luận đề đúng. Vd: Trí chỉ là thành viên góp vốn + công ty TNHH do giám đốc điều hành → Trí không thể điều hành, không thể bắt giữ người.</div>
-<div class="box"><b class="t">Chứng minh gián tiếp</b><b>Phản chứng</b>: chứng minh phản luận đề sai → luận đề đúng.<br><b>Loại trừ</b>: loại mọi khả năng khác (A ngoại phạm, B có nhân chứng → C). Sức thuyết phục thấp hơn, nên kèm cách khác.</div>
-<div class="box"><b class="t">Bác bỏ</b><b>Luận đề</b>: bác dữ kiện; chỉ ra hệ quả sai; chứng minh phản luận đề đúng; vạch ngụy biện.<br><b>Luận cứ</b>: chỉ ra chứng cứ giả, đáng ngờ, thu thập sai trình tự → đủ để đổ luận đề.<br><b>Luận chứng</b>: chỉ ra cách suy luận sai.</div>
-</div>
-</section>
-
-<section id="c3">
-<h2>Chương 3 – Kỹ năng tranh luận pháp lý</h2>
-<div class="grid">
-<div class="box"><b class="t">Tranh luận ≠ tranh cãi</b>Cả hai đều có đối lập quan điểm. Tranh luận dùng lí lẽ, theo quy tắc logic; tranh cãi dùng lời lẽ tùy tiện, cảm tính.</div>
-<div class="box"><b class="t">Tranh luận pháp lý</b>Hoạt động tố tụng tại phiên tòa: LS, đương sự, KSV đưa lập luận, căn cứ pháp luật, đối đáp để làm sáng tỏ vụ án và bảo vệ quyền lợi hợp pháp.</div>
-<div class="box"><b class="t">3 đặc điểm</b><b>Đối lập</b>: vừa bảo vệ mình vừa bác đối phương.<br><b>Cạnh tranh</b>: dựa vào ngôn từ, kiến thức.<br><b>Tương tác</b>: luân phiên nói – nghe, tác động tâm lý.</div>
-<div class="box"><b class="t">3 yêu cầu</b><b>Trí tuệ</b>: nghe nhanh, nghĩ nhanh, đánh vào sơ hở.<br><b>Khách quan, bình đẳng</b>: không dùng quyền uy, số đông để ép.<br><b>Văn hóa</b>: tôn trọng, cầu thị, giữ quan hệ.</div>
-</div>
-<h3>Năm kỹ năng tranh luận</h3>
-<div class="tbl"><table>
-<tr><th>Kỹ năng</th><th>Cốt lõi</th></tr>
-<tr><td>Trình bày vấn đề</td><td>Xác định trọng tâm, khái niệm cốt lõi, độ tin cậy thông tin, giả định ẩn; phân loại vấn đề; nêu luận cứ mạnh nhất trước, đi thẳng vào vấn đề</td></tr>
-<tr><td>Nghe và ghi</td><td>Ghi mấu chốt lời đối phương để kịp phản biện</td></tr>
-<tr><td>Phản biện</td><td>Nhạy bén; khách quan, toàn diện; dùng quy luật logic, nhận diện và bác ngụy biện</td></tr>
-<tr><td>Ngôn ngữ</td><td>Ngắn, rõ, chừng mực; không khiếm nhã; sắc sảo, logic</td></tr>
-<tr><td>Chiến thuật tâm lý</td><td><b>Cài bẫy</b> (câu hỏi dẫn dụ: bị cáo chối lấy ví nhưng lỡ nói “trong ví không có tai nghe”); <b>đắc nhân tâm</b> (mở đầu ghi nhận đối phương, giữ thể diện cho họ); <b>kiểm soát cảm xúc</b> (thừa nhận sai, bình tĩnh trước khiêu khích)</td></tr>
-</table></div>
-<p><b>Rèn luyện</b>: tư duy phản biện (nhạy bén, khách quan, toàn diện, logic, độc lập), ngôn ngữ (thuật ngữ đúng nghĩa gốc, kết hợp chứng cứ với lí lẽ, phi ngôn ngữ), kỹ năng nói (phát âm, ngữ điệu, nhấn, ngừng đúng lúc).</p>
-</section>
-
-<section id="logic">
-<h2>Logic học – nền của lập luận</h2>
-<p class="big">Kỹ năng lập luận trả lời câu hỏi <i>có thuyết phục không</i>. Logic học trả lời câu hỏi <i>có đúng hình thức không</i>: kết luận có thật sự rút ra được từ tiền đề hay không, bất kể nội dung. Một lập luận pháp lý tốt phải qua được cả hai cửa.</p>
-<div class="flow">
-<div class="step"><b>Khái niệm</b>Nội hàm, ngoại diên; quan hệ; định nghĩa; phân chia</div><div class="arr">→</div>
-<div class="step"><b>Phán đoán</b>Đơn (A, E, I, O, chu diên); phức (và, hoặc, nếu… thì)</div><div class="arr">→</div>
-<div class="step"><b>Suy luận</b>Trực tiếp (đổi chỗ, đổi chất, hình vuông); tam đoạn luận đơn và điều kiện</div><div class="arr">→</div>
-<div class="step"><b>Quy luật tư duy</b>Đồng nhất, cấm mâu thuẫn, triệt tam, lý do đầy đủ</div>
-</div>
-
-<h3>1. Bốn quy luật cơ bản của tư duy</h3>
-<div class="tbl"><table>
-<tr><th>Quy luật</th><th>Nội dung</th><th>Vi phạm điển hình (từ đề thi)</th><th>Trong lập luận pháp lý</th></tr>
-<tr><td><b>Đồng nhất</b></td><td>Tư tưởng đã định hình thì phải giữ nguyên trong suốt lập luận: khái niệm thống nhất, không đánh tráo, diễn đạt chính xác</td><td>Đổi “viện trợ” thành “bồi thường” (đổi bản chất); “bố nuôi vô sinh nên con không có con – đó là di truyền” (đánh đồng bố nuôi với bố ruột)</td><td>Thuật ngữ trong HĐ, công văn phải dùng một nghĩa duy nhất; đánh tráo khái niệm là lỗi “4 hạn từ” trong tam đoạn luận</td></tr>
-<tr><td><b>Cấm mâu thuẫn</b></td><td>Hai phán đoán mâu thuẫn về cùng đối tượng, cùng thời gian, cùng quan hệ không thể cùng đúng</td><td>“Mộc không gì đâm thủng” và “giáo cái gì cũng đâm thủng”; “sóng xung kích nhanh hơn âm thanh, vừa nghe tiếng nổ thì bị nghiền nát”</td><td>Lời khai, điều khoản HĐ tự mâu thuẫn là điểm tấn công mạnh nhất khi bác bỏ luận cứ</td></tr>
-<tr><td><b>Triệt tam</b> (loại trừ cái thứ ba)</td><td>Cùng một lúc, hoặc A hoặc không A, không có khả năng thứ ba</td><td>Câu trả lời lấp lửng “vừa đúng vừa không đúng”</td><td>Kết luận pháp lý phải rõ có/không; là nền của chứng minh phản chứng (phản luận đề sai → luận đề đúng)</td></tr>
-<tr><td><b>Lý do đầy đủ</b></td><td>Tư tưởng chỉ được coi là đúng khi có đủ căn cứ: sự kiện có thật, có quan hệ nhân quả, thu thập đúng thủ tục, được khoa học, thực tế hoặc pháp luật xác nhận</td><td>“Đa số ủng hộ ông Minh nên ông Minh đúng”; “khoa học chưa chứng minh có ma nên chắc chắn không có ma”</td><td>Chính là yêu cầu chứng cứ khách quan, liên quan, hợp pháp; lí lẽ số đông và quyền uy dễ bị bác vì vi phạm quy luật này</td></tr>
-</table></div>
-
-<h3>2. Khái niệm, định nghĩa, phân chia</h3>
-<div class="grid">
-<div class="box"><b class="t">6 quan hệ giữa khái niệm</b><b>Tương thích</b>: đồng nhất (A = B), lệ thuộc (A nằm trong B), giao nhau.<br><b>Không tương thích</b>: mâu thuẫn (A và không A), đối chọi (cùng nằm trong một khái niệm chung, không phủ kín), ngang hàng.<br><small>Vd: Công ty = TNHH + cổ phần + hợp danh; TNHH = một thành viên + hai thành viên trở lên (khoản 6, 7 Điều 4 LDN 2020, theo đề thi).</small></div>
-<div class="box"><b class="t">Mở rộng / thu hẹp</b>Mở rộng: <b>bớt</b> dấu hiệu nội hàm → ngoại diên lớn hơn (người thành niên → người).<br>Thu hẹp: <b>thêm</b> dấu hiệu → ngoại diên nhỏ hơn (cử tri → cử tri nam → cử tri nam trên 30 tuổi).<br><small>Nội hàm và ngoại diên tỉ lệ nghịch.</small></div>
-<div class="box"><b class="t">4 quy tắc định nghĩa</b>
-<ul>
-<li><b>Cân đối</b>: ngoại diên hai vế bằng nhau. Lỗi: quá rộng (“việc làm là hoạt động tạo ra thu nhập”), quá hẹp (“đồng phạm là hai người cố ý cùng thực hiện tội phạm” – thiếu “từ hai người trở lên”), giao nhau.</li>
-<li><b>Không vòng quanh</b>: không dùng A để định nghĩa B rồi dùng B để định nghĩa A.</li>
-<li><b>Ngắn gọn</b>: vừa đủ dấu hiệu bản chất.</li>
-<li><b>Rõ ràng, chính xác</b>: không dùng hình ảnh, ẩn dụ.</li>
-</ul></div>
-<div class="box"><b class="t">4 quy tắc phân chia</b>
-<ul>
-<li><b>Cân đối</b>: không thiếu, không thừa.</li>
-<li><b>Loại trừ</b>: các thành phần không giao nhau.</li>
-<li><b>Nhất quán</b>: chỉ dùng một cơ sở phân chia.</li>
-<li><b>Liên tục</b>: chia xuống cấp gần nhất.</li>
-</ul></div>
-</div>
-<div class="note"><b>Áp dụng soạn thảo:</b> Điều khoản “Giải thích từ ngữ” của hợp đồng, điều lệ, quy chế chính là bài tập định nghĩa. Định nghĩa quá rộng làm nghĩa vụ phình ra (vd “Thông tin mật là mọi thông tin liên quan đến Bên A”); quá hẹp thì bỏ lọt (vd liệt kê “Sự kiện bất khả kháng” bằng danh sách đóng). Danh mục phân loại (loại vi phạm, loại tài sản) phải theo một cơ sở và loại trừ nhau, nếu không sẽ sinh tranh chấp xem một trường hợp thuộc mục nào.</div>
-
-<h3>3. Phán đoán đơn: A, E, I, O và chu diên</h3>
-<div class="tbl"><table>
-<tr><th>Dạng</th><th>Công thức</th><th>Chu diên</th><th>Ví dụ pháp lý</th></tr>
-<tr><td>A – khẳng định chung</td><td>Mọi S là P</td><td>S+ P−</td><td>Doanh nghiệp tư nhân là DN không có tư cách pháp nhân</td></tr>
-<tr><td>E – phủ định chung</td><td>Mọi S không là P</td><td>S+ P+</td><td>Mọi công chức không là đối tượng có quyền thành lập doanh nghiệp</td></tr>
-<tr><td>I – khẳng định riêng</td><td>Một số S là P</td><td>S− P−</td><td>Một số hành vi nguy hiểm cho xã hội là tội phạm</td></tr>
-<tr><td>O – phủ định riêng</td><td>Một số S không là P</td><td>S− P+</td><td>Có hành vi cho vay không là hành vi bất hợp pháp</td></tr>
-</table></div>
-<p class="mute">Chu diên (+) là hạn từ được nói tới toàn bộ ngoại diên. Mẹo nhớ: chủ từ chu diên ở phán đoán chung (A, E); thuộc từ chu diên ở phán đoán phủ định (E, O). Phán đoán đơn nhất (tên riêng) được tính như phán đoán chung.</p>
-<div class="grid">
-<div class="box"><b class="t">Hình vuông logic</b>
-<ul>
-<li>A – O và E – I: <b>mâu thuẫn</b> (một đúng thì một sai).</li>
-<li>A – E: <b>đối chọi trên</b> (không cùng đúng, có thể cùng sai).</li>
-<li>I – O: <b>đối chọi dưới</b> (không cùng sai, có thể cùng đúng).</li>
-<li>A → I, E → O: <b>thứ bậc</b> (chung đúng thì riêng đúng; riêng sai thì chung sai).</li>
-</ul>
-<small>Vd: “Hành vi nguy hiểm cho xã hội là tội phạm” (A) sai → O đúng: một số hành vi nguy hiểm cho xã hội không là tội phạm.</small></div>
-<div class="box"><b class="t">Suy luận trực tiếp</b>
-<div class="tbl"><table style="min-width:0">
-<tr><th></th><th>Đổi chỗ</th><th>Đổi chất</th><th>Đổi chất + chỗ</th></tr>
-<tr><td>A</td><td>I (A nếu S = P)</td><td>E</td><td>E</td></tr>
-<tr><td>E</td><td>E</td><td>A</td><td>I</td></tr>
-<tr><td>I</td><td>I</td><td>O</td><td>không được</td></tr>
-<tr><td>O</td><td>không được</td><td>I</td><td>I</td></tr>
-</table></div>
-<small>Quy tắc: hạn từ không chu diên ở tiền đề thì không được chu diên ở kết luận. Đổi chất là giữ S, đổi “là” ↔ “không là” và P → không P.</small></div>
-</div>
-
-<h3>4. Phán đoán phức và bảng chân trị</h3>
-<div class="tbl"><table>
-<tr><th>Phép</th><th>Ký hiệu</th><th>Cách nói</th><th>Sai khi</th></tr>
-<tr><td>Hội (liên kết)</td><td>a ∧ b</td><td>và, vừa… vừa, không những… mà còn, tuy… nhưng</td><td>có ít nhất một vế sai</td></tr>
-<tr><td>Tuyển lỏng</td><td>a ∨ b</td><td>hoặc (có thể cả hai)</td><td>cả hai cùng sai</td></tr>
-<tr><td>Tuyển chặt</td><td>a ⊻ b</td><td>hoặc… hoặc (chỉ một)</td><td>hai vế cùng đúng hoặc cùng sai</td></tr>
-<tr><td>Kéo theo</td><td>a → b</td><td>nếu a thì b; hễ a thì b; có b khi có a</td><td>a đúng mà b sai</td></tr>
-<tr><td>Điều kiện cần</td><td>¬a → ¬b (tức b → a)</td><td><b>chỉ</b> a <b>mới</b> b; không b trừ phi a</td><td>b đúng mà a sai</td></tr>
-<tr><td>Tương đương</td><td>a ↔ b</td><td>khi và chỉ khi</td><td>hai vế khác giá trị</td></tr>
-</table></div>
-<div class="grid">
-<div class="box"><b class="t">Hệ thức tương đương hay thi</b>
-a → b ≡ ¬b → ¬a ≡ ¬a ∨ b ≡ ¬(a ∧ ¬b)<br>
-a ∨ b ≡ ¬a → b ≡ ¬b → a ≡ ¬(¬a ∧ ¬b)<br>
-a ∧ b ≡ ¬(a → ¬b) ≡ ¬(¬a ∨ ¬b)<br>
-De Morgan: ¬(a ∧ b) ≡ ¬a ∨ ¬b; ¬(a ∨ b) ≡ ¬a ∧ ¬b<br>
-a → (b ∧ c) ≡ (a → b) ∧ (a → c)<br>
-<small>Vd: “Đã uống rượu bia thì không lái xe” (a → ¬b) ≡ “Lái xe thì không uống rượu bia” ≡ “Không uống rượu bia hoặc không lái xe” ≡ “Không có chuyện uống rượu bia mà lái xe”.</small></div>
-<div class="box"><b class="t">Kiểm tra quy luật logic bằng bảng chân trị</b>
-<ol>
-<li>Đếm số phán đoán đơn n → 2ⁿ dòng.</li>
-<li>Ký hiệu hóa suy luận thành [(tiền đề 1) ∧ (tiền đề 2)] → kết luận.</li>
-<li>Tính từng cột theo thứ tự ngoặc.</li>
-<li>Cột phép chính <b>đúng ở mọi dòng</b> thì là quy luật logic (suy luận đúng); có một dòng sai là suy luận sai.</li>
-</ol></div>
-</div>
-
-<h3>5. Tam đoạn luận</h3>
-<div class="grid">
-<div class="box"><b class="t">Tam đoạn luận đơn</b>Ba hạn từ: <b>Đ</b> (đại từ, thuộc từ của kết luận), <b>T</b> (tiểu từ, chủ từ của kết luận), <b>M</b> (trung từ, chỉ có ở tiền đề).
-<ol>
-<li>Chỉ có đúng 3 hạn từ (lỗi 4 hạn từ = đánh tráo khái niệm).</li>
-<li>M phải chu diên ít nhất một lần.</li>
-<li>Hạn từ không chu diên ở tiền đề thì không chu diên ở kết luận.</li>
-<li>Hai tiền đề phủ định → không rút ra kết luận.</li>
-<li>Một tiền đề phủ định → kết luận phủ định.</li>
-<li>Hai tiền đề riêng → không rút ra kết luận; một tiền đề riêng → kết luận riêng.</li>
-</ol>
-<small>Cách làm bài: liệt kê 3 hạn từ, ghi dấu chu diên (+/−) theo dạng A/E/I/O, đối chiếu từng quy tắc.</small></div>
-<div class="box"><b class="t">Tam đoạn luận điều kiện</b>
-<ul>
-<li><b>Quyết tiền</b> (modus ponens): a → b; a; vậy b. <span class="tag">đúng</span></li>
-<li><b>Chối hậu</b> (modus tollens): a → b; ¬b; vậy ¬a. <span class="tag">đúng</span></li>
-<li>Từ ¬a suy ra ¬b (phủ định tiền đề). <span class="tag" style="background:var(--acc2)">sai</span></li>
-<li>Từ b suy ra a (khẳng định hậu quả). <span class="tag" style="background:var(--acc2)">sai</span></li>
-</ul>
-<small>Vd đề thi: “Nếu vợ đang mang thai thì chồng không có quyền yêu cầu ly hôn. Vợ anh A vừa sinh con, vậy anh A có quyền yêu cầu ly hôn” → phủ định tiền đề, sai logic.</small></div>
-</div>
-<div class="note"><b>Đúng logic khác với đúng luật.</b> Ví dụ ly hôn ở trên còn sai cả về nội dung: theo Luật Hôn nhân và gia đình 2014, Điều 51 khoản 3, chồng không có quyền yêu cầu ly hôn khi vợ đang có thai, <b>sinh con</b> hoặc đang nuôi con dưới 12 tháng tuổi <span class="tag">quy định rõ</span> <small>(Luật số 52/2014/QH13; chưa thấy sửa đổi khoản này tính đến 11/2026; hướng dẫn tại Điều 2 Nghị quyết 01/2024/NQ-HĐTP, hiệu lực 01/7/2024)</small>. Đại tiền đề trong đề đã bỏ sót hai trường hợp, nên suy luận vừa sai hình thức vừa sai tiền đề. Khi phân tích lập luận của đối phương, kiểm tra cả hai: tiền đề có đúng luật không và cách suy có đúng logic không.</div>
-
-<h3>6. Logic học nối với lập luận pháp lý</h3>
-<div class="tbl"><table>
-<tr><th>Logic học</th><th>Kỹ năng lập luận / pháp chế</th><th>Dùng thế nào</th></tr>
-<tr><td>Tam đoạn luận đơn</td><td>IRAC: R là đại tiền đề, A là tiểu tiền đề, C là kết luận</td><td>Quy tắc “M phải chu diên” = điều luật phải áp dụng cho <b>mọi</b> trường hợp thuộc loại đó. Nếu luật chỉ nói “một số” (có ngoại lệ) thì không thể kết luận chắc chắn cho vụ việc</td></tr>
-<tr><td>Lỗi 4 hạn từ</td><td>Đánh tráo khái niệm (vi phạm quy luật đồng nhất)</td><td>Soát xem thuật ngữ trong điều luật và trong sự kiện có cùng nghĩa không (vd “người đại diện” theo pháp luật và theo ủy quyền)</td></tr>
-<tr><td>Quyết tiền, chối hậu</td><td>Áp điều khoản “nếu… thì” của HĐ</td><td>Đối tác lập luận “bên tôi không vi phạm điều X nên được hưởng Y” thường là lỗi phủ định tiền đề</td></tr>
-<tr><td>“Chỉ… mới” và “nếu… thì”</td><td>Soạn điều kiện trong HĐ</td><td>“Bên B được chấm dứt HĐ <b>nếu</b> Bên A chậm thanh toán quá 30 ngày” không loại trừ các căn cứ chấm dứt khác; “<b>chỉ khi</b>” thì loại trừ. Chọn đúng từ theo ý định bảo vệ công ty</td></tr>
-<tr><td>“và” / “hoặc”</td><td>Điều kiện cộng dồn hay thay thế</td><td>“A và B” đòi đủ cả hai; “A hoặc B” chỉ cần một. Sai một chữ có thể đảo ngược nghĩa vụ</td></tr>
-<tr><td>Tam đoạn luận lựa chọn (a ∨ b; ¬a; vậy b)</td><td>Chứng minh loại trừ</td><td>Chỉ đúng khi đã liệt kê <b>đủ</b> mọi khả năng; bỏ sót một khả năng là lập luận đổ</td></tr>
-<tr><td>Quy luật lý do đầy đủ</td><td>Chứng cứ khách quan, liên quan, hợp pháp</td><td>Lí lẽ số đông, quyền uy, đạo đức không đủ làm căn cứ kết luận đúng/sai</td></tr>
-<tr><td>Hình vuông logic</td><td>Bác bỏ</td><td>Để bác một khẳng định chung (A) chỉ cần một phản ví dụ (O đúng); để bác một khẳng định riêng (I) phải chứng minh phủ định chung (E)</td></tr>
-</table></div>
-
-<h3>7. Ôn thi Logic học</h3>
-<div class="tbl"><table>
-<tr><th>Dạng câu hỏi (theo các đề 13 lớp)</th><th>Cách làm</th></tr>
-<tr><td>Tư tưởng vi phạm quy luật nào</td><td>Gọi tên quy luật, chỉ chỗ vi phạm, giải thích một câu</td></tr>
-<tr><td>Vẽ sơ đồ quan hệ khái niệm (Venn)</td><td>Xác định từng cặp: đồng nhất, lệ thuộc, giao, mâu thuẫn, đối chọi, ngang hàng</td></tr>
-<tr><td>Mở rộng / thu hẹp 3 khái niệm</td><td>Bớt hoặc thêm dấu hiệu nội hàm theo từng bậc gần nhất</td></tr>
-<tr><td>Tìm lỗi và sửa định nghĩa</td><td>Đặt A là B, so ngoại diên: quá rộng / quá hẹp / giao nhau / vòng quanh</td></tr>
-<tr><td>Đổi chỗ, đổi chất, hình vuông logic</td><td>Xác định dạng A/E/I/O, ghi chu diên, áp bảng ở mục 3</td></tr>
-<tr><td>3 phán đoán tương đương</td><td>Ký hiệu hóa rồi dùng a → b ≡ ¬b → ¬a ≡ ¬a ∨ b ≡ ¬(a ∧ ¬b)</td></tr>
-<tr><td>Xét tam đoạn luận đơn</td><td>Liệt kê hạn từ, chu diên, đối chiếu 6 quy tắc</td></tr>
-<tr><td>Xét suy luận điều kiện, kiểm tra công thức</td><td>Quyết tiền / chối hậu; hoặc lập bảng chân trị</td></tr>
-</table></div>
-<div class="note"><b>File “[Logic hoc] Giải đề thi các khóa” có lời giải sai, không nên chép nguyên:</b>
-<ul>
-<li>Lớp TM47 – Đề 2, câu 2: “mất NLHVDS → không đủ điều kiện kết hôn; A mất NLHVDS; vậy A không đủ điều kiện” là <b>quyết tiền, đúng logic</b>. Lời giải ghi “sai do vi phạm quy tắc quyết tiền” là nhầm do ký hiệu hóa sai kết luận.</li>
-<li>Lớp CLC 43B, câu 4: lập luận của thầy phù thủy (a → b; ¬b; vậy ¬a) là <b>chối hậu</b>, còn lập luận của diễn giả (¬a → ¬b; ¬a; vậy ¬b) là <b>quyết tiền</b>. Kết luận “đúng logic” không sai, nhưng tên quy tắc bị đảo.</li>
-<li>Lớp TM47 – Đề 1, câu 1: hai tiền đề A cùng có chủ từ “công ty TNHH một thành viên” (trung từ chu diên ở cả hai), kết luận dạng I. Đây là tam đoạn luận hình 3 dạng AAI, thường được coi là đúng. Lời giải ghi “sai” cần xem lại với giảng viên.</li>
-<li>Lớp DS 44A: câu “Nộp thuế là quyền và nghĩa vụ của mỗi công dân” được giải là vi phạm cấm mâu thuẫn. Đây là cách hiểu của người giải, có thể tranh luận.</li>
-</ul></div>
-</section>
-
-<section id="on-thi">
-<h2>Ôn thi – dạng đề và khung trả lời</h2>
-<div class="tbl"><table>
-<tr><th>Dạng đề</th><th>Làm gì</th><th>Khung phân tích phải nêu</th></tr>
-<tr><td>Phát ngôn lập luận (1 câu)</td><td>Viết 1 câu, đánh số luận cứ (1), (2)</td><td>Luận cứ (loại: chứng cứ trực tiếp/gián tiếp; lí lẽ khoa học/đời thường – loại nào), kết luận, quan hệ giữa luận cứ (đẳng lập, bổ sung, tuyển chọn…), quan hệ luận cứ – kết luận (nhân quả / điều kiện / nghịch nhân quả)</td></tr>
-<tr><td>Đoạn lập luận</td><td>Viết 1 đoạn, đánh số câu</td><td>Như trên + phương tiện liên kết (lặp, thế, nối, liên tưởng, tỉnh lược, đối) + thao tác lập luận (diễn dịch, quy nạp, tổng hợp, nhân quả, so sánh, bác bỏ)</td></tr>
-<tr><td>Văn bản lập luận</td><td>Mở đầu – khai triển – kết luận, đánh số luận cứ</td><td>Liên kết hình thức + liên kết nội dung (chủ đề, logic); biện pháp tăng hiệu quả (phản biện ý kiến trái chiều, sắp luận cứ theo sức mạnh, lí lẽ quyền uy pháp lý…)</td></tr>
-<tr><td>Sắp xếp câu cho sẵn</td><td>Xếp lại, phân đoạn, sửa chính tả, viết hoa, dùng từ</td><td>Luận điểm chính, luận cứ, liên kết, thao tác lập luận, đặt 1 phát ngôn lập luận</td></tr>
-</table></div>
-<div class="note"><b>Lưu ý về bài giải mẫu trong thư mục.</b> File <i>giai de LLPL.docx</i> phân tích đúng khung, dùng được. File đề 2022 tải từ Studocu có lỗi, không nên chép:
-<ul>
-<li>Ghi tội giết người “Điều 123 BLHS, khung 7–15 năm hoặc chung thân”. Theo hiểu biết của tôi: <b>khoản 1 Điều 123 BLHS 2015 (sửa đổi 2017)</b> có khung 12–20 năm, chung thân hoặc tử hình, tình tiết “có tính chất côn đồ” là điểm n khoản 1; khung 7–15 năm là khoản 2. <span class="tag">chưa xác minh</span> chưa tra lại văn bản hiện hành sau các lần sửa BLHS gần đây.</li>
-<li>Nhầm tên bị can (“Nguyễn Văn Cường”); phần liên kết đoạn văn nêu kết tử “tuy nhiên, mặc dù” không có trong đoạn; câu 5 đề 2 gọi thao tác là “phân tích” – không thuộc 6 thao tác của bài giảng.</li>
-</ul></div>
-</section>
-
-
-
-<section id="nguon">
-<h2>Nguồn đã đọc / chưa đọc</h2>
-<ul>
-<li><span class="tag">đã đọc</span> <a href="https://drive.google.com/file/d/1cZ1jqfetKHOgRr50loI664wpK33tttz5/view">CHƯƠNG 1. KNLL CƠ BẢN.pdf</a> (bản slide 2026, gồm cả Ch.1 và lặp lại Ch.2)</li>
-<li><span class="tag">đã đọc</span> <a href="https://drive.google.com/file/d/1XPk3j-TI1XbwdvS49HVsaHgMm1s0KA_h/view">CHUONG 2. KĨ NĂNG LẬP LUẬN PHÁP LÍ.pdf</a></li>
-<li><span class="tag">đã đọc</span> <a href="https://drive.google.com/file/d/1bXy6URMdwtrgXyshUyOJjwQD7FCaeUYy/view">CHƯƠNG 3. KĨ NĂNG LẬP LUẬN PHÁP LÍ.pdf</a> (nội dung: tranh luận pháp lý)</li>
-<li><span class="tag">đã đọc</span> <a href="https://drive.google.com/file/d/1LM0NrdczkVdgpwyKnppHnVKA2RTaBQma/view">giai de LLPL.docx</a></li>
-<li><span class="tag">đã đọc</span> <a href="https://drive.google.com/file/d/1XBK9WVtVgvCg5QPWD34l8TU2p0zAasr6/view">de-thi-ky-nang-nghien-cuu-va-lap-luan-phap-ly-nam-2022.pdf</a></li>
-<li><span class="tag">đã đọc</span> Thư mục <a href="https://drive.google.com/drive/folders/1E2JnhEH__rtKsDiLOToj-QwjvHmkylpn">Logic hoc</a>: <a href="https://drive.google.com/file/d/1KcnhT7nEaWwd93jX96XxzVqMHYGS799w/view">[Logic hoc] Tóm tắt công thức.pdf</a>; <a href="https://drive.google.com/file/d/1KfWsgdjFORDJSeb_aXe-RnnK-4YRRvXD/view">[Logic hoc] Giải đề thi các khóa.docx</a> (13 đề); <a href="https://drive.google.com/file/d/1HYncWooMCUZTgaPPBnD8cAistlyu3hTO/view">giao trinh logic.pdf</a> (đọc mục lục và phần quy luật tư duy)</li>
-<li class="mute">Logic học chưa đọc: LOGIC HỌC_BT QUY LUẬT CƠ BẢN CỦA TƯ DUY.docx; ky hieu logic.pdf; on logic grok.pdf; MẪU ĐỀ THI HỌC PHẦN Lôgic học.pdf; bai tap logic.pdf; Logic hoc.pdf và logic hoc copy.pdf (bản quét, rất nặng).</li>
-<li class="mute">Chưa đọc (tài liệu tham khảo, mẫu văn bản thực tế): KNLL booklet.pdf; Tập bài giảng Kỹ năng nghiên cứu và lập luận – TS. Lê Thị Hồng Vân (docx); Đại cương Ngôn ngữ học T.2 – Ngữ dụng học (Đỗ Hữu Châu); thư mục “ôn” (bài giảng chi tiết, bài tập nhóm); thư mục “tai lieu Ms. Hanh” (cáo trạng vụ Nguyễn Võ Quỳnh Trang, luận tội Nguyễn Hải Dương, các bản bào chữa, bản án, luận cứ thừa kế).</li>
-</ul>
-</section>
-</div>
+<button class="btn" id="top" title="Lên đầu trang">↑</button>
+<script id="snap" type="application/json">{"ngay": "2026-11-30", "muc": [["id", "lop", "ten_lop", "tieu_de", "mo_ta", "mo_mac_dinh", "thu_tu", "nhan_ngan"], ["phap-che", "1", "Dùng nghề", "Áp dụng vào công việc pháp chế", "Chuyển kỹ năng lập luận tố tụng sang công văn, memo, review hợp đồng", "TRUE", "1", "Pháp chế"], ["tths", "1", "Dùng nghề", "Áp dụng trong tố tụng hình sự", "Công ty là bị hại hoặc bị buộc tội: đơn tố giác, bào chữa, thời hạn", "TRUE", "2", "Tố tụng hình sự"], ["tong-quan", "2", "Kiến thức", "Bản đồ hai học phần", "Logic học là nền, Kỹ năng lập luận gồm 3 chương", "TRUE", "3", "Bản đồ"], ["logic", "2", "Kiến thức", "Logic học – nền của lập luận", "Quy luật tư duy, khái niệm, phán đoán, tam đoạn luận", "FALSE", "4", "Logic học"], ["c1", "2", "Kiến thức", "Chương 1 – Kỹ năng lập luận cơ bản", "Khái niệm, thành tố, cấp độ, xây dựng văn bản lập luận", "FALSE", "5", "Ch.1 Lập luận"], ["c2", "2", "Kiến thức", "Chương 2 – Kỹ năng lập luận pháp lý", "Văn bản tố tụng, IRAC, chứng cứ, lí lẽ, chứng minh và bác bỏ", "FALSE", "6", "Ch.2 Lập luận pháp lý"], ["c3", "2", "Kiến thức", "Chương 3 – Kỹ năng tranh luận pháp lý", "Tranh luận, năm kỹ năng", "FALSE", "7", "Ch.3 Tranh luận"], ["on-thi", "3", "Phụ lục", "Ôn thi Kỹ năng lập luận", "Dạng đề, khung trả lời, lỗi trong bài giải mẫu", "FALSE", "8", "Ôn thi lập luận"], ["on-thi-logic", "3", "Phụ lục", "Ôn thi Logic học", "Dạng câu hỏi theo 13 đề, lời giải sai cần tránh", "FALSE", "9", "Ôn thi Logic"], ["nguon", "3", "Phụ lục", "Nguồn đã đọc / chưa đọc", "Tài liệu trên Drive", "FALSE", "10", "Nguồn"]], "nd": [["id", "muc", "thu_tu", "nhom", "tieu_de_nho", "loai", "noi_dung", "tu_khoa", "lien_quan", "ghi_chu"], ["ND-001", "phap-che", "1", "pc-tongquan", "", "mo_dau", "Kết luận: <b>có, dùng được ngay.<\/b> Học phần dạy lập luận cho tố tụng hình sự, nhưng khung của nó (luận cứ → kết luận, IRAC, chứng cứ 3 thuộc tính, chứng minh và bác bỏ) áp dụng được cho mọi văn bản pháp chế: công văn, ý kiến review hợp đồng, memo gửi TGĐ, thư phản hồi đối tác, bản tự bảo vệ trong tranh chấp. Phần này chỉ ra cách dùng cho từng loại việc.", "áp dụng pháp chế", "", ""], ["ND-002", "phap-che", "2", "pc-vanban", "1. Chuyển 4 văn bản tố tụng sang văn bản pháp chế", "doan", "Mỗi văn bản tố tụng ứng với một tư thế lập luận. Chọn đúng tư thế trước khi viết thì giọng văn, cách chọn luận cứ và kết luận sẽ đúng ngay từ đầu.", "tư thế lập luận; memo; công văn", "c2-vanban", ""], ["ND-003", "phap-che", "3", "pc-vanban", "1. Chuyển 4 văn bản tố tụng sang văn bản pháp chế", "bang", "Văn bản tố tụng | Tư thế lập luận | Văn bản pháp chế tương ứng | Cách viết rút ra\nCáo trạng | Buộc: chứng minh bên kia vi phạm | Công văn nhắc nhở vi phạm, đòi nợ, thông báo vi phạm HĐ | Sự kiện theo trục thời gian; mỗi sự kiện kèm chứng cứ (HĐ, biên bản, hóa đơn, email); kết luận chỉ ra điều khoản bị vi phạm\nLuận tội | Đề nghị chế tài cụ thể | Thông báo chấm dứt HĐ, yêu cầu phạt và bồi thường | Chốt mức chế tài, căn cứ, thời hạn; giữ hoặc bổ sung yêu cầu so với công văn trước\nBào chữa / bảo vệ | Đỡ: bác lập luận đối phương, giảm trách nhiệm | Thư phản hồi khiếu nại, ý kiến khi công ty bị đòi phạt, bản tự bảo vệ | Chọn tầng bác bỏ (luận cứ, luận chứng hay luận đề); sau đó mới dùng lí lẽ giảm nhẹ\nBản án | Cân: đánh giá hai phía, kết luận khách quan | Memo tư vấn TGĐ, ý kiến pháp lý nội bộ, đánh giá khả năng thắng/thua | Nêu cả điểm mạnh và yếu của công ty; ghi mức chắc chắn; không viết như thư gửi đối tác", "", "", ""], ["ND-004", "phap-che", "4", "pc-vanban", "1. Chuyển 4 văn bản tố tụng sang văn bản pháp chế", "ghi_chu", "<b>Lỗi hay gặp:<\/b> viết memo cho TGĐ bằng giọng “cáo trạng”, tức chỉ nêu lý lẽ có lợi. Lãnh đạo sẽ quyết định dựa trên bức tranh lệch. Memo nội bộ là “bản án”, thư gửi đối tác mới là “cáo trạng” hoặc “bào chữa”.", "", "", ""], ["ND-005", "phap-che", "5", "pc-irac", "2. IRAC ghép với quy trình TDPL", "doan", "TDPL là cách <i>tìm ra<\/i> đáp án (đi từ sự kiện). IRAC/CRAC là cách <i>trình bày<\/i> đáp án (đi từ vấn đề). Phân tích theo TDPL xong thì viết theo IRAC/CRAC.", "IRAC; CRAC; TDPL; CHKL; CHMC", "c2-irac; lg-noi", ""], ["ND-006", "phap-che", "6", "pc-irac", "2. IRAC ghép với quy trình TDPL", "luong", "Tư duy · TDPL :: Sự kiện → CHKL → bảng sự kiện → SKMC → CHMC → CHPT → tra luật (giai đoạn 2)\nTrình bày · CRAC :: Kết luận (có/không, mức chắc chắn) → luật → áp dụng vào sự kiện → kết luận và đề xuất", "", "", ""], ["ND-007", "phap-che", "7", "pc-irac", "2. IRAC ghép với quy trình TDPL", "bang", "Phần IRAC | Lấy từ bước TDPL | Kiểm tra trước khi viết\nI – Vấn đề | CHKL (bước 2), CHMC (bước 6) | Nêu được thành một câu hỏi có/không? Đã kiểm tra thời hiệu và thẩm quyền chưa?\nR – Luật | Phần “quy định”, giai đoạn 2 | Văn bản còn hiệu lực tại thời điểm xảy ra sự kiện? Có quy định chuyển tiếp không? Điều khoản HĐ có ưu tiên hơn luật tùy nghi không?\nA – Áp dụng | SKMC (bước 5), CHPT (bước 7) | Mỗi điều kiện của quy phạm đã có sự kiện và chứng cứ tương ứng chưa? CHPT nào của đối phương phá được?\nC – Kết luận | Phần “chế tài”, giai đoạn 3 | Có khớp với điều công ty muốn (CHKL)? Đã ghi mức chắc chắn (chắc / khá chắc / còn tranh cãi)?", "", "", ""], ["ND-008", "phap-che", "8", "pc-irac", "2. IRAC ghép với quy trình TDPL", "phu", "Khi nào dùng CRAC, khi nào dùng IRAC: báo cáo lãnh đạo, memo, trả lời nhanh thì dùng CRAC (kết luận trước, đúng quy tắc trả lời Có/Không trước). Công văn gửi đối tác, bản tự bảo vệ thì dùng IRAC (dẫn từ vấn đề tới kết luận, người đọc khó bác hơn vì đã đồng ý từng bước).", "", "", ""], ["ND-009", "phap-che", "9", "pc-loaiviec", "3. Áp dụng theo từng loại việc", "the", "1. Review hợp đồng\nMỗi điểm trong khuôn review là một lập luận nhỏ:\n- <b>Vấn đề<\/b> = I; <b>CSPL<\/b> = R; <b>rủi ro và kịch bản<\/b> = A; <b>câu chữ đề xuất<\/b> = C.\n- <b>Phản bác dự kiến<\/b> của đối tác: nhận diện họ sẽ bác ở tầng nào (luận cứ hay luận đề) để chuẩn bị luận cứ dự phòng.\n- <b>Fallback<\/b> dùng lí lẽ thang độ: nhượng ở điểm nhẹ để giữ điểm nặng.\n- Lý giải yêu cầu sửa bằng chứng cứ và luật, không dùng “bên tôi quen làm vậy” (lí lẽ số đông).\n---\n2. Công văn gửi đối tác\n- Cấu trúc diễn dịch: câu luận đề ở đoạn đầu (vấn đề + quan điểm công ty).\n- Luận cứ xếp chứng cứ trước, lí lẽ sau; <b>luận cứ mạnh nhất đặt sát kết luận<\/b>.\n- Kết luận viết thành đề nghị cụ thể: hành động, số tiền, <b>thời hạn<\/b>, hậu quả nếu không thực hiện.\n- Mở bằng ghi nhận hợp tác (đắc nhân tâm) khi còn muốn giữ quan hệ; bỏ phần này khi đã đi tới chấm dứt.\n---\n3. Memo / báo cáo TGĐ\n- CRAC: dòng đầu là kết luận và mức chắc chắn.\n- Tư thế “bản án”: nêu luôn điểm yếu của công ty và lập luận mạnh nhất của đối phương.\n- Tách ý kiến pháp lý khỏi quyết định thương mại; đưa phương án kèm rủi ro.\n- Có yếu tố thời gian thì kèm trục sự kiện và trục văn bản pháp luật theo thời điểm.\n---\n4. Họp, đàm phán\n- <b>Nghe và ghi<\/b>: ghi nguyên văn điểm đối tác thừa nhận; đó là chứng cứ hậu lập, phải đưa vào biên bản họp.\n- <b>Cài bẫy hợp pháp<\/b>: hỏi xác nhận từng sự kiện nhỏ (“bên anh đã nhận bàn giao ngày… đúng không?”) trước khi nêu kết luận.\n- <b>Kiểm soát cảm xúc<\/b>: đối tác gay gắt thì quay lại câu hỏi sự kiện, không tranh cãi lí lẽ đạo đức.\n---\n5. Tranh chấp, chuẩn bị tố tụng\n- Lọc từng tài liệu qua 3 thuộc tính: khách quan, liên quan, hợp pháp. Tài liệu thiếu thuộc tính nào là điểm đối phương sẽ bác.\n- Tố tụng dân sự cũng xét chứng cứ theo nguồn và thuộc tính tương tự <span class=\"tag\">chưa xác minh<\/span> cần tra BLTTDS 2015 (phần chứng cứ, chứng minh) và văn bản sửa đổi hiện hành.\n- Ưu tiên tấn công <b>luận cứ<\/b> của đối phương: chứng minh chứng cứ sai hoặc thu thập sai trình tự đủ để làm đổ kết luận của họ.\n---\n6. Văn bản nội bộ (nghị quyết, quyết định)\n- Phần “Căn cứ” là R, phần “Xét” là A, phần “Quyết định” là C.\n- Căn cứ phải đủ thẩm quyền (Điều lệ, LDN) và đúng thời điểm; thiếu căn cứ thẩm quyền là lỗi thường bị bắt khi thanh tra hoặc tranh chấp.", "review hợp đồng; tư vấn; tranh chấp", "", ""], ["ND-010", "phap-che", "10", "pc-vidu", "4. Ví dụ mẫu: công văn nhắc thanh toán tiền thuê xưởng", "phu", "Tình huống minh họa (không phải vụ việc thật): bên thuê nhà xưởng chậm trả tiền thuê hai kỳ.", "công văn; lãi chậm trả; ví dụ mẫu", "c1-xaydung", ""], ["ND-011", "phap-che", "11", "pc-vidu", "4. Ví dụ mẫu: công văn nhắc thanh toán tiền thuê xưởng", "vi_du", "(1) Theo Điều [x] Hợp đồng thuê nhà xưởng số [..] ký ngày [..], Quý Công ty có nghĩa vụ thanh toán tiền thuê chậm nhất ngày [..] hằng tháng. (2) Đến nay, Quý Công ty chưa thanh toán tiền thuê kỳ tháng [..] và tháng [..], tổng số tiền [..] đồng, theo Hóa đơn số [..] và Biên bản đối chiếu công nợ ngày [..] đã được đại diện hai bên ký xác nhận. (3) Công ty chúng tôi đã gửi email nhắc thanh toán ngày [..] nhưng chưa nhận được phản hồi. (4) Việc chậm thanh toán nêu trên vi phạm nghĩa vụ tại Điều [x] Hợp đồng; theo Điều [y] Hợp đồng, Quý Công ty phải trả thêm lãi chậm trả trên số tiền chậm trả. (5) Do đó, đề nghị Quý Công ty thanh toán toàn bộ [..] đồng và tiền lãi chậm trả trước ngày [..]. (6) Quá thời hạn trên, Công ty chúng tôi sẽ thực hiện quyền theo Điều [z] Hợp đồng, bao gồm tạm ngừng cung cấp dịch vụ và đơn phương chấm dứt Hợp đồng.", "", "", ""], ["ND-012", "phap-che", "12", "pc-vidu", "4. Ví dụ mẫu: công văn nhắc thanh toán tiền thuê xưởng", "bang", "Thành phần | Phân tích theo học phần\nCấu trúc | IRAC: (1) R – điều khoản; (2)(3) A – sự kiện và chứng cứ; (4) áp R vào A; (5)(6) C – kết luận dạng đề nghị và hậu quả\nLoại luận cứ | (2) chứng cứ trực tiếp, có biên bản đối chiếu do chính đối tác ký nên rất khó bác; (3) chứng cứ chứng minh đã nhắc, chặn lập luận “chưa được thông báo”; (1)(4) lí lẽ khoa học (điều khoản HĐ, luật)\nQuan hệ luận cứ | (1) và (2) phụ thuộc bắc cầu (có nghĩa vụ → không làm → vi phạm); (2) và (3) đẳng lập, đồng hướng\nQuan hệ với kết luận | (1)–(4) → (5): nguyên nhân – kết quả; (5) → (6): điều kiện – kết quả (“quá thời hạn… sẽ…”)\nLiên kết | Nối: “Do đó”, “Quá thời hạn trên”; thế: “việc chậm thanh toán nêu trên”; lặp: “Hợp đồng”, “thanh toán”\nĐiểm đối tác có thể bác | Số liệu công nợ (đã chặn bằng biên bản đối chiếu); mức lãi (cần HĐ ghi rõ mức); quyền chấm dứt (cần HĐ có điều khoản, nếu không thì phải dựa vào luật – xem dưới)", "", "", ""], ["ND-013", "phap-che", "13", "pc-vidu", "4. Ví dụ mẫu: công văn nhắc thanh toán tiền thuê xưởng", "ghi_chu", "<b>Khi HĐ không ghi lãi chậm trả, có hai cách hiểu về căn cứ<\/b> <span class=\"tag\">chưa xác minh<\/span>\n- Áp dụng BLDS 2015 (Điều 357 về lãi do chậm thực hiện nghĩa vụ trả tiền, dẫn tới mức lãi suất tại Điều 468).\n- Nếu xác định là hoạt động thương mại giữa hai doanh nghiệp: Luật Thương mại 2005 (Điều 306, lãi theo lãi suất nợ quá hạn trung bình trên thị trường).\n- Cách có lợi cho công ty cho thuê thường là cách cho mức lãi cao hơn ở thời điểm tính. Cần tra hiệu lực hiện hành và đối chiếu lãi suất thực tế trước khi trích vào công văn.", "", "", ""], ["ND-014", "phap-che", "14", "pc-doitac", "5. Lập luận đối tác hay dùng và cách bác", "bang", "Đối tác nói | Loại lí lẽ / lỗi | Cách bác\n“Thị trường ai cũng làm vậy”, “các bên thuê khác cũng chậm” | Số đông | Bác luận chứng: việc người khác vi phạm không làm thay đổi nghĩa vụ theo HĐ đã ký\n“Lãnh đạo bên anh đã đồng ý miệng” | Quyền uy, thiếu chứng cứ | Bác luận cứ: yêu cầu văn bản; đối chiếu điều khoản sửa đổi HĐ phải lập thành văn bản (nếu có)\n“Bên anh không phản đối nên coi như đã chấp nhận” | Suy diễn từ im lặng | BLDS 2015 Điều 393 khoản 2: im lặng không được coi là chấp nhận, trừ khi có thỏa thuận hoặc thói quen giữa các bên <span class=\"tag\">quy định rõ<\/span> <small>(chưa tra hiện hành)<\/small>\n“Công ty đang khó khăn, mong thông cảm” | Đạo đức, hoàn cảnh | Khó khăn tài chính không phải sự kiện bất khả kháng (BLDS 2015 Điều 156 khoản 1) <span class=\"tag\">quan điểm / thực tiễn<\/span>. Có thể cho giãn nợ kèm cam kết bằng văn bản thay vì miễn\n“Theo cách hiểu của bên tôi, điều khoản này nghĩa là…” | Tranh chấp giải thích | Dùng quy tắc giải thích HĐ (BLDS 2015 Điều 404) và chứng cứ về ý chí chung của các bên khi giao kết (email, biên bản đàm phán) <span class=\"tag\">chưa xác minh<\/span>", "bác bỏ; im lặng; bất khả kháng; ngụy biện", "c2-lile; c2-chungminh; lg-quyluat", ""], ["ND-015", "phap-che", "15", "pc-checklist", "6. Kiểm tra văn bản lập luận trước khi gửi", "kiem_tra", "# Đoạn đầu đã có câu luận đề (vấn đề + quan điểm công ty) chưa?\n# Chọn đúng tư thế (buộc / đề nghị chế tài / đỡ / cân) cho người nhận chưa?\n# Mỗi luận cứ có chứng cứ kèm theo (số văn bản, ngày, người ký) chưa?\n# Có luận cứ nào chỉ dựa vào số đông, quyền uy hoặc đạo đức không? Có thì thay hoặc hạ xuống vai trò phụ.\n# Luận cứ mạnh nhất đã đặt sát kết luận chưa?\n# Các luận cứ có cùng hướng không, có câu nào tự mâu thuẫn không?\n# Từ chỉ dẫn (vì, do đó, tuy… nhưng, nếu… thì) có dùng đúng quan hệ logic không?\n# CSPL còn hiệu lực tại thời điểm sự kiện? Đã ghi đủ số hiệu, Điều, Khoản chưa?\n# Kết luận có hành động, con số, thời hạn, hậu quả cụ thể chưa?\n# Đã tự đóng vai đối tác bác lại văn bản này chưa? Họ sẽ bác ở tầng nào?", "checklist; kiểm tra", "", ""], ["ND-016", "tths", "1", "tt-tongquan", "Căn cứ và tư cách của công ty", "doan", "Học phần lấy toàn bộ ví dụ từ TTHS, nên đây là chỗ áp dụng thẳng nhất. Với pháp chế doanh nghiệp, công ty có thể bước vào vụ án hình sự với 4 tư cách. Mỗi tư cách cần một kiểu lập luận khác nhau.", "BLTTHS; tư cách tố tụng; bị hại; pháp nhân", "", ""], ["ND-017", "tths", "2", "tt-tongquan", "Căn cứ và tư cách của công ty", "ghi_chu", "<b>Căn cứ đối chiếu:<\/b> BLTTHS 101/2015/QH13, bản hợp nhất mới nhất 172/VBHN-VPQH (2026). Bản này đã gộp Luật 02/2021/QH15, Luật 99/2025/QH15 (hiệu lực 01/7/2025) và Luật 103/2025/QH15 (hiệu lực 01/7/2026). BLHS 2015 được sửa đổi 2017 và 2025 (Luật 86/2025/QH15, hiệu lực 01/7/2025). Tôi đã đối chiếu nguồn cho Điều 73 và Điều 322 BLTTHS. Các số điều khác trong mục này ghi theo bản gốc 2015, cần soát lại trên bản hợp nhất trước khi trích vào văn bản gửi đi. <span class=\"tag\">chưa xác minh<\/span>", "", "", ""], ["ND-018", "tths", "3", "tt-tongquan", "Căn cứ và tư cách của công ty", "bang", "Tư cách của công ty | Tình huống điển hình | Tư thế lập luận | Vấn đề pháp lý (I) cốt lõi\n<b>Bị hại<\/b> (bị hại có thể là cơ quan, tổ chức) | Nhân viên chiếm đoạt tiền, tài sản; đối tác dùng thủ đoạn gian dối để nhận hàng, nhận tiền | Cáo trạng: viết đơn tố giác, tham gia với người bảo vệ quyền lợi bị hại | Đây là <b>tội phạm hay tranh chấp dân sự<\/b>? (giống bài tập ẩu đả rồi lấy xe trong slide)\n<b>Pháp nhân thương mại bị buộc tội<\/b> hoặc lãnh đạo bị điều tra | Các tội pháp nhân thương mại có thể phạm: trốn thuế, trốn đóng BHXH, vi phạm môi trường… | Bào chữa | Hành vi có đủ <b>cấu thành<\/b> không? Có đủ điều kiện để pháp nhân chịu trách nhiệm hình sự không (BLHS Điều 75)?\n<b>Người có quyền lợi, nghĩa vụ liên quan<\/b> | Tài sản công ty bị kê biên, tạm giữ làm vật chứng; công ty bị yêu cầu bồi thường thay | Bảo vệ | Tài sản có thuộc sở hữu hợp pháp của công ty và có liên quan đến tội phạm không?\n<b>Người làm chứng<\/b> (nhân viên được triệu tập) | Cung cấp lời khai, tài liệu | Khách quan, “bản án” | Khai đúng sự kiện, không suy diễn; tài liệu giao nộp phải có biên bản", "", "", ""], ["ND-019", "tths", "4", "tt-togiac", "1. Công ty là bị hại: viết đơn tố giác", "the", "Luận đề phải chứng minh\nHành vi có dấu hiệu tội phạm, tức có <b>thủ đoạn gian dối<\/b> hoặc ý thức chiếm đoạt <b>có từ trước<\/b>, chứ không chỉ là chậm trả nợ. Thiếu điểm này, cơ quan điều tra sẽ trả lời “quan hệ dân sự, đề nghị khởi kiện ra Tòa”.\n---\nLuận cứ cần có\n- Chứng cứ trực tiếp: HĐ, chứng từ, sao kê, email thể hiện thông tin gian dối (giấy tờ giả, cam kết sai sự thật).\n- Chứng cứ gián tiếp: bỏ trốn, cắt liên lạc, tẩu tán tài sản, dùng tiền sai mục đích.\n- Trục thời gian: gian dối xảy ra <b>trước<\/b> khi nhận tài sản.\n---\nRủi ro và lời khuyên\n- Tố giác khi chỉ có tranh chấp dân sự có thể làm hỏng đàm phán, kéo dài vụ việc, và có thể bị phản tố về tội vu khống (BLHS Điều 156) nếu cố ý đưa thông tin sai.\n- Song song giữ đường dân sự: gửi công văn đòi nợ trước (xem mục D) để có chứng cứ “đã yêu cầu nhưng bỏ trốn hoặc không trả”.\n- Thời hạn giải quyết tố giác: theo BLTTHS Điều 147 (bản 2015: 20 ngày, có thể kéo dài) <span class=\"tag\">chưa xác minh<\/span>", "đơn tố giác; bị hại", "c2-chungcu", ""], ["ND-020", "tths", "5", "tt-baochua", "2. Công ty hoặc lãnh đạo bị buộc tội: lập luận bào chữa", "doan", "Bào chữa theo thứ tự <b>tố tụng → tội danh → hình phạt<\/b>, đúng như cấu trúc các bản bào chữa trong thư mục tài liệu của học phần:", "bào chữa; suy đoán vô tội; tranh tụng", "c3-kynang; c2-chungminh", ""], ["ND-021", "tths", "6", "tt-baochua", "2. Công ty hoặc lãnh đạo bị buộc tội: lập luận bào chữa", "luong", "1. Tố tụng :: Tìm vi phạm thủ tục để bác <b>luận cứ<\/b> của bên buộc tội: chứng cứ thu thập sai trình tự thì mất tính hợp pháp. Ví dụ trong slide: không thông báo kết luận giám định trong 07 ngày (Điều 214); không giải thích trách nhiệm cho người làm chứng trước đối chất (Điều 189).\n2. Tội danh :: Bác <b>luận đề<\/b> bằng cách kiểm từng yếu tố cấu thành: khách thể, mặt khách quan, chủ thể, mặt chủ quan. Chỉ cần phá được một yếu tố là đủ. Với pháp nhân, kiểm thêm các điều kiện ở BLHS Điều 75.\n3. Hình phạt :: Đến bước này mới dùng 6 loại lí lẽ đời thường (nhân thân, đạo đức, quyền uy, thang độ…), gắn với tình tiết giảm nhẹ ở BLHS Điều 51 và bác tình tiết tăng nặng ở Điều 52.", "", "", ""], ["ND-022", "tths", "7", "tt-baochua", "2. Công ty hoặc lãnh đạo bị buộc tội: lập luận bào chữa", "bang", "Nguyên tắc TTHS | Dùng làm luận cứ thế nào\nSuy đoán vô tội (BLTTHS Điều 13) | Nghi ngờ không loại trừ được thì phải kết luận có lợi cho người bị buộc tội; dùng để chặn lập luận “loại trừ” của bên buộc tội (chứng minh gián tiếp có sức thuyết phục thấp)\nXác định sự thật vụ án (Điều 15) | Trách nhiệm chứng minh thuộc cơ quan tiến hành tố tụng; người bị buộc tội có quyền nhưng không buộc phải chứng minh mình vô tội\nTranh tụng bảo đảm (Điều 26) | Yêu cầu HĐXX xem xét đầy đủ chứng cứ gỡ tội, không chỉ chứng cứ buộc tội\nTranh luận tại phiên tòa (Điều 322) <span class=\"tag\">đã đối chiếu<\/span> | KSV phải đưa chứng cứ, tài liệu và lập luận để đối đáp đến cùng từng ý kiến của bị cáo và người bào chữa; người tham gia tranh luận có quyền đáp lại. HĐXX không chấp nhận ý kiến nào thì phải nêu rõ lý do trong bản án. Vì vậy cần nêu từng luận điểm tách bạch, đánh số, để buộc KSV đáp từng điểm và để có căn cứ kháng cáo nếu bản án bỏ qua.\nQuyền của người bào chữa (Điều 73) <span class=\"tag\">đã đối chiếu<\/span> | Có mặt khi lấy lời khai, hỏi cung, đối chất, nhận dạng; được báo trước thời gian, địa điểm; kiểm tra, đánh giá và trình bày ý kiến về chứng cứ. Nếu bị hạn chế các quyền này thì ghi nhận lại để làm luận cứ vi phạm tố tụng.", "", "", ""], ["ND-023", "tths", "8", "tt-khung", "3. Khung bản bào chữa hoặc bản bảo vệ", "danh_sach", "# <b>Mở đầu<\/b>: tư cách tham gia tố tụng; ghi nhận công sức của cơ quan tố tụng (thuật đắc nhân tâm, như mẫu luật sư trong vụ Phạm Công Danh); câu luận đề nêu rõ đồng ý phần nào, không đồng ý phần nào (mẫu Ví dụ 7 của Chương 2).\n# <b>Quan điểm về tố tụng<\/b>: mỗi vi phạm một luận điểm, theo IRAC (điều luật → sự kiện trong hồ sơ, ghi số bút lục → hệ quả: chứng cứ không hợp pháp).\n# <b>Quan điểm về tội danh<\/b>: lần lượt từng yếu tố cấu thành; chứng minh trực tiếp hoặc phản chứng.\n# <b>Tình tiết và hình phạt<\/b>: liệt kê tình tiết giảm nhẹ kèm điểm, khoản Điều 51 và chứng cứ (giấy khen, xác nhận khắc phục hậu quả…).\n# <b>Đề nghị<\/b>: cụ thể (trả hồ sơ điều tra bổ sung / tuyên không phạm tội / áp dụng khung nhẹ hơn / trả lại tài sản), mỗi đề nghị kèm căn cứ.", "bản bào chữa; luận cứ bảo vệ", "c2-vanban", ""], ["ND-024", "tths", "9", "tt-thoihan", "4. Mốc thời hạn cần theo dõi", "bang", "Mốc | Thời hạn | Căn cứ\nThông báo kết luận giám định cho người tham gia tố tụng | 07 ngày kể từ ngày nhận kết luận | BLTTHS Điều 214 khoản 2 (theo slide) <span class=\"tag\">chưa xác minh<\/span>\nGiải quyết tố giác, tin báo về tội phạm | 20 ngày, có thể kéo dài | BLTTHS Điều 147 <span class=\"tag\">chưa xác minh<\/span>\nKháng cáo bản án sơ thẩm | 15 ngày kể từ ngày tuyên án | BLTTHS Điều 333 <span class=\"tag\">chưa xác minh<\/span>", "thời hạn; giám định; tố giác", "", ""], ["ND-025", "tths", "10", "tt-thoihan", "4. Mốc thời hạn cần theo dõi", "phu", "Khi có vụ việc thật, nên dựng trục thời gian sự kiện và trục văn bản pháp luật theo từng thời điểm: hành vi xảy ra trước 01/7/2025 có thể phải xét quy định chuyển tiếp của Luật 86/2025 (BLHS) và Luật 99/2025 (BLTTHS). Nguyên tắc chung là áp dụng luật có lợi cho người bị buộc tội (BLHS Điều 7).", "", "", ""], ["ND-026", "tong-quan", "1", "tq-bando", "", "mo_dau", "Một câu: <b>lập luận = dùng luận cứ (chứng cứ + lí lẽ) dẫn người nghe tới kết luận<\/b>; lập luận pháp lý là lập luận đó khi luận cứ phải gắn với cơ sở pháp lý và chứng cứ hợp lệ; tranh luận là lập luận khi có đối phương phản bác.", "bản đồ học phần", "", ""], ["ND-027", "tong-quan", "2", "tq-bando", "", "luong", "Nền · Logic học :: Đây là phần kiểm tra lập luận có “đúng hình thức” không: 4 quy luật tư duy, khái niệm và định nghĩa, phán đoán, tam đoạn luận, bảng chân trị\nChương 1 · Nền :: Khái niệm, thành tố (luận cứ – kết luận – từ chỉ dẫn), 3 cấp độ (phát ngôn, đoạn, văn bản), luận đề → luận điểm → luận cứ → luận chứng, lỗi thường gặp\nChương 2 · Pháp lý :: 4 loại văn bản tố tụng, 5 yêu cầu, mô hình IRAC/CRAC, chứng cứ 3 thuộc tính, 6 loại lí lẽ, phương pháp chứng minh và bác bỏ\nChương 3 · Tranh luận :: Tranh luận khác tranh cãi, 3 đặc điểm, 3 yêu cầu, 5 kỹ năng (trình bày, nghe-ghi, phản biện, ngôn ngữ, tâm lý), rèn luyện", "", "", ""], ["ND-028", "logic", "1", "lg-tongquan", "", "mo_dau", "Kỹ năng lập luận trả lời câu hỏi <i>có thuyết phục không<\/i>. Logic học trả lời câu hỏi <i>có đúng hình thức không<\/i>: kết luận có thật sự rút ra được từ tiền đề hay không, bất kể nội dung. Một lập luận pháp lý tốt phải qua được cả hai cửa.", "logic học; đúng hình thức", "", ""], ["ND-029", "logic", "2", "lg-tongquan", "", "luong", "Khái niệm :: Nội hàm, ngoại diên; quan hệ; định nghĩa; phân chia\nPhán đoán :: Đơn (A, E, I, O, chu diên); phức (và, hoặc, nếu… thì)\nSuy luận :: Trực tiếp (đổi chỗ, đổi chất, hình vuông); tam đoạn luận đơn và điều kiện\nQuy luật tư duy :: Đồng nhất, cấm mâu thuẫn, triệt tam, lý do đầy đủ", "", "", ""], ["ND-030", "logic", "3", "lg-quyluat", "1. Bốn quy luật cơ bản của tư duy", "bang", "Quy luật | Nội dung | Vi phạm điển hình (từ đề thi) | Trong lập luận pháp lý\n<b>Đồng nhất<\/b> | Tư tưởng đã định hình thì phải giữ nguyên trong suốt lập luận: khái niệm thống nhất, không đánh tráo, diễn đạt chính xác | Đổi “viện trợ” thành “bồi thường” (đổi bản chất); “bố nuôi vô sinh nên con không có con – đó là di truyền” (đánh đồng bố nuôi với bố ruột) | Thuật ngữ trong HĐ, công văn phải dùng một nghĩa duy nhất; đánh tráo khái niệm là lỗi “4 hạn từ” trong tam đoạn luận\n<b>Cấm mâu thuẫn<\/b> | Hai phán đoán mâu thuẫn về cùng đối tượng, cùng thời gian, cùng quan hệ không thể cùng đúng | “Mộc không gì đâm thủng” và “giáo cái gì cũng đâm thủng”; “sóng xung kích nhanh hơn âm thanh, vừa nghe tiếng nổ thì bị nghiền nát” | Lời khai, điều khoản HĐ tự mâu thuẫn là điểm tấn công mạnh nhất khi bác bỏ luận cứ\n<b>Triệt tam<\/b> (loại trừ cái thứ ba) | Cùng một lúc, hoặc A hoặc không A, không có khả năng thứ ba | Câu trả lời lấp lửng “vừa đúng vừa không đúng” | Kết luận pháp lý phải rõ có/không; là nền của chứng minh phản chứng (phản luận đề sai → luận đề đúng)\n<b>Lý do đầy đủ<\/b> | Tư tưởng chỉ được coi là đúng khi có đủ căn cứ: sự kiện có thật, có quan hệ nhân quả, thu thập đúng thủ tục, được khoa học, thực tế hoặc pháp luật xác nhận | “Đa số ủng hộ ông Minh nên ông Minh đúng”; “khoa học chưa chứng minh có ma nên chắc chắn không có ma” | Chính là yêu cầu chứng cứ khách quan, liên quan, hợp pháp; lí lẽ số đông và quyền uy dễ bị bác vì vi phạm quy luật này", "đồng nhất; cấm mâu thuẫn; triệt tam; lý do đầy đủ; đánh tráo khái niệm", "c2-chungcu; c2-lile; c2-chungminh", ""], ["ND-031", "logic", "4", "lg-khainiem", "2. Khái niệm, định nghĩa, phân chia", "the", "6 quan hệ giữa khái niệm\n<b>Tương thích<\/b>: đồng nhất (A = B), lệ thuộc (A nằm trong B), giao nhau.\n<b>Không tương thích<\/b>: mâu thuẫn (A và không A), đối chọi (cùng nằm trong một khái niệm chung, không phủ kín), ngang hàng.\n<small>Vd: Công ty = TNHH + cổ phần + hợp danh; TNHH = một thành viên + hai thành viên trở lên (khoản 6, 7 Điều 4 LDN 2020, theo đề thi).<\/small>\n---\nMở rộng / thu hẹp\nMở rộng: <b>bớt<\/b> dấu hiệu nội hàm → ngoại diên lớn hơn (người thành niên → người).\nThu hẹp: <b>thêm<\/b> dấu hiệu → ngoại diên nhỏ hơn (cử tri → cử tri nam → cử tri nam trên 30 tuổi).\n<small>Nội hàm và ngoại diên tỉ lệ nghịch.<\/small>\n---\n4 quy tắc định nghĩa\n- <b>Cân đối<\/b>: ngoại diên hai vế bằng nhau. Lỗi: quá rộng (“việc làm là hoạt động tạo ra thu nhập”), quá hẹp (“đồng phạm là hai người cố ý cùng thực hiện tội phạm” – thiếu “từ hai người trở lên”), giao nhau.\n- <b>Không vòng quanh<\/b>: không dùng A để định nghĩa B rồi dùng B để định nghĩa A.\n- <b>Ngắn gọn<\/b>: vừa đủ dấu hiệu bản chất.\n- <b>Rõ ràng, chính xác<\/b>: không dùng hình ảnh, ẩn dụ.\n---\n4 quy tắc phân chia\n- <b>Cân đối<\/b>: không thiếu, không thừa.\n- <b>Loại trừ<\/b>: các thành phần không giao nhau.\n- <b>Nhất quán<\/b>: chỉ dùng một cơ sở phân chia.\n- <b>Liên tục<\/b>: chia xuống cấp gần nhất.", "nội hàm; ngoại diên; định nghĩa; phân chia; giải thích từ ngữ", "", ""], ["ND-032", "logic", "5", "lg-khainiem", "2. Khái niệm, định nghĩa, phân chia", "ghi_chu", "<b>Áp dụng soạn thảo:<\/b> Điều khoản “Giải thích từ ngữ” của hợp đồng, điều lệ, quy chế chính là bài tập định nghĩa. Định nghĩa quá rộng làm nghĩa vụ phình ra (vd “Thông tin mật là mọi thông tin liên quan đến Bên A”); quá hẹp thì bỏ lọt (vd liệt kê “Sự kiện bất khả kháng” bằng danh sách đóng). Danh mục phân loại (loại vi phạm, loại tài sản) phải theo một cơ sở và loại trừ nhau, nếu không sẽ sinh tranh chấp xem một trường hợp thuộc mục nào.", "", "", ""], ["ND-033", "logic", "6", "lg-phandoan", "3. Phán đoán đơn: A, E, I, O và chu diên", "bang", "Dạng | Công thức | Chu diên | Ví dụ pháp lý\nA – khẳng định chung | Mọi S là P | S+ P− | Doanh nghiệp tư nhân là DN không có tư cách pháp nhân\nE – phủ định chung | Mọi S không là P | S+ P+ | Mọi công chức không là đối tượng có quyền thành lập doanh nghiệp\nI – khẳng định riêng | Một số S là P | S− P− | Một số hành vi nguy hiểm cho xã hội là tội phạm\nO – phủ định riêng | Một số S không là P | S− P+ | Có hành vi cho vay không là hành vi bất hợp pháp", "chu diên; hình vuông logic; đổi chỗ; đổi chất", "c2-chungminh", ""], ["ND-034", "logic", "7", "lg-phandoan", "3. Phán đoán đơn: A, E, I, O và chu diên", "phu", "Chu diên (+) là hạn từ được nói tới toàn bộ ngoại diên. Mẹo nhớ: chủ từ chu diên ở phán đoán chung (A, E); thuộc từ chu diên ở phán đoán phủ định (E, O). Phán đoán đơn nhất (tên riêng) được tính như phán đoán chung.", "", "", ""], ["ND-035", "logic", "8", "lg-phandoan", "3. Phán đoán đơn: A, E, I, O và chu diên", "the", "Hình vuông logic\n- A – O và E – I: <b>mâu thuẫn<\/b> (một đúng thì một sai).\n- A – E: <b>đối chọi trên<\/b> (không cùng đúng, có thể cùng sai).\n- I – O: <b>đối chọi dưới<\/b> (không cùng sai, có thể cùng đúng).\n- A → I, E → O: <b>thứ bậc<\/b> (chung đúng thì riêng đúng; riêng sai thì chung sai).\n<small>Vd: “Hành vi nguy hiểm cho xã hội là tội phạm” (A) sai → O đúng: một số hành vi nguy hiểm cho xã hội không là tội phạm.<\/small>\n---\nSuy luận trực tiếp\n<div class=\"tbl\"><table style=\"min-width:0\"> <tr><th><\/th><th>Đổi chỗ<\/th><th>Đổi chất<\/th><th>Đổi chất + chỗ<\/th><\/tr> <tr><td>A<\/td><td>I (A nếu S = P)<\/td><td>E<\/td><td>E<\/td><\/tr> <tr><td>E<\/td><td>E<\/td><td>A<\/td><td>I<\/td><\/tr> <tr><td>I<\/td><td>I<\/td><td>O<\/td><td>không được<\/td><\/tr> <tr><td>O<\/td><td>không được<\/td><td>I<\/td><td>I<\/td><\/tr> <\/table><\/div> <small>Quy tắc: hạn từ không chu diên ở tiền đề thì không được chu diên ở kết luận. Đổi chất là giữ S, đổi “là” ↔ “không là” và P → không P.<\/small>", "", "", ""], ["ND-036", "logic", "9", "lg-phuc", "4. Phán đoán phức và bảng chân trị", "bang", "Phép | Ký hiệu | Cách nói | Sai khi\nHội (liên kết) | a ∧ b | và, vừa… vừa, không những… mà còn, tuy… nhưng | có ít nhất một vế sai\nTuyển lỏng | a ∨ b | hoặc (có thể cả hai) | cả hai cùng sai\nTuyển chặt | a ⊻ b | hoặc… hoặc (chỉ một) | hai vế cùng đúng hoặc cùng sai\nKéo theo | a → b | nếu a thì b; hễ a thì b; có b khi có a | a đúng mà b sai\nĐiều kiện cần | ¬a → ¬b (tức b → a) | <b>chỉ<\/b> a <b>mới<\/b> b; không b trừ phi a | b đúng mà a sai\nTương đương | a ↔ b | khi và chỉ khi | hai vế khác giá trị", "bảng chân trị; kéo theo; tuyển; hội; De Morgan; tương đương", "", ""], ["ND-037", "logic", "10", "lg-phuc", "4. Phán đoán phức và bảng chân trị", "the", "Hệ thức tương đương hay thi\na → b ≡ ¬b → ¬a ≡ ¬a ∨ b ≡ ¬(a ∧ ¬b)\na ∨ b ≡ ¬a → b ≡ ¬b → a ≡ ¬(¬a ∧ ¬b)\na ∧ b ≡ ¬(a → ¬b) ≡ ¬(¬a ∨ ¬b)\nDe Morgan: ¬(a ∧ b) ≡ ¬a ∨ ¬b; ¬(a ∨ b) ≡ ¬a ∧ ¬b\na → (b ∧ c) ≡ (a → b) ∧ (a → c)\n<small>Vd: “Đã uống rượu bia thì không lái xe” (a → ¬b) ≡ “Lái xe thì không uống rượu bia” ≡ “Không uống rượu bia hoặc không lái xe” ≡ “Không có chuyện uống rượu bia mà lái xe”.<\/small>\n---\nKiểm tra quy luật logic bằng bảng chân trị\n# Đếm số phán đoán đơn n → 2ⁿ dòng.\n# Ký hiệu hóa suy luận thành [(tiền đề 1) ∧ (tiền đề 2)] → kết luận.\n# Tính từng cột theo thứ tự ngoặc.\n# Cột phép chính <b>đúng ở mọi dòng<\/b> thì là quy luật logic (suy luận đúng); có một dòng sai là suy luận sai.", "", "", ""], ["ND-038", "logic", "11", "lg-tdl", "5. Tam đoạn luận", "the", "Tam đoạn luận đơn\nBa hạn từ: <b>Đ<\/b> (đại từ, thuộc từ của kết luận), <b>T<\/b> (tiểu từ, chủ từ của kết luận), <b>M<\/b> (trung từ, chỉ có ở tiền đề).\n# Chỉ có đúng 3 hạn từ (lỗi 4 hạn từ = đánh tráo khái niệm).\n# M phải chu diên ít nhất một lần.\n# Hạn từ không chu diên ở tiền đề thì không chu diên ở kết luận.\n# Hai tiền đề phủ định → không rút ra kết luận.\n# Một tiền đề phủ định → kết luận phủ định.\n# Hai tiền đề riêng → không rút ra kết luận; một tiền đề riêng → kết luận riêng.\n<small>Cách làm bài: liệt kê 3 hạn từ, ghi dấu chu diên (+/−) theo dạng A/E/I/O, đối chiếu từng quy tắc.<\/small>\n---\nTam đoạn luận điều kiện\n- <b>Quyết tiền<\/b> (modus ponens): a → b; a; vậy b. <span class=\"tag\">đúng<\/span>\n- <b>Chối hậu<\/b> (modus tollens): a → b; ¬b; vậy ¬a. <span class=\"tag\">đúng<\/span>\n- Từ ¬a suy ra ¬b (phủ định tiền đề). <span class=\"tag\" style=\"background:var(--acc2)\">sai<\/span>\n- Từ b suy ra a (khẳng định hậu quả). <span class=\"tag\" style=\"background:var(--acc2)\">sai<\/span>\n<small>Vd đề thi: “Nếu vợ đang mang thai thì chồng không có quyền yêu cầu ly hôn. Vợ anh A vừa sinh con, vậy anh A có quyền yêu cầu ly hôn” → phủ định tiền đề, sai logic.<\/small>", "tam đoạn luận; quyết tiền; chối hậu; trung từ; 4 hạn từ", "c2-irac; pc-irac", ""], ["ND-039", "logic", "12", "lg-tdl", "5. Tam đoạn luận", "ghi_chu", "<b>Đúng logic khác với đúng luật.<\/b> Ví dụ ly hôn ở trên còn sai cả về nội dung: theo Luật Hôn nhân và gia đình 2014, Điều 51 khoản 3, chồng không có quyền yêu cầu ly hôn khi vợ đang có thai, <b>sinh con<\/b> hoặc đang nuôi con dưới 12 tháng tuổi <span class=\"tag\">quy định rõ<\/span> <small>(Luật số 52/2014/QH13; chưa thấy sửa đổi khoản này tính đến 11/2026; hướng dẫn tại Điều 2 Nghị quyết 01/2024/NQ-HĐTP, hiệu lực 01/7/2024)<\/small>. Đại tiền đề trong đề đã bỏ sót hai trường hợp, nên suy luận vừa sai hình thức vừa sai tiền đề. Khi phân tích lập luận của đối phương, kiểm tra cả hai: tiền đề có đúng luật không và cách suy có đúng logic không.", "", "", ""], ["ND-040", "logic", "13", "lg-noi", "6. Logic học nối với lập luận pháp lý", "bang", "Logic học | Kỹ năng lập luận / pháp chế | Dùng thế nào\nTam đoạn luận đơn | IRAC: R là đại tiền đề, A là tiểu tiền đề, C là kết luận | Quy tắc “M phải chu diên” = điều luật phải áp dụng cho <b>mọi<\/b> trường hợp thuộc loại đó. Nếu luật chỉ nói “một số” (có ngoại lệ) thì không thể kết luận chắc chắn cho vụ việc\nLỗi 4 hạn từ | Đánh tráo khái niệm (vi phạm quy luật đồng nhất) | Soát xem thuật ngữ trong điều luật và trong sự kiện có cùng nghĩa không (vd “người đại diện” theo pháp luật và theo ủy quyền)\nQuyết tiền, chối hậu | Áp điều khoản “nếu… thì” của HĐ | Đối tác lập luận “bên tôi không vi phạm điều X nên được hưởng Y” thường là lỗi phủ định tiền đề\n“Chỉ… mới” và “nếu… thì” | Soạn điều kiện trong HĐ | “Bên B được chấm dứt HĐ <b>nếu<\/b> Bên A chậm thanh toán quá 30 ngày” không loại trừ các căn cứ chấm dứt khác; “<b>chỉ khi<\/b>” thì loại trừ. Chọn đúng từ theo ý định bảo vệ công ty\n“và” / “hoặc” | Điều kiện cộng dồn hay thay thế | “A và B” đòi đủ cả hai; “A hoặc B” chỉ cần một. Sai một chữ có thể đảo ngược nghĩa vụ\nTam đoạn luận lựa chọn (a ∨ b; ¬a; vậy b) | Chứng minh loại trừ | Chỉ đúng khi đã liệt kê <b>đủ<\/b> mọi khả năng; bỏ sót một khả năng là lập luận đổ\nQuy luật lý do đầy đủ | Chứng cứ khách quan, liên quan, hợp pháp | Lí lẽ số đông, quyền uy, đạo đức không đủ làm căn cứ kết luận đúng/sai\nHình vuông logic | Bác bỏ | Để bác một khẳng định chung (A) chỉ cần một phản ví dụ (O đúng); để bác một khẳng định riêng (I) phải chứng minh phủ định chung (E)", "IRAC; soạn hợp đồng; nếu thì; chỉ khi", "c2-irac; pc-irac; c2-chungminh", ""], ["ND-041", "c1", "1", "c1-khainiem", "1. Khái niệm và phân loại", "danh_sach", "- Logic học gọi là suy luận: <i>tiền đề → kết luận<\/i>. Ngôn ngữ học (Nguyễn Đức Dân): lập luận là hoạt động ngôn từ, đưa lí lẽ để dẫn người nghe tới việc chấp nhận một kết luận: <i>lí lẽ → kết luận<\/i>.\n- Miêu tả, trần thuật, thuyết minh, tự sự có thể làm tiền đề cho lập luận. Lập luận là 1 trong 4 nhân tố thuyết phục (cơ hội, lí lẽ, biểu cảm ở lời, thái độ người nghe).", "lập luận; suy luận; chứng minh; bác bỏ; giải thích", "lg-tongquan", ""], ["ND-042", "c1", "2", "c1-khainiem", "1. Khái niệm và phân loại", "the", "Theo mục đích\n<b>Chứng minh<\/b>: sự việc có/không, đúng/sai (dùng chứng cứ).\n<b>Giải thích<\/b>: lý do dẫn tới một kết quả (dùng lí lẽ).\n---\nTheo cấu tạo\n<b>Diễn dịch<\/b>: kết luận trước, luận cứ sau.\n<b>Quy nạp<\/b>: luận cứ trước, kết luận sau.\n<b>Tổng hợp<\/b> (tổng – phân – hợp).", "", "", ""], ["ND-043", "c1", "3", "c1-thanhto", "2. Ba thành tố của lập luận", "the", "Luận cứ (lí lẽ)\n- <b>Chứng cứ<\/b> (luận cứ thực tiễn): sự kiện, số liệu, văn bản, bút tích, lời khai… kiểm chứng được → giá trị lập luận cao, khó phản bác nếu xác thực.\n- <b>Lí lẽ khoa học<\/b>: chân lí đã kiểm chứng, định luật, quan điểm được thừa nhận rộng rãi.\n- <b>Lí lẽ đời thường<\/b> (lẽ thường): kinh nghiệm cộng đồng chấp nhận; đổi theo thời gian, nơi chốn; thường là đại tiền đề ẩn; <u>chỉ có giá trị thuyết phục, không có giá trị chân lí<\/u>.\n---\nKết luận\nThông tin mới rút ra từ luận cứ; là phần quan trọng nhất và là dấu hiệu nhận diện lập luận. Vị trí linh hoạt (đầu, giữa, cuối); hình thức: khẳng định, phủ định, câu hỏi, đề nghị, lời khuyên. Kết luận có thể ẩn (vd lời khai “tôi vốn hay quên” → ngầm: không nhớ là bình thường).\n---\nTừ chỉ dẫn lập luận\n<b>Tác tử<\/b>: làm đổi hướng lập luận của một phát ngôn (“có <i>những<\/i> 100 ngàn” ≠ “<i>chỉ<\/i> có 100 ngàn”; “<i>đã<\/i>”, “<i>mới<\/i>”).\n<b>Kết tử<\/b>: nối luận cứ với kết luận. Dẫn nhập luận cứ (vì, do, bởi, nếu, nhưng) và dẫn nhập kết luận (nên, vậy, do đó); chia đồng hướng và nghịch hướng.", "luận cứ; kết luận; tác tử; kết tử", "lg-tdl", ""], ["ND-044", "c1", "4", "c1-yeucau", "3. Yêu cầu của luận cứ", "bang", "Yêu cầu | Nội dung\n<b>Hợp logic với kết luận<\/b> | 3 quan hệ: <b>nguyên nhân – kết quả<\/b> (vì… nên), <b>điều kiện – kết quả<\/b> (nếu… thì; giá như…), <b>nghịch nhân quả<\/b> (tuy/dù… nhưng)\n<b>Hợp logic với nhau<\/b> | <b>Đẳng lập<\/b>: ngang hàng, bổ sung, phải <i>đồng hướng<\/i>. <b>Phụ thuộc<\/b>: bắc cầu (tam đoạn luận: mọi bác sĩ tốt nghiệp ĐH Y – Nam là bác sĩ – vậy…) hoặc móc xích (muốn A thì phải B, muốn B thì phải C…)\n<b>Xác thực / thuyết phục<\/b> | Chứng cứ có thật, kiểm chứng được; lí lẽ khoa học được thừa nhận rộng rãi; lí lẽ đời thường được cộng đồng đúc kết", "yêu cầu luận cứ; nhân quả", "lg-quyluat", ""], ["ND-045", "c1", "5", "c1-capdo", "4. Ba cấp độ lập luận", "the", "Phát ngôn (câu)\nCâu kể hoặc câu hỏi có chức năng lập luận. Nội dung là 1 trong 3 quan hệ: nhân quả / điều kiện – kết quả / nghịch nhân quả.\n---\nĐoạn văn\n<b>6 thao tác<\/b>: diễn dịch, quy nạp, tổng hợp, nhân quả, so sánh, bác bỏ.\n<b>6 phép liên kết<\/b>: lặp (từ, cú pháp), thế (đại từ, đồng nghĩa), nối (quan hệ từ), liên tưởng (bao hàm, đồng loại, định vị, nhân quả), tỉnh lược, đối.\n---\nVăn bản\n<b>Liên kết chủ đề<\/b>: mọi luận điểm phục vụ luận đề.\n<b>Liên kết logic<\/b>: luận điểm sắp xếp theo trình tự hợp lý.", "phát ngôn; đoạn văn; văn bản", "", ""], ["ND-046", "c1", "6", "c1-capdo", "4. Ba cấp độ lập luận", "phu", "Cấu trúc tầng bậc: kết luận của bậc 1 trở thành luận cứ của bậc 2 (vd: con hiếu thảo → xã hội tốt đẹp → đạo làm con là vấn đề xã hội).", "", "", ""], ["ND-047", "c1", "7", "c1-xaydung", "5. Xây dựng văn bản lập luận", "luong", "Luận đề :: Vấn đề văn bản phải chứng minh; câu luận đề ở cuối đoạn mở đầu, nêu vấn đề + quan điểm; làm rõ khái niệm then chốt trước\nLuận điểm :: Các ý chính; tập trung, đầy đủ, hệ thống\nLuận cứ :: Chọn (cần thiết, xác thực, logic, đủ) → xếp → liên kết\nLuận chứng :: Cách phối hợp các phép suy luận để nối luận cứ tới luận điểm", "luận đề; sắp xếp luận cứ", "pc-vidu", ""], ["ND-048", "c1", "8", "c1-xaydung", "5. Xây dựng văn bản lập luận", "danh_sach", "- <b>Sắp xếp luận cứ<\/b>: luận cứ hiệu lực mạnh nhất đặt sát kết luận; chiến thuật sức mạnh tăng dần, giảm dần, hoặc “xuống dốc – lên dốc”.\n- <b>Ngôn ngữ<\/b>: thuật ngữ thống nhất nghĩa; câu đa dạng; dùng linh hoạt từ chỉ dẫn và phép liên kết.", "", "", ""], ["ND-049", "c1", "9", "c1-loi", "6. Lỗi thường gặp", "danh_sach", "- Luận cứ không liên hệ logic với nhau hoặc sắp sai trật tự (vd liệt kê chiến công lẫn lộn niên đại, nhân vật).\n- Luận cứ không liên hệ logic với kết luận (nói cò mà kết luận về trâu).\n- Không tách bạch luận cứ (câu dài liền mạch, không chấm phẩy).\n- Thiếu phương tiện liên kết, hoặc dùng sai kết tử (“không chăm chỉ <i>và<\/i> rất thông minh <i>nên<\/i> đậu” → phải là “tuy… nhưng”).\n- Lí lẽ đời thường lạc đề hoặc suy diễn ngụy biện (vd “nước có IQ cao thì có đường sắt cao tốc”).", "lỗi lập luận", "lg-quyluat", ""], ["ND-050", "c2", "1", "c2-khainiem", "", "doan", "<b>Khái niệm<\/b> (Lê Thị Hồng Vân): phương pháp lập luận để giải quyết vụ việc pháp lý, dựa trên cơ sở pháp lý để đưa chứng cứ, lí lẽ nhằm chứng minh, giải thích, khẳng định đúng/sai, làm cơ sở cho xét xử khách quan, đúng người, đúng tội. Dùng để chứng minh luận điểm của mình và phản bác quan điểm đối phương.", "lập luận pháp lý", "", ""], ["ND-051", "c2", "2", "c2-vanban", "1. Bốn loại văn bản lập luận pháp lý", "bang", "Văn bản | Chủ thể | Mục đích | Kết luận\nCáo trạng | VKS (thay cơ quan điều tra) | Chứng minh hành vi phạm tội: nguyên nhân, diễn biến, chứng cứ, thiệt hại, biện pháp ngăn chặn, tình tiết tăng nặng/giảm nhẹ | Tội danh, điều, khoản, điểm BLHS áp dụng\nLuận tội | VKS tại phiên tòa | Quan điểm giải quyết vụ án, đề nghị tội danh, mức hình phạt | Giữ, thay đổi, bổ sung hoặc rút truy tố, kèm CSPL\nBào chữa / bảo vệ | Luật sư | Bảo vệ bị cáo/bị hại/đương sự: quan điểm về tố tụng, tội danh, khung hình phạt, chứng cứ, tình tiết | Đề xuất hướng xét xử có lợi cho thân chủ\nBản án | HĐXX | Phân tích, đánh giá toàn diện tình tiết theo điều luật | Khẳng định đúng/sai và mức án", "cáo trạng; luận tội; bản bào chữa; bản án", "pc-vanban; tt-khung", ""], ["ND-052", "c2", "3", "c2-dacdiem", "2. Đặc điểm và 5 yêu cầu", "the", "Đặc điểm\n- Mục đích kép: khẳng định chân lý <i>và<\/i> thuyết phục.\n- Cả nói và viết; luôn chặt, logic, nhất quán.\n- Kết hợp lí lẽ khoa học (luật) với lí lẽ đời thường.\n- Chứng cứ xác thực, thu thập khách quan, nguồn gốc tin cậy.\n---\nYêu cầu\n- <b>Khách quan<\/b>: không thêm bớt, nhiều nguồn, nhiều góc nhìn.\n- <b>Logic<\/b>: luận cứ gắn chặt kết luận và gắn chặt nhau.\n- <b>Chặt chẽ, toàn diện<\/b>: đặt vấn đề trong nhiều mối quan hệ.\n- <b>Rõ ràng, mạch lạc<\/b>: nói rõ đúng/sai, có/không; từ đơn nghĩa.\n- <b>Thuyết phục<\/b>: phối hợp chứng cứ với nhiều loại lí lẽ.", "yêu cầu lập luận pháp lý", "", ""], ["ND-053", "c2", "4", "c2-irac", "3. Mô hình IRAC (biến thể CRAC)", "luong", "I · Issue :: Vấn đề pháp lý cần giải quyết là gì?\nR · Rule :: Luật, điều khoản, án lệ nào áp dụng?\nA · Application :: Chứng cứ, lí lẽ nào cho thấy điều kiện được/không được thỏa mãn?\nC · Conclusion :: Kết luận cuối, khẳng định lại tuyên bố ban đầu", "IRAC; CRAC", "lg-tdl; pc-irac", ""], ["ND-054", "c2", "5", "c2-irac", "3. Mô hình IRAC (biến thể CRAC)", "phu", "Bài tập mẫu trong slide: khoản 2 Điều 214 BLTTHS 2015 (thông báo kết luận giám định trong 07 ngày) [R] → bị cáo không nhận được thông báo [A] → vi phạm nghiêm trọng thủ tục tố tụng, tước quyền đề nghị giám định lại [C].", "", "", ""], ["ND-055", "c2", "6", "c2-sauBuoc", "4. Sáu bước xây dựng lập luận pháp lý", "danh_sach", "# <b>Xác định vấn đề pháp lý<\/b>: từ dữ kiện, xác định ngành luật, chế định; nêu ngắn, đúng trọng tâm, có quan điểm (vd: nợ tiền → ẩu đả → B lấy xe A về: “cướp tài sản” hay quan hệ dân sự?).\n# <b>Xác định điều luật áp dụng<\/b>: luật, văn bản, án lệ; phải gắn chặt với tình tiết; chú ý luật đúng thời điểm (vd di chúc lập 2011 áp dụng BLDS 2005; BLHS 2015 thay tội “cố ý làm trái” bằng tội danh cụ thể).\n# <b>Xây hệ thống luận điểm<\/b>: chính xác, nhất quán, sắp xếp có hệ thống.\n# <b>Xây hệ thống luận cứ<\/b>: chứng cứ + lí lẽ (xem dưới).\n# <b>Chứng minh và bác bỏ<\/b>.\n# <b>Sử dụng ngôn ngữ<\/b> pháp lý chuẩn xác.", "sáu bước; vấn đề pháp lý", "pc-irac", ""], ["ND-056", "c2", "7", "c2-chungcu", "5. Chứng cứ trong lập luận pháp lý", "the", "3 thuộc tính (TTHS)\n<b>Khách quan<\/b>: có thật, không bị bóp méo.\n<b>Liên quan<\/b>: gắn với sự kiện cần chứng minh.\n<b>Hợp pháp<\/b>: thu thập, kiểm tra đúng trình tự luật định.\n<small>Tín lực = hiệu lực chứng minh của chứng cứ.<\/small>\n---\nPhân loại\n<b>Tiên lập<\/b> (có trước phiên tòa): tang vật, bút tích, tài liệu, lời khai.\n<b>Hậu lập<\/b> (tại phiên tòa): nhân chứng, sự thừa nhận của bị cáo, sự suy đoán.", "chứng cứ; khách quan; liên quan; hợp pháp", "lg-quyluat; tt-togiac", ""], ["ND-057", "c2", "8", "c2-lile", "6. Sáu loại lí lẽ đời thường", "bang", "Lí lẽ | Bản chất | Điểm yếu / lưu ý\nHành vi cá nhân | “Nhìn người đoán việc, nhìn việc đoán người”: phẩm chất, lối sống, lời nói | Có thể thành tình tiết tăng nặng hoặc giảm nhẹ\nNhân thân | Nhân thân tốt, gia đình có công | Dùng mạnh ở phần hình phạt, yếu ở phần định tội\nĐạo đức | Ơn nghĩa, truyền thống, “không thể làm khác” | Dễ bị phản bác là cảm tính\nSố đông | “Ai cũng làm vậy” | <b>Dễ bị bác<\/b>: trái nguyên tắc thượng tôn pháp luật, dễ thành ngụy biện\nQuyền uy | Làm theo áp lực cấp trên, người có quyền | Dễ được cảm thông nhưng không loại trừ trách nhiệm\nThang độ so sánh | Đổi thang đánh giá (hơn–kém, thân–sơ) để đổi cách nhìn | Thuyết phục cao; không tuyệt đối hóa thang độ", "lí lẽ; số đông; quyền uy; hành vi cá nhân", "lg-quyluat; pc-doitac", ""], ["ND-058", "c2", "9", "c2-lile", "6. Sáu loại lí lẽ đời thường", "phu", "File giải đề còn dùng thêm: lí lẽ tuổi tác, lí lẽ “chẻ đôi” (đặt hai lựa chọn đối lập).", "", "", ""], ["ND-059", "c2", "10", "c2-chungminh", "7. Chứng minh và bác bỏ", "the", "Chứng minh trực tiếp\nLuận cứ đúng → luận đề đúng. Vd: Trí chỉ là thành viên góp vốn + công ty TNHH do giám đốc điều hành → Trí không thể điều hành, không thể bắt giữ người.\n---\nChứng minh gián tiếp\n<b>Phản chứng<\/b>: chứng minh phản luận đề sai → luận đề đúng.\n<b>Loại trừ<\/b>: loại mọi khả năng khác (A ngoại phạm, B có nhân chứng → C). Sức thuyết phục thấp hơn, nên kèm cách khác.\n---\nBác bỏ\n<b>Luận đề<\/b>: bác dữ kiện; chỉ ra hệ quả sai; chứng minh phản luận đề đúng; vạch ngụy biện.\n<b>Luận cứ<\/b>: chỉ ra chứng cứ giả, đáng ngờ, thu thập sai trình tự → đủ để đổ luận đề.\n<b>Luận chứng<\/b>: chỉ ra cách suy luận sai.", "chứng minh trực tiếp; gián tiếp; phản chứng; bác bỏ luận đề; luận cứ; luận chứng", "lg-phandoan; lg-tdl; lg-quyluat", ""], ["ND-060", "c3", "1", "c3-tranhluan", "Tranh luận khác tranh cãi", "the", "Tranh luận ≠ tranh cãi\nCả hai đều có đối lập quan điểm. Tranh luận dùng lí lẽ, theo quy tắc logic; tranh cãi dùng lời lẽ tùy tiện, cảm tính.\n---\nTranh luận pháp lý\nHoạt động tố tụng tại phiên tòa: LS, đương sự, KSV đưa lập luận, căn cứ pháp luật, đối đáp để làm sáng tỏ vụ án và bảo vệ quyền lợi hợp pháp.\n---\n3 đặc điểm\n<b>Đối lập<\/b>: vừa bảo vệ mình vừa bác đối phương.\n<b>Cạnh tranh<\/b>: dựa vào ngôn từ, kiến thức.\n<b>Tương tác<\/b>: luân phiên nói – nghe, tác động tâm lý.\n---\n3 yêu cầu\n<b>Trí tuệ<\/b>: nghe nhanh, nghĩ nhanh, đánh vào sơ hở.\n<b>Khách quan, bình đẳng<\/b>: không dùng quyền uy, số đông để ép.\n<b>Văn hóa<\/b>: tôn trọng, cầu thị, giữ quan hệ.", "tranh luận; tranh cãi", "", ""], ["ND-061", "c3", "2", "c3-kynang", "Năm kỹ năng tranh luận", "bang", "Kỹ năng | Cốt lõi\nTrình bày vấn đề | Xác định trọng tâm, khái niệm cốt lõi, độ tin cậy thông tin, giả định ẩn; phân loại vấn đề; nêu luận cứ mạnh nhất trước, đi thẳng vào vấn đề\nNghe và ghi | Ghi mấu chốt lời đối phương để kịp phản biện\nPhản biện | Nhạy bén; khách quan, toàn diện; dùng quy luật logic, nhận diện và bác ngụy biện\nNgôn ngữ | Ngắn, rõ, chừng mực; không khiếm nhã; sắc sảo, logic\nChiến thuật tâm lý | <b>Cài bẫy<\/b> (câu hỏi dẫn dụ: bị cáo chối lấy ví nhưng lỡ nói “trong ví không có tai nghe”); <b>đắc nhân tâm<\/b> (mở đầu ghi nhận đối phương, giữ thể diện cho họ); <b>kiểm soát cảm xúc<\/b> (thừa nhận sai, bình tĩnh trước khiêu khích)", "phản biện; trình bày; nghe ghi", "tt-baochua", ""], ["ND-062", "c3", "3", "c3-kynang", "Năm kỹ năng tranh luận", "doan", "<b>Rèn luyện<\/b>: tư duy phản biện (nhạy bén, khách quan, toàn diện, logic, độc lập), ngôn ngữ (thuật ngữ đúng nghĩa gốc, kết hợp chứng cứ với lí lẽ, phi ngôn ngữ), kỹ năng nói (phát âm, ngữ điệu, nhấn, ngừng đúng lúc).", "", "", ""], ["ND-063", "on-thi", "1", "ot-llpl", "", "bang", "Dạng đề | Làm gì | Khung phân tích phải nêu\nPhát ngôn lập luận (1 câu) | Viết 1 câu, đánh số luận cứ (1), (2) | Luận cứ (loại: chứng cứ trực tiếp/gián tiếp; lí lẽ khoa học/đời thường – loại nào), kết luận, quan hệ giữa luận cứ (đẳng lập, bổ sung, tuyển chọn…), quan hệ luận cứ – kết luận (nhân quả / điều kiện / nghịch nhân quả)\nĐoạn lập luận | Viết 1 đoạn, đánh số câu | Như trên + phương tiện liên kết (lặp, thế, nối, liên tưởng, tỉnh lược, đối) + thao tác lập luận (diễn dịch, quy nạp, tổng hợp, nhân quả, so sánh, bác bỏ)\nVăn bản lập luận | Mở đầu – khai triển – kết luận, đánh số luận cứ | Liên kết hình thức + liên kết nội dung (chủ đề, logic); biện pháp tăng hiệu quả (phản biện ý kiến trái chiều, sắp luận cứ theo sức mạnh, lí lẽ quyền uy pháp lý…)\nSắp xếp câu cho sẵn | Xếp lại, phân đoạn, sửa chính tả, viết hoa, dùng từ | Luận điểm chính, luận cứ, liên kết, thao tác lập luận, đặt 1 phát ngôn lập luận", "dạng đề; khung trả lời", "", ""], ["ND-064", "on-thi", "2", "ot-llpl", "", "ghi_chu", "<b>Lưu ý về bài giải mẫu trong thư mục.<\/b> File <i>giai de LLPL.docx<\/i> phân tích đúng khung, dùng được. File đề 2022 tải từ Studocu có lỗi, không nên chép:\n- Ghi tội giết người “Điều 123 BLHS, khung 7–15 năm hoặc chung thân”. Theo hiểu biết của tôi: <b>khoản 1 Điều 123 BLHS 2015 (sửa đổi 2017)<\/b> có khung 12–20 năm, chung thân hoặc tử hình, tình tiết “có tính chất côn đồ” là điểm n khoản 1; khung 7–15 năm là khoản 2. <span class=\"tag\">chưa xác minh<\/span> chưa tra lại văn bản hiện hành sau các lần sửa BLHS gần đây.\n- Nhầm tên bị can (“Nguyễn Văn Cường”); phần liên kết đoạn văn nêu kết tử “tuy nhiên, mặc dù” không có trong đoạn; câu 5 đề 2 gọi thao tác là “phân tích” – không thuộc 6 thao tác của bài giảng.", "", "", ""], ["ND-065", "on-thi-logic", "1", "ot-logic", "", "bang", "Dạng câu hỏi (theo các đề 13 lớp) | Cách làm\nTư tưởng vi phạm quy luật nào | Gọi tên quy luật, chỉ chỗ vi phạm, giải thích một câu\nVẽ sơ đồ quan hệ khái niệm (Venn) | Xác định từng cặp: đồng nhất, lệ thuộc, giao, mâu thuẫn, đối chọi, ngang hàng\nMở rộng / thu hẹp 3 khái niệm | Bớt hoặc thêm dấu hiệu nội hàm theo từng bậc gần nhất\nTìm lỗi và sửa định nghĩa | Đặt A là B, so ngoại diên: quá rộng / quá hẹp / giao nhau / vòng quanh\nĐổi chỗ, đổi chất, hình vuông logic | Xác định dạng A/E/I/O, ghi chu diên, áp bảng ở mục 3\n3 phán đoán tương đương | Ký hiệu hóa rồi dùng a → b ≡ ¬b → ¬a ≡ ¬a ∨ b ≡ ¬(a ∧ ¬b)\nXét tam đoạn luận đơn | Liệt kê hạn từ, chu diên, đối chiếu 6 quy tắc\nXét suy luận điều kiện, kiểm tra công thức | Quyết tiền / chối hậu; hoặc lập bảng chân trị", "đề thi logic; lời giải sai", "lg-quyluat; lg-tdl", ""], ["ND-066", "on-thi-logic", "2", "ot-logic", "", "ghi_chu", "<b>File “[Logic hoc] Giải đề thi các khóa” có lời giải sai, không nên chép nguyên:<\/b>\n- Lớp TM47 – Đề 2, câu 2: “mất NLHVDS → không đủ điều kiện kết hôn; A mất NLHVDS; vậy A không đủ điều kiện” là <b>quyết tiền, đúng logic<\/b>. Lời giải ghi “sai do vi phạm quy tắc quyết tiền” là nhầm do ký hiệu hóa sai kết luận.\n- Lớp CLC 43B, câu 4: lập luận của thầy phù thủy (a → b; ¬b; vậy ¬a) là <b>chối hậu<\/b>, còn lập luận của diễn giả (¬a → ¬b; ¬a; vậy ¬b) là <b>quyết tiền<\/b>. Kết luận “đúng logic” không sai, nhưng tên quy tắc bị đảo.\n- Lớp TM47 – Đề 1, câu 1: hai tiền đề A cùng có chủ từ “công ty TNHH một thành viên” (trung từ chu diên ở cả hai), kết luận dạng I. Đây là tam đoạn luận hình 3 dạng AAI, thường được coi là đúng. Lời giải ghi “sai” cần xem lại với giảng viên.\n- Lớp DS 44A: câu “Nộp thuế là quyền và nghĩa vụ của mỗi công dân” được giải là vi phạm cấm mâu thuẫn. Đây là cách hiểu của người giải, có thể tranh luận.", "", "", ""], ["ND-067", "nguon", "1", "ng-nguon", "", "danh_sach", "- <span class=\"tag\">đã đọc<\/span> <a href=\"https://drive.google.com/file/d/1cZ1jqfetKHOgRr50loI664wpK33tttz5/view\">CHƯƠNG 1. KNLL CƠ BẢN.pdf<\/a> (bản slide 2026, gồm cả Ch.1 và lặp lại Ch.2)\n- <span class=\"tag\">đã đọc<\/span> <a href=\"https://drive.google.com/file/d/1XPk3j-TI1XbwdvS49HVsaHgMm1s0KA_h/view\">CHUONG 2. KĨ NĂNG LẬP LUẬN PHÁP LÍ.pdf<\/a>\n- <span class=\"tag\">đã đọc<\/span> <a href=\"https://drive.google.com/file/d/1bXy6URMdwtrgXyshUyOJjwQD7FCaeUYy/view\">CHƯƠNG 3. KĨ NĂNG LẬP LUẬN PHÁP LÍ.pdf<\/a> (nội dung: tranh luận pháp lý)\n- <span class=\"tag\">đã đọc<\/span> <a href=\"https://drive.google.com/file/d/1LM0NrdczkVdgpwyKnppHnVKA2RTaBQma/view\">giai de LLPL.docx<\/a>\n- <span class=\"tag\">đã đọc<\/span> <a href=\"https://drive.google.com/file/d/1XBK9WVtVgvCg5QPWD34l8TU2p0zAasr6/view\">de-thi-ky-nang-nghien-cuu-va-lap-luan-phap-ly-nam-2022.pdf<\/a>\n- <span class=\"tag\">đã đọc<\/span> Thư mục <a href=\"https://drive.google.com/drive/folders/1E2JnhEH__rtKsDiLOToj-QwjvHmkylpn\">Logic hoc<\/a>: <a href=\"https://drive.google.com/file/d/1KcnhT7nEaWwd93jX96XxzVqMHYGS799w/view\">[Logic hoc] Tóm tắt công thức.pdf<\/a>; <a href=\"https://drive.google.com/file/d/1KfWsgdjFORDJSeb_aXe-RnnK-4YRRvXD/view\">[Logic hoc] Giải đề thi các khóa.docx<\/a> (13 đề); <a href=\"https://drive.google.com/file/d/1HYncWooMCUZTgaPPBnD8cAistlyu3hTO/view\">giao trinh logic.pdf<\/a> (đọc mục lục và phần quy luật tư duy)\n- Logic học chưa đọc: LOGIC HỌC_BT QUY LUẬT CƠ BẢN CỦA TƯ DUY.docx; ky hieu logic.pdf; on logic grok.pdf; MẪU ĐỀ THI HỌC PHẦN Lôgic học.pdf; bai tap logic.pdf; Logic hoc.pdf và logic hoc copy.pdf (bản quét, rất nặng).\n- Chưa đọc (tài liệu tham khảo, mẫu văn bản thực tế): KNLL booklet.pdf; Tập bài giảng Kỹ năng nghiên cứu và lập luận – TS. Lê Thị Hồng Vân (docx); Đại cương Ngôn ngữ học T.2 – Ngữ dụng học (Đỗ Hữu Châu); thư mục “ôn” (bài giảng chi tiết, bài tập nhóm); thư mục “tai lieu Ms. Hanh” (cáo trạng vụ Nguyễn Võ Quỳnh Trang, luận tội Nguyễn Hải Dương, các bản bào chữa, bản án, luận cứ thừa kế).", "nguồn", "", ""]], "cs": [["id", "van_ban", "so_hieu", "dieu_khoan", "noi_dung_tom_tat", "nhan", "tinh_trang_hieu_luc", "ngay_tra", "ghi_chu_tra", "dung_o"], ["CS-01", "Bộ luật Dân sự 2015", "91/2015/QH14", "Điều 357", "Trách nhiệm do chậm thực hiện nghĩa vụ trả tiền (lãi chậm trả)", "chưa xác minh", "chưa tra", "", "", "pc-vidu"], ["CS-02", "Bộ luật Dân sự 2015", "91/2015/QH14", "Điều 468", "Lãi suất", "chưa xác minh", "chưa tra", "", "", "pc-vidu"], ["CS-03", "Luật Thương mại 2005", "36/2005/QH11", "Điều 306", "Quyền yêu cầu tiền lãi do chậm thanh toán", "chưa xác minh", "chưa tra", "", "", "pc-vidu"], ["CS-04", "Bộ luật Dân sự 2015", "91/2015/QH14", "Điều 393 khoản 2", "Im lặng không được coi là chấp nhận đề nghị giao kết, trừ thỏa thuận hoặc thói quen", "quy định rõ", "chưa tra", "", "", "pc-doitac"], ["CS-05", "Bộ luật Dân sự 2015", "91/2015/QH14", "Điều 156 khoản 1", "Sự kiện bất khả kháng; khó khăn tài chính không phải bất khả kháng", "quan điểm hoặc thực tiễn áp dụng", "chưa tra", "", "", "pc-doitac"], ["CS-06", "Bộ luật Dân sự 2015", "91/2015/QH14", "Điều 404", "Giải thích hợp đồng", "quy định rõ", "chưa tra", "", "", "pc-doitac"], ["CS-07", "Bộ luật Tố tụng hình sự 2015", "101/2015/QH13 (VBHN 172/VBHN-VPQH)", "Điều 13", "Suy đoán vô tội", "quy định rõ", "chưa tra", "", "", "tt-baochua"], ["CS-08", "Bộ luật Tố tụng hình sự 2015", "101/2015/QH13 (VBHN 172/VBHN-VPQH)", "Điều 15", "Xác định sự thật của vụ án", "quy định rõ", "chưa tra", "", "", "tt-baochua"], ["CS-09", "Bộ luật Tố tụng hình sự 2015", "101/2015/QH13 (VBHN 172/VBHN-VPQH)", "Điều 26", "Tranh tụng trong xét xử được bảo đảm", "quy định rõ", "chưa tra", "", "", "tt-baochua"], ["CS-10", "Bộ luật Tố tụng hình sự 2015", "101/2015/QH13 (VBHN 172/VBHN-VPQH)", "Điều 73", "Quyền và nghĩa vụ của người bào chữa", "quy định rõ", "còn hiệu lực (bản hợp nhất 2026)", "2026-11-30", "Đối chiếu VBHN 172/VBHN-VPQH", "tt-baochua"], ["CS-11", "Bộ luật Tố tụng hình sự 2015", "101/2015/QH13 (VBHN 172/VBHN-VPQH)", "Điều 322", "Tranh luận tại phiên tòa", "quy định rõ", "còn hiệu lực (bản hợp nhất 2026)", "2026-11-30", "Đối chiếu VBHN 172/VBHN-VPQH", "tt-baochua"], ["CS-12", "Bộ luật Tố tụng hình sự 2015", "101/2015/QH13 (VBHN 172/VBHN-VPQH)", "Điều 147", "Thời hạn giải quyết tố giác, tin báo, kiến nghị khởi tố", "chưa xác minh", "chưa tra", "", "Bản 2015: 20 ngày, có thể kéo dài", "tt-thoihan; tt-togiac"], ["CS-13", "Bộ luật Tố tụng hình sự 2015", "101/2015/QH13 (VBHN 172/VBHN-VPQH)", "Điều 214 khoản 2", "Thông báo kết luận giám định trong 07 ngày", "chưa xác minh", "chưa tra", "", "Theo slide học phần", "tt-thoihan; c2-irac"], ["CS-14", "Bộ luật Tố tụng hình sự 2015", "101/2015/QH13 (VBHN 172/VBHN-VPQH)", "Điều 333", "Thời hạn kháng cáo", "chưa xác minh", "chưa tra", "", "", "tt-thoihan"], ["CS-15", "Bộ luật Tố tụng hình sự 2015", "101/2015/QH13 (VBHN 172/VBHN-VPQH)", "Điều 189", "Đối chất", "chưa xác minh", "chưa tra", "", "", "tt-baochua"], ["CS-16", "Bộ luật Hình sự 2015", "100/2015/QH13 (sửa đổi 12/2017/QH14, 86/2025/QH15)", "Điều 7", "Hiệu lực theo thời gian; áp dụng điều luật có lợi cho người phạm tội", "quy định rõ", "chưa tra", "", "", "tt-tongquan"], ["CS-17", "Bộ luật Hình sự 2015", "100/2015/QH13 (sửa đổi 12/2017/QH14, 86/2025/QH15)", "Điều 51", "Tình tiết giảm nhẹ", "quy định rõ", "chưa tra", "", "", "tt-baochua; tt-khung"], ["CS-18", "Bộ luật Hình sự 2015", "100/2015/QH13 (sửa đổi 12/2017/QH14, 86/2025/QH15)", "Điều 52", "Tình tiết tăng nặng", "quy định rõ", "chưa tra", "", "", "tt-baochua"], ["CS-19", "Bộ luật Hình sự 2015", "100/2015/QH13 (sửa đổi 12/2017/QH14, 86/2025/QH15)", "Điều 75", "Điều kiện chịu trách nhiệm hình sự của pháp nhân thương mại", "quy định rõ", "chưa tra", "", "", "tt-tongquan"], ["CS-20", "Bộ luật Hình sự 2015", "100/2015/QH13 (sửa đổi 12/2017/QH14, 86/2025/QH15)", "Điều 156", "Tội vu khống", "quy định rõ", "chưa tra", "", "", "tt-togiac"], ["CS-21", "Bộ luật Hình sự 2015", "100/2015/QH13 (sửa đổi 12/2017/QH14, 86/2025/QH15)", "Điều 123", "Tội giết người (khung hình phạt)", "chưa xác minh", "chưa tra", "", "Dùng để chỉ lỗi trong bài giải mẫu", "ot-llpl"], ["CS-22", "Luật Doanh nghiệp 2020", "59/2020/QH14", "Điều 4 khoản 6, 7", "Khái niệm công ty, công ty TNHH", "chưa xác minh", "chưa tra", "", "Trích theo đề thi Logic", "lg-khainiem"], ["CS-23", "Luật Hôn nhân và gia đình 2014", "52/2014/QH13", "Điều 51 khoản 3", "Chồng không có quyền yêu cầu ly hôn khi vợ đang có thai, sinh con hoặc nuôi con dưới 12 tháng tuổi", "quy định rõ", "còn hiệu lực, chưa thấy sửa đổi khoản này", "2026-11-30", "Tra qua bài viết tapchitoaan.vn, thesaigontimes.vn", "lg-tdl"], ["CS-24", "Nghị quyết 01/2024/NQ-HĐTP", "01/2024/NQ-HĐTP", "Điều 2", "Hướng dẫn quyền yêu cầu ly hôn theo khoản 3 Điều 51 Luật HNGĐ", "quy định rõ", "hiệu lực từ 01/7/2024", "2026-11-30", "", "lg-tdl"]]}</script>
+<script>
+const SHEET_ID='1FLhgYbw8el9pyXBNJwwu84bef8BNLev8tYW146aRPyg';
+const LAYERS={1:'Dùng nghề',2:'Kiến thức',3:'Phụ lục'};
+const $=s=>document.querySelector(s);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function csv(t){const r=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'){row.push(f);r.push(row);row=[];f=''}else if(c!='\r')f+=c}if(f!==''||row.length){row.push(f);r.push(row)}return r}
+function objs(a){const h=a[0];return a.slice(1).filter(r=>r.some(x=>x!=='')).map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]??'').trim()])))}
+async function load(){
+ const snap=JSON.parse($('#snap').textContent);
+ try{
+  const get=n=>fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&sheet=${n}`,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{if(/^\s*</.test(t))throw 0;return csv(t)});
+  const [m,n,c]=await Promise.all(['MUC','NOI_DUNG','CSPL'].map(get));
+  if(m[0][0]!=='id'||n[0][0]!=='id')throw 0;
+  return {muc:objs(m),nd:objs(n),cs:objs(c),live:true}
+ }catch(e){return {muc:objs(snap.muc),nd:objs(snap.nd),cs:objs(snap.cs),live:false,ngay:snap.ngay}}
+}
+function lines(t){
+ const L=t.split('\n');let h='',lt=null;
+ const close=()=>{if(lt){h+=`</${lt}>`;lt=null}};
+ for(const x of L){
+  const m=x.match(/^([-#]) (.*)$/);
+  if(m){const k=m[1]=='-'?'ul':'ol';if(lt!==k){close();h+=`<${k}>`;lt=k}h+=`<li>${m[2]}</li>`}
+  else if(x.trim()){close();h+=`<p>${x}</p>`}
+ }
+ close();return h}
+function block(r){
+ const v=r.noi_dung;
+ switch(r.loai){
+  case 'mo_dau':return `<p class="big">${v}</p>`;
+  case 'phu':return `<p class="phu">${v}</p>`;
+  case 'doan':return `<p>${v}</p>`;
+  case 'bang':{const R=v.split('\n').filter(x=>x.trim()).map(x=>x.split(' | '));const H=R[0];
+   return `<div class="tbl"><table><tr>${H.map(c=>`<th>${c}</th>`).join('')}</tr>${R.slice(1).map(row=>`<tr>${row.map((c,i)=>`<td data-l="${esc((H[i]||'').replace(/<[^>]+>/g,''))}">${c}</td>`).join('')}</tr>`).join('')}</table></div>`}
+  case 'the':return `<div class="grid">${v.split(/\n---\n/).map(c=>{const i=c.indexOf('\n');const t=i<0?c:c.slice(0,i),b=i<0?'':c.slice(i+1);return `<div class="box">${t?`<b class="t">${t}</b>`:''}${lines(b)}</div>`}).join('')}</div>`;
+  case 'luong':return `<div class="flow">${v.split('\n').filter(x=>x.trim()).map(x=>{const[a,b]=x.split(' :: ');return `<div class="step"><b>${a}</b>${b||''}</div>`}).join('<div class="arr">→</div>')}</div>`;
+  case 'ghi_chu':return `<div class="note">${lines(v)}</div>`;
+  case 'vi_du':return `<div class="ex">${lines(v)}</div>`;
+  case 'kiem_tra':return lines(v).replace('<ol>','<ol class="check">');
+  default:return lines(v)}
+}
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
+function csTag(n){return n.startsWith('quy định')?'g':n.startsWith('chưa')?'w':''}
+function stale(r){if(!/^\d{4}-\d\d-\d\d$/.test(r.ngay_tra))return true;return (Date.now()-new Date(r.ngay_tra))/864e5>365}
+function render(D){
+ const muc=D.muc.sort((a,b)=>(+a.thu_tu)-(+b.thu_tu));
+ const byM={};D.nd.sort((a,b)=>(+a.thu_tu)-(+b.thu_tu)).forEach(r=>(byM[r.muc]=byM[r.muc]||[]).push(r));
+ const groups={};D.nd.forEach(r=>{const g=groups[r.nhom]=groups[r.nhom]||{id:r.nhom,muc:r.muc,title:'',kw:'',rel:''};if(r.tieu_de_nho&&!g.title)g.title=r.tieu_de_nho;if(r.tu_khoa)g.kw=r.tu_khoa;if(r.lien_quan)g.rel=r.lien_quan});
+ const mt={};muc.forEach(m=>mt[m.id]=m.tieu_de);
+ const gname=id=>{const g=groups[id];if(!g)return id;return (g.title||mt[g.muc]||id).replace(/^\d+\.\s*/,'')};
+ const csBy={};D.cs.forEach(r=>(r.dung_o||'').split(';').map(x=>x.trim()).filter(Boolean).forEach(g=>(csBy[g]=csBy[g]||[]).push(r)));
+ let h='',nav='',lay=0;
+ // Tra nhanh
+ const kws=[...new Set(Object.values(groups).flatMap(g=>g.kw.split(';').map(x=>x.trim()).filter(Boolean)))].sort((a,b)=>a.localeCompare(b,'vi'));
+ h+=`<div class="layer">Tra nhanh</div><details class="sec" id="tra-nhanh"><summary><h2>Danh mục thuật ngữ (${kws.length})<span class="md">Bấm một thuật ngữ để lọc các phần có nhắc tới nó; gõ vào ô tìm kiếm để tìm tự do (không cần dấu)</span></h2></summary><div class="body"><div class="chips">${kws.map(k=>`<button data-k="${esc(k)}">${k}</button>`).join('')}</div></div></details>`;
+ nav+=`<a href="#tra-nhanh">Thuật ngữ</a>`;
+ for(const m of muc){
+  if(+m.lop!==lay){lay=+m.lop;h+=`<div class="layer">${LAYERS[lay]||''}</div>`;nav+=`<span class="lb">${LAYERS[lay]||''}</span>`}
+  nav+=`<a href="#${m.id}">${esc(m.nhan_ngan||m.tieu_de)}</a>`;
+  const rows=byM[m.id]||[];let body='',cur=null,gopen=false;
+  for(const r of rows){
+   if(r.nhom!==cur){
+    if(gopen)body+='</div>';cur=r.nhom;gopen=true;const g=groups[cur];
+    body+=`<div class="grp" id="${esc(cur)}" data-s="${esc(norm((g.title||'')+' '+g.kw))}">`;
+    if(g.title)body+=`<h3>${g.title}</h3>`;
+   }
+   body+=block(r);
+   const g=groups[cur],last=rows[rows.indexOf(r)+1];
+   if(!last||last.nhom!==cur){
+    const rel=g.rel.split(';').map(x=>x.trim()).filter(x=>x&&groups[x]);
+    if(rel.length)body+=`<div class="rel">Liên quan: ${rel.map(x=>`<a href="#${x}">${esc(gname(x))}</a>`).join('')}</div>`;
+    const cs=csBy[cur];
+    if(cs)body+=`<div class="cs">Căn cứ: ${cs.map(c=>`<a href="#cspl">${esc(c.dieu_khoan)} ${esc(c.so_hieu.split(' ')[0])}</a> <span class="tag ${stale(c)?'w':'g'}">${stale(c)?'cần tra lại':'đã tra '+c.ngay_tra}</span>`).join(' ')}</div>`;
+   }
+  }
+  if(gopen)body+='</div>';
+  h+=`<details class="sec" id="${m.id}" ${m.mo_mac_dinh==='TRUE'?'open':''}><summary><h2>${m.tieu_de}<span class="md">${m.mo_ta}</span></h2></summary><div class="body">${body}</div></details>`;
+ }
+ // CSPL
+ const nst=D.cs.filter(stale).length;
+ h+=`<details class="sec" id="cspl"><summary><h2>Căn cứ pháp lý đã trích<span class="md">${D.cs.length} căn cứ, ${nst} căn cứ chưa tra hoặc tra quá 12 tháng</span></h2></summary><div class="body"><p class="phu">Trước khi dùng một căn cứ cho việc thật, tra lại văn bản hiện hành và cập nhật cột ngày tra trong Sheet.</p><div class="tbl cstbl"><table><tr><th>Căn cứ</th><th>Nội dung</th><th>Nhãn</th><th>Hiệu lực / ngày tra</th><th>Dùng ở</th></tr>${D.cs.map(r=>`<tr><td><b>${esc(r.dieu_khoan)}</b><br><small>${esc(r.van_ban)} (${esc(r.so_hieu)})</small></td><td>${esc(r.noi_dung_tom_tat)}${r.ghi_chu_tra?`<br><small>${esc(r.ghi_chu_tra)}</small>`:''}</td><td><span class="tag ${csTag(r.nhan)}">${esc(r.nhan)}</span></td><td>${esc(r.tinh_trang_hieu_luc)}${r.ngay_tra?`<br><small>tra ${esc(r.ngay_tra)}</small>`:''} ${stale(r)?'<span class="tag w">cần tra lại</span>':''}</td><td>${(r.dung_o||'').split(';').map(x=>x.trim()).filter(x=>groups[x]).map(x=>`<a href="#${x}">${esc(gname(x))}</a>`).join('<br>')}</td></tr>`).join('')}</table></div></div></details>`;
+ nav+=`<a href="#cspl">Căn cứ pháp lý</a>`;
+ $('#main').innerHTML=h;$('#nav').innerHTML=nav;
+ $('#foot').innerHTML=`Bộ não dữ liệu: <a href="https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit" target="_blank" rel="noopener">Google Sheet “Bộ não - Kỹ năng lập luận và Logic học”</a> (tab MUC, NOI_DUNG, CSPL, HUONG_DAN). Sửa nội dung ở Sheet, trang tự cập nhật khi tải lại.`;
+ const st=$('#status');
+ if(D.live)st.innerHTML='Dữ liệu: <b>đọc trực tiếp từ Google Sheet</b>';
+ else{st.className='old';st.innerHTML=`Dữ liệu: <b>bản lưu ngày ${D.ngay}</b> (không đọc được Sheet; kiểm tra quyền xem bằng đường link của Sheet)`}
+ bind();
+}
+function openTo(id){const el=document.getElementById(id);if(!el)return;let p=el.closest('details');if(p)p.open=true;if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView({behavior:'smooth',block:'start'});if(el.classList.contains('grp')){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}}
+let marks=[];
+function unmark(){document.querySelectorAll('mark').forEach(m=>{m.replaceWith(document.createTextNode(m.textContent))});document.querySelectorAll('#main .body').forEach(b=>b.normalize())}
+function markIn(el,qn){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);
+ for(const n of ns){const t=n.textContent,tn=norm(t);let i=tn.indexOf(qn);if(i<0||tn.length!==t.length)continue;const f=document.createDocumentFragment();let p=0;while(i>=0){f.append(t.slice(p,i));const m=document.createElement('mark');m.textContent=t.slice(i,i+qn.length);f.append(m);p=i+qn.length;i=tn.indexOf(qn,p)}f.append(t.slice(p));n.replaceWith(f)}}
+let saved=null;
+function search(q){
+ unmark();const qn=norm(q.trim());const res=$('#res');
+ const secs=[...document.querySelectorAll('#main details.sec')];
+ if(!qn){document.querySelectorAll('.grp.hide,details.sec.hide').forEach(e=>e.classList.remove('hide'));if(saved){secs.forEach((d,i)=>d.open=saved[i]);saved=null}res.style.display='none';$('#main').classList.remove('srch');return}
+ if(!saved)saved=secs.map(d=>d.open);$('#main').classList.add('srch');
+ let n=0;
+ for(const d of secs){if(d.id==='tra-nhanh'){d.classList.add('hide');continue}
+  const gs=[...d.querySelectorAll('.grp')];let any=false;
+  if(gs.length){for(const g of gs){const hit=norm(g.textContent).includes(qn)||g.dataset.s.includes(qn);g.classList.toggle('hide',!hit);if(hit){any=true;n++;markIn(g,qn)}}}
+  else{any=norm(d.textContent).includes(qn);if(any){n++;markIn(d.querySelector('.body'),qn)}}
+  d.classList.toggle('hide',!any);d.open=any}
+ res.style.display='block';res.textContent=n?`${n} phần khớp với “${q.trim()}”. Xóa ô tìm kiếm để xem lại toàn bộ.`:`Không thấy “${q.trim()}”.`;
+}
+function bind(){
+ let t;$('#q').addEventListener('input',e=>{clearTimeout(t);t=setTimeout(()=>search(e.target.value),200)});
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();const id=a.getAttribute('href').slice(1);if($('#q').value&&!(document.getElementById(id)?.closest('.hide')===null)){$('#q').value='';search('')}openTo(id);history.replaceState(null,'','#'+id)}
+  const k=e.target.closest('.chips button');if(k){$('#q').value=k.dataset.k;search(k.dataset.k);window.scrollTo({top:0,behavior:'smooth'})}});
+ $('#openAll').onclick=()=>document.querySelectorAll('#main details.sec').forEach(d=>d.open=true);
+ $('#closeAll').onclick=()=>document.querySelectorAll('#main details.sec').forEach(d=>d.open=d.id==='tra-nhanh');
+ $('#top').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+ if(location.hash)setTimeout(()=>openTo(location.hash.slice(1)),50);
+}
+load().then(render);
+</script>
 </body>
 </html>
