@@ -58,6 +58,7 @@ h3{font-size:1.05rem;margin:20px 0 8px}
 .tfh{display:none!important}
 .tbl{width:100%;overflow-x:auto;margin:8px 0}
 table{border-collapse:collapse;width:100%;font-size:.94rem}
+.cstbl table{table-layout:fixed}.cstbl td{overflow-wrap:break-word}
 th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
 th{background:var(--soft)}
 ul,ol{padding-left:1.3em;margin:6px 0}
@@ -82,7 +83,7 @@ mark{background:var(--hl);color:inherit;padding:0 1px;border-radius:2px}
 .hide{display:none!important}
 #main.srch .layer{display:none}
 #top{position:fixed;right:16px;bottom:16px;z-index:7;border-radius:999px;padding:8px 13px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-.cstbl td:nth-child(1){white-space:nowrap}
+.cstbl .tag{white-space:normal}
 footer{margin-top:28px;font-size:.85rem;color:var(--mute)}
 .blk>p,.blk>ul,.blk>ol,.blk>.note,.blk>.ex,.grp>h3,.rel,.cs,.body>.phu{max-width:75ch}
 .tf .md2{margin-left:10px}
@@ -356,12 +357,12 @@ function render(D){
  }
  // CSPL
  const nst=D.cs.filter(stale).length;
- h+=`<details class="sec" id="cspl"><summary><h2>Căn cứ pháp lý đã trích<span class="md">${D.cs.length} căn cứ, ${nst} căn cứ chưa tra hoặc tra quá 12 tháng</span></h2></summary><div class="body"><p class="phu">Trước khi dùng một căn cứ cho việc thật, tra lại văn bản hiện hành và cập nhật cột ngày tra trong Sheet.</p><div class="tbl cstbl"><table><tr><th>Căn cứ</th><th>Nội dung</th><th>Nhãn</th><th>Hiệu lực / ngày tra</th><th>Dùng ở</th></tr>${D.cs.map(r=>`<tr><td><b>${esc(r.dieu_khoan)}</b><br><small>${esc(r.van_ban)} (${esc(r.so_hieu)})</small></td><td>${esc(r.noi_dung_tom_tat)}${r.ghi_chu_tra?`<br><small>${esc(r.ghi_chu_tra)}</small>`:''}</td><td><span class="tag ${csTag(r.nhan)}">${esc(r.nhan)}</span></td><td>${esc(r.tinh_trang_hieu_luc)}${r.ngay_tra?`<br><small>tra ${esc(r.ngay_tra)}</small>`:''} ${stale(r)?'<span class="tag w">cần tra lại</span>':''}</td><td>${(r.dung_o||'').split(';').map(x=>x.trim()).filter(x=>groups[x]).map(x=>`<a href="#${x}">${esc(gname(x))}</a>`).join('<br>')}</td></tr>`).join('')}</table></div></div></details>`;
+ h+=`<details class="sec" id="cspl"><summary><h2>Căn cứ pháp lý đã trích<span class="md">${D.cs.length} căn cứ, ${nst} căn cứ chưa tra hoặc tra quá 12 tháng</span></h2></summary><div class="body"><p class="phu">Trước khi dùng một căn cứ cho việc thật, tra lại văn bản hiện hành và cập nhật cột ngày tra trong Sheet.</p><div class="tbl cstbl"><table><colgroup><col style="width:21%"><col style="width:34%"><col style="width:13%"><col style="width:17%"><col style="width:15%"></colgroup><tr><th>Căn cứ</th><th>Nội dung</th><th>Nhãn</th><th>Hiệu lực / ngày tra</th><th>Dùng ở</th></tr>${D.cs.map(r=>`<tr><td><b>${esc(r.dieu_khoan)}</b><br><small>${esc(r.van_ban)} (${esc(r.so_hieu)})</small></td><td>${esc(r.noi_dung_tom_tat)}${r.ghi_chu_tra?`<br><small>${esc(r.ghi_chu_tra)}</small>`:''}</td><td><span class="tag ${csTag(r.nhan)}">${esc(r.nhan)}</span></td><td>${esc(r.tinh_trang_hieu_luc)}${r.ngay_tra?`<br><small>tra ${esc(r.ngay_tra)}</small>`:''} ${stale(r)?'<span class="tag w">cần tra lại</span>':''}</td><td>${(r.dung_o||'').split(';').map(x=>x.trim()).filter(x=>groups[x]).map(x=>`<a href="#${x}">${esc(gname(x))}</a>`).join('<br>')}</td></tr>`).join('')}</table></div></div></details>`;
  nav+=`<a href="#cspl">Căn cứ pháp lý</a>`;toc+=`<div class="sw"><a class="s" href="#cspl">Căn cứ pháp lý</a></div>`;
  $('#main').innerHTML=h;$('#nav').innerHTML=nav;$('#toc').innerHTML=toc;
  const l4={};muc.forEach(m=>l4[m.id]=m.lop==='4');const cnt={};D.nd.forEach(r=>{if(r.tang&&l4[r.muc])cnt[r.tang]=(cnt[r.tang]||0)+1});
  $('#tf').innerHTML=`<span class="lb">Tầng</span><button data-t="" class="on">Tất cả</button>${['biet','hieu','van_dung'].map(k=>`<button data-t="${k}">${TN[k]} <small>${cnt[k]||0}</small></button>`).join('')}<span class="lb md2">Chế độ</span><button data-m="hoc" title="Mở lớp Kiến thức, thu gọn Quy trình, Luyện, Vụ mẫu">Học</button><button data-m="lam" title="Chỉ mở Quy trình; Luyện và Vụ mẫu mở khi cần">Làm</button>`;
- $('#foot').innerHTML=`Bộ não dữ liệu: <a href="https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit" target="_blank" rel="noopener">Google Sheet “Bộ não - Kỹ năng lập luận và Logic học”</a> (tab MUC, NOI_DUNG, CSPL, HUONG_DAN). Sửa nội dung ở Sheet, trang tự cập nhật khi tải lại.`;
+ $('#foot').innerHTML=`Bộ não dữ liệu: <a href="https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit" target="_blank" rel="noopener">Google Sheet “Bộ não - Bộ công cụ tư duy”</a> (tab MUC, NOI_DUNG, CSPL, HUONG_DAN). Sửa nội dung ở Sheet, trang tự cập nhật khi tải lại.`;
  const st=$('#status');
  if(D.live)st.innerHTML='Dữ liệu: <b>đọc trực tiếp từ Google Sheet</b>';
  else{st.className='old';st.innerHTML=`Dữ liệu: <b>bản lưu ngày ${D.ngay}</b> (không đọc được Sheet; kiểm tra quyền xem bằng đường link của Sheet)`}
