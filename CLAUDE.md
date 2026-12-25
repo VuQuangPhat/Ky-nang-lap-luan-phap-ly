@@ -1,0 +1,31 @@
+# Bộ công cụ tư duy (Kỹ năng lập luận pháp lý)
+
+Trang phương pháp của hệ sinh thái (cụm KN, bộ não HT-003; link, ID lấy ở DANH_MUC_NAO). Dữ liệu ở Google Sheet bộ não (tab MUC, NOI_DUNG, CSPL, HUONG_DAN).
+
+## Quy tắc trang
+- Sửa nội dung ở Sheet, không sửa cứng trong `index.html`. Bản lưu `<script id="snap">` chỉ dùng khi không đọc được Sheet.
+- Sửa CSS phải kiểm lại toàn trang ở 360, 768, 1440, 2560 px (mở hết mục): không tràn ngang, chữ không bị cắt.
+- Chỉ đẩy lên GitHub khi anh Phát nói rõ "sửa lên app".
+
+## Bộ đọc chung (LT-09, 25/12/2026): `bo-doc/bo-doc.js`
+Bản duy nhất cho mọi trang cụm (KN, DNTM, DS và cụm mới). Trang nạp bằng `<script src="/Ky-nang-lap-luan-phap-ly/bo-doc/bo-doc.js"></script>` (đường dẫn tuyệt đối, cùng nguồn vuquangphat.github.io; giữ đúng chữ hoa tên repo).
+
+Hàm (`window.BoDoc`):
+- `doc({sheetId, tabs:{muc:'MUC',nd:'NOI_DUNG',cs:'CSPL',sl:'SUY_LUAN'}, batBuoc:['muc','nd'], snap})` → `{muc, nd, cs, sl, live, ngay}`. Đọc gviz CSV; tab bắt buộc lỗi thì dùng bản lưu; tab khác lỗi hoặc không có cột `id` thì là `[]`.
+- `tachO(dong)`: tách ô bảng theo `/\s*\|\s*/`.
+- `lienKetSau(openTo)`: mở đúng chỗ theo `#mã` khi tải trang và khi đổi hash. Trang gắn `id` cho nhóm (`.grp`), mục (`details.sec`), khối (`.blk` = mã ND), căn cứ (`tr` = mã CS); dòng suy luận dùng `sl-SL-…` (`#SL-07` cũng mở được).
+- `ganMaCum(root, cumNay)`: chữ `TIEN_TO:mã` (KN, DNTM, DS, TT, BDS, NT, QT) thành liên kết. Cùng cụm thì `#mã`; khác cụm thì tra `CUM_NAO` (mã bộ não) → `url_html` ở DANH_MUC_NAO qua Apps Script chỉ đọc của MASTER BRAIN (lưu tạm 12 giờ trong localStorage `bodoc-danh-muc`). Cụm chưa có trang: chữ mờ, gạch chấm.
+- `kiem(D, {cum, root})`: đoạn kiểm liên kết gãy. Mở trang với `?kiem=1` (hoặc `#kiem-lien-ket`) để hiện bảng ở đầu trang; kết quả cũng ghi ở console. Kiểm: liên kết `#` trong trang, mã ở `lien_quan`, `can_truoc`, `dung_o`, `SUY_LUAN.nhom/muc`, mã cụm khác (đọc SHEET_ID trong mã trang đích rồi đọc Sheet đích; không được thì dùng bản lưu của trang đích).
+
+Hai chỗ chép lại (ghi rõ để khỏi lệch):
+- `CUM_NAO` = bản sao cột `ma_nao` tab CUM (Sheet CC-004). Chỉ là mã, không có link. Đổi tab CUM thì sửa ở đây; đoạn kiểm báo nếu mã không còn trong DANH_MUC_NAO.
+- `API_DANH_MUC` = URL Apps Script ở MASTER BRAIN, CAU_HINH khóa `sync_status`. Triển khai lại script thì sửa cả ở đây (ngoài CAU_HINH và index.html repo master-brain-aquarius).
+
+Sửa `bo-doc.js` là sửa cả mọi trang cụm: tăng `PHIEN_BAN`, chạy thử cả ba trang (đọc Sheet, bản lưu, không tải được bộ đọc), rồi mở `?kiem=1` trên từng trang sau khi đẩy.
+
+Thêm cụm mới: chép `index.html` của trang Dân sự – hợp đồng, sửa tiêu đề, `SHEET_ID`, `CUM` (cum_id tab CUM), `TABS`, bản lưu; không viết lại phần đọc Sheet.
+
+Trang không tải được `bo-doc.js` vẫn hiện bản lưu (mỗi trang giữ một dòng đổi bản lưu sang đối tượng).
+
+## Lỗi đã gặp
+- 2026-12-25 (LT-09): trang này tách ô bảng theo `' | '` nên ô viết `a|b` dồn một cột (lỗi đã sửa ở trang Pháp luật kinh doanh ngày 01/12). Nay dùng `BoDoc.tachO`.
