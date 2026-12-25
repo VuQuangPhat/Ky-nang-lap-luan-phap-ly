@@ -215,16 +215,17 @@
     (D.muc || []).forEach(function (r) { muc.add(r.id); });
     (D.nd || []).forEach(function (r) { if (r.nhom) nhom.add(r.nhom); });
     var co = function (x) { return nhom.has(x) || muc.has(x); };
+    var lyDo = function (x) { return muc.has(x) ? 'là mã mục; cột này chỉ nhận mã nhóm nên trang không hiện liên kết' : 'mã nhóm không có trên trang'; };
     // a) liên kết # trong trang trỏ tới chỗ không có
     root.querySelectorAll('a[href^="#"]').forEach(function (a) {
       var id = a.getAttribute('href').slice(1); if (!id || id === 'kiem-lien-ket') return;
       if (!tim(id)) { var b = a.closest('[id]'); ghi('Liên kết trong trang', b ? b.id : '', '#' + id, 'không có mục mang mã này'); }
     });
     // b) mã ở cột liên kết của Sheet không có trên trang (trang bỏ qua lặng lẽ)
-    (D.nd || []).forEach(function (r) { tach(r.lien_quan).forEach(function (x) { MA_RE.lastIndex = 0; if (!nhom.has(x) && !MA_RE.test(' ' + x)) ghi('NOI_DUNG.lien_quan', r.id, x, 'mã nhóm không có trên trang'); MA_RE.lastIndex = 0; }); });
+    (D.nd || []).forEach(function (r) { tach(r.lien_quan).forEach(function (x) { MA_RE.lastIndex = 0; if (!nhom.has(x) && !MA_RE.test(' ' + x)) ghi('NOI_DUNG.lien_quan', r.id, x, lyDo(x)); MA_RE.lastIndex = 0; }); });
     (D.muc || []).forEach(function (r) { tach(r.can_truoc).forEach(function (x) { if (!co(x)) ghi('MUC.can_truoc', r.id, x, 'mã không có trên trang'); }); });
-    (D.cs || []).forEach(function (r) { tach(r.dung_o).forEach(function (x) { if (!nhom.has(x)) ghi('CSPL.dung_o', r.id, x, 'mã nhóm không có trên trang'); }); });
-    (D.sl || []).forEach(function (r) { if (r.nhom && !nhom.has(r.nhom)) ghi('SUY_LUAN.nhom', r.id, r.nhom, 'mã nhóm không có trên trang'); if (r.muc && !muc.has(r.muc)) ghi('SUY_LUAN.muc', r.id, r.muc, 'mã mục không có trên trang'); });
+    (D.cs || []).forEach(function (r) { tach(r.dung_o).forEach(function (x) { if (!nhom.has(x)) ghi('CSPL.dung_o', r.id, x, lyDo(x)); }); });
+    (D.sl || []).forEach(function (r) { if (r.nhom && !nhom.has(r.nhom)) ghi('SUY_LUAN.nhom', r.id, r.nhom, lyDo(r.nhom)); if (r.muc && !muc.has(r.muc)) ghi('SUY_LUAN.muc', r.id, r.muc, 'mã mục không có trên trang'); });
     // c) liên kết sang cụm khác
     var xc = [];
     root.querySelectorAll('a.ma-cum').forEach(function (a) {
