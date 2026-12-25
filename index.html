@@ -346,8 +346,8 @@ function render(D){
    body+=`<div class="blk" id="${esc(r.id)}" data-t="${tg}">${tg&&tg!==prevT?`<span class="tg ${tg}">${TN[tg]||tg}</span>`:''}${block(r)}</div>`;prevT=tg;
    const g=groups[cur],last=rows[rows.indexOf(r)+1];
    if(!last||last.nhom!==cur){
-    const rel=[...new Set(g.rel.split(';').map(x=>x.trim()).filter(x=>x&&groups[x]&&x!==cur))];
-    if(rel.length)body+=`<div class="rel">Liên quan: ${rel.map(x=>`<a href="#${x}">${esc(gname(x))}</a>`).join('')}</div>`;
+    const rel=[...new Set(g.rel.split(';').map(x=>x.trim()).filter(x=>x&&(groups[x]||/^[A-Z]{2,4}:[a-z0-9]/i.test(x))&&x!==cur))];
+    if(rel.length)body+=`<div class="rel">Liên quan: ${rel.map(x=>groups[x]?`<a href="#${x}">${esc(gname(x))}</a>`:`<span>${esc(x)}</span>`).join('')}</div>`;
     const cs=csBy[cur];
     if(cs)body+=`<div class="cs">Căn cứ: ${cs.map(c=>`<a href="#cspl">${esc(c.dieu_khoan)} ${esc(c.so_hieu.split(' ')[0])}</a> <span class="tag ${stale(c)?'w':'g'}">${stale(c)?'cần tra lại':'đã tra '+c.ngay_tra}</span>`).join(' ')}</div>`;
    }

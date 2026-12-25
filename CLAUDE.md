@@ -14,6 +14,7 @@ Hàm (`window.BoDoc`):
 - `doc({sheetId, tabs:{muc:'MUC',nd:'NOI_DUNG',cs:'CSPL',sl:'SUY_LUAN'}, batBuoc:['muc','nd'], snap})` → `{muc, nd, cs, sl, live, ngay}`. Đọc gviz CSV; tab bắt buộc lỗi thì dùng bản lưu; tab khác lỗi hoặc không có cột `id` thì là `[]`.
 - `tachO(dong)`: tách ô bảng theo `/\s*\|\s*/`.
 - `lienKetSau(openTo)`: mở đúng chỗ theo `#mã` khi tải trang và khi đổi hash. Trang gắn `id` cho nhóm (`.grp`), mục (`details.sec`), khối (`.blk` = mã ND), căn cứ (`tr` = mã CS); dòng suy luận dùng `sl-SL-…` (`#SL-07` cũng mở được).
+- Dòng "Liên quan" (trang render): mã trong `lien_quan` có tiền tố cụm (vd `DS:ds-02-bao-dam`) được hiện và thành liên kết sang cụm đó; mã trần không có trên trang thì bị bỏ (đoạn kiểm liệt kê).
 - `ganMaCum(root, cumNay)`: chữ `TIEN_TO:mã` (KN, DNTM, DS, TT, BDS, NT, QT) thành liên kết. Cùng cụm thì `#mã`; khác cụm thì tra `CUM_NAO` (mã bộ não) → `url_html` ở DANH_MUC_NAO qua Apps Script chỉ đọc của MASTER BRAIN (lưu tạm 12 giờ trong localStorage `bodoc-danh-muc`). Cụm chưa có trang: chữ mờ, gạch chấm.
 - `kiem(D, {cum, root})`: đoạn kiểm liên kết gãy. Mở trang với `?kiem=1` (hoặc `#kiem-lien-ket`) để hiện bảng ở đầu trang; kết quả cũng ghi ở console. Kiểm: liên kết `#` trong trang, mã ở `lien_quan`, `can_truoc`, `dung_o`, `SUY_LUAN.nhom/muc`, mã cụm khác (đọc SHEET_ID trong mã trang đích rồi đọc Sheet đích; không được thì dùng bản lưu của trang đích).
 
