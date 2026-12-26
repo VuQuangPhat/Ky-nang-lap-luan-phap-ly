@@ -22,9 +22,9 @@ Hai chỗ chép lại (ghi rõ để khỏi lệch):
 - `CUM_NAO` = bản sao cột `ma_nao` tab CUM (Sheet CC-004). Chỉ là mã, không có link. Đổi tab CUM thì sửa ở đây; đoạn kiểm báo nếu mã không còn trong DANH_MUC_NAO.
 - `API_DANH_MUC` = URL Apps Script ở MASTER BRAIN, CAU_HINH khóa `sync_status`. Triển khai lại script thì sửa cả ở đây (ngoài CAU_HINH và index.html repo master-brain-aquarius).
 
-Trang dùng bộ đọc: Công cụ tư duy (KN), Pháp luật kinh doanh (DNTM), Dân sự – hợp đồng (DS) theo khuôn trang cụm; Thương mại quốc tế (QT, từ 25/12/2026) có giao diện riêng, gọi `BoDoc.docSheet` (tab MUC, NOI_DUNG) bằng đoạn nạp riêng cuối `index.html` của repo Thuong-mai-Quoc-te (xem CLAUDE.md ở đó).
+Trang dùng bộ đọc: Công cụ tư duy (KN), Pháp luật kinh doanh (DNTM), Dân sự – hợp đồng (DS) theo khuôn trang cụm; Thương mại quốc tế (QT, từ 25/12/2026) có giao diện riêng, gọi `BoDoc.docSheet` (tab MUC, NOI_DUNG, CSPL, SUY_LUAN từ 26/12/2026) bằng đoạn nạp riêng cuối `index.html` của repo Thuong-mai-Quoc-te; trang sơ đồ `lb-sodo.html` cùng repo dùng `BoDoc.csv` và `BoDoc.objs` để đọc các dòng NOI_DUNG mục lb-sodo (xem CLAUDE.md ở đó). Giữ nguyên tên các hàm xuất này.
 
-Sửa `bo-doc.js` là sửa cả mọi trang dùng nó: tăng `PHIEN_BAN`, chạy thử cả bốn trang (đọc Sheet, bản lưu, không tải được bộ đọc), rồi mở `?kiem=1` trên từng trang sau khi đẩy.
+Sửa `bo-doc.js` là sửa cả mọi trang dùng nó: tăng `PHIEN_BAN`, chạy thử cả bốn trang và trang sơ đồ Luật Biển (đọc Sheet, bản lưu, không tải được bộ đọc), rồi mở `?kiem=1` trên từng trang sau khi đẩy.
 
 Thêm cụm mới: chép `index.html` của trang Dân sự – hợp đồng, sửa tiêu đề, `SHEET_ID`, `CUM` (cum_id tab CUM), `TABS`, bản lưu; không viết lại phần đọc Sheet.
 
