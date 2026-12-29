@@ -12,11 +12,11 @@
    Không sửa nội dung ở đây: nội dung ở Sheet. */
 (function () {
   'use strict';
-  var PHIEN_BAN = '2026-12-25';
+  var PHIEN_BAN = '2026-12-29';
 
   // Bản sao cột ma_nao tab CUM (CC-004, Sheet Điều hành dự án học Luật). Chỉ là mã, không phải link.
   // Đổi ở tab CUM thì sửa ở đây; đoạn kiểm báo khi mã không còn trong DANH_MUC_NAO. Ô rỗng = cụm chưa có trang.
-  var CUM_NAO = { KN: 'HT-003', DNTM: 'HT-004', DS: 'HT-006', QT: 'HT-002', TT: '', BDS: '', NT: '' };
+  var CUM_NAO = { KN: 'HT-003', DNTM: 'HT-004', DS: 'HT-006', QT: 'HT-002', TT: 'HT-007', BDS: '', NT: '' };
 
   // Apps Script chỉ đọc của MASTER BRAIN (CAU_HINH khóa sync_status). Đổi URL thì sửa cả ở đây.
   var API_DANH_MUC = 'https://script.google.com/macros/s/AKfycbwfvrUOgruHqTleOYHjsRUXztt8PSqQzljI8a9M5YrC5T6ooK2hSI1iJJ0477TOGZAXjg/exec';
@@ -132,6 +132,8 @@
   function urlCum(tienTo, m) {
     var ma = CUM_NAO[tienTo]; if (!ma) return '';
     var u = m && m[ma]; if (!u) return '';
+    // url_html còn trỏ Sheet (trang cụm chưa chạy) thì coi như chưa có trang
+    if (!/\.github\.io\//.test(u)) return '';
     return u.split('#')[0];
   }
   var BO_QUA = { A: 1, SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1, SELECT: 1, OPTION: 1, CODE: 1, svg: 1, SVG: 1 };
